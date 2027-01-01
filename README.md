@@ -29,3 +29,9 @@ npx cap run android
 Every pull request also builds a debug APK, attached to its "Check" run.
 
 BillPro is an independent app. It is not affiliated with, endorsed by or representing the Government of Sri Lanka, PUCSL, EDL, CEB, LECO or NWSDB.
+
+## Firebase
+
+Usage and crash reports go to the Firebase project `billprolk`. The app builds and runs without it. To include it, save the Android config as `android/app/google-services.json`. Git ignores that file: never commit it.
+
+`src/reports.ts` lists every event. Readings, units, amounts and months are never sent.

@@ -273,6 +273,10 @@ A solid graphite bar floating above the page: 72 px tall, 12 px from the sides a
 - **On every page,** including inner ones, where the tab the user came from stays selected. Hidden only while the keyboard is open and on the first-launch language choice.
 - Tapping the selected tab scrolls to the top.
 
+### Switch
+
+For on and off in Settings. 52 × 32 px, graphite with a white knob to the right when on, white with a grey border and knob when off. The whole row is the button, with a name and one line that says what it does. At large text the switch drops below the words.
+
 ### Block watch
 
 A horizontal bar on the electricity calculator and bill details, split at the real block limits for the billing days entered. A marker shows the current units. The sentence above it does the work:

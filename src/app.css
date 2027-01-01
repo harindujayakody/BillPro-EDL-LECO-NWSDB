@@ -622,6 +622,69 @@ input.box {
   outline-offset: 2px;
 }
 
+/* At large text the switch drops below, so long words are never cut. */
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 48px;
+}
+
+.switch span {
+  flex: 1 1 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.switch small {
+  display: block;
+}
+
+.switch small {
+  color: var(--secondary);
+  font-size: var(--text-label);
+}
+
+.switch input {
+  position: relative;
+  flex: none;
+  appearance: none;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border: 2px solid var(--secondary);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: background var(--t-fast) var(--ease);
+}
+
+.switch input::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 20px;
+  border-radius: 10px;
+  background: var(--secondary);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.switch input:checked {
+  border-color: var(--graphite);
+  background: var(--graphite);
+}
+
+.switch input:checked::before {
+  background: var(--surface);
+  transform: translateX(20px);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+}
+
 /* Buttons */
 
 .primary,
