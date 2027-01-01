@@ -53,6 +53,13 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
   useEffect(() => {
     if (made) track('estimate_made', { utility })
   }, [made, utility])
+  // Waits for a pause in typing, so a screen reader does not say an amount for every digit.
+  const total = result?.total
+  const [spoken, setSpoken] = useState<number>()
+  useEffect(() => {
+    const timer = setTimeout(() => setSpoken(total), 1000)
+    return () => clearTimeout(timer)
+  }, [total])
   const months = monthsBetween(tariffs[0].effectiveFrom.slice(0, 7), thisMonth)
   const saved = bill ? undefined : data.bills.find((b) => b.utility === utility && b.month === month)
 
@@ -157,6 +164,9 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
         />
 
         {result && <Charges utility={utility} estimate={result} />}
+        <p className="unseen" role="status">
+          {spoken !== undefined && `${t('estimate')}, ${money(spoken)}`}
+        </p>
         <div className="action" aria-live="polite">
           <button type="submit" className="primary">
             {saving === 'saved' && <Check aria-hidden />}
