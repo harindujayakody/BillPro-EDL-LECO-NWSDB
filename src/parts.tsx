@@ -5,6 +5,7 @@ import {
   ChevronRight,
   History,
   House,
+  Menu,
   SlidersHorizontal,
   TriangleAlert,
   X,
@@ -31,6 +32,19 @@ export function Amount({ value, arrive }: { value: number | undefined; arrive?: 
       <span className="rs">Rs.</span>
       {text}
     </span>
+  )
+}
+
+/** The heading of a main page, with the button that opens the drawer. */
+export function MainTitle({ children }: { children: ReactNode }) {
+  const { t, menu } = useApp()
+  return (
+    <header className="topbar">
+      <button type="button" className="icon-button menu-button" aria-label={t('menu')} aria-haspopup="dialog" onClick={menu.show}>
+        <Menu aria-hidden />
+      </button>
+      <h1>{children}</h1>
+    </header>
   )
 }
 

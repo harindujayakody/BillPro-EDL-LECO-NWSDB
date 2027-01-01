@@ -73,7 +73,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 - [x] Invisible handover, then the splash contracts into the total card
 - [x] Floating bottom bar on every page: sliding marker, standard Lucide icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
 - [x] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
-- [ ] Sidebar drawer that follows the finger, iOS style ([#14](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/14))
+- [x] Sidebar drawer that follows the finger, iOS style ([#14](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/14))
 - [x] Home chart with six monthly bars ([#19](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/19))
 - [x] Amounts arrive smoothly the first time ([#20](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/20))
 - [x] Reduced-motion version

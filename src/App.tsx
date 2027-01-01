@@ -2,13 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AppContext } from './context'
 import { phoneLanguage, translator } from './i18n'
 import type { Data } from './model'
-import { listenForAndroidBack, scrollToStart, useRoute } from './nav'
+import { Drawer } from './drawer'
+import { listenForAndroidBack, scrollToStart, useRoute, useSheet } from './nav'
 import { fontsReady, playOpening } from './opening'
 import { TabBar } from './parts'
 import { BillDetails } from './screens/BillDetails'
 import { Calculator } from './screens/Calculator'
 import { Home } from './screens/Home'
-import { ChooseLanguage, HistoryScreen, Settings } from './screens/Other'
+import { About, ChooseLanguage, HistoryScreen, Legal, Settings } from './screens/Other'
 import { emptyData, loadData, saveData, setDamagedDataAside } from './storage'
 
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
   const latest = useRef<Data>(emptyData)
   const queue = useRef<Promise<unknown>>(Promise.resolve())
   const [screen, month] = useRoute().split('/')
+  const menu = useSheet()
 
   const load = () =>
     Promise.all([loadData(), fontsReady()]).then(
@@ -104,13 +106,22 @@ export function App() {
 
   const bill = data.bills.find((b) => b.month === month)
   const inner =
-    screen === 'calc' ? <Calculator key={month} bill={bill} /> : screen === 'bill' && bill ? <BillDetails bill={bill} /> : null
+    screen === 'calc' ? (
+      <Calculator key={month} bill={bill} />
+    ) : screen === 'bill' && bill ? (
+      <BillDetails bill={bill} />
+    ) : screen === 'about' ? (
+      <About />
+    ) : screen === 'privacy' || screen === 'terms' ? (
+      <Legal key={screen} page={screen} />
+    ) : null
 
   return (
-    <AppContext value={{ data, update, language, t }}>
+    <AppContext value={{ data, update, language, t, menu }}>
       {alert}
       {inner ?? (screen === 'history' ? <HistoryScreen /> : screen === 'settings' ? <Settings /> : <Home />)}
       <TabBar />
+      <Drawer />
     </AppContext>
   )
 }

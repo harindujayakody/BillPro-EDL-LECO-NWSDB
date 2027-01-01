@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { App as AppInfo } from '@capacitor/app'
+import { ChevronRight } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
+import { legalUpdated, privacy, terms } from '../legal'
 import type { Language } from '../model'
 import { go } from '../nav'
-import { BillRows, Options, Selector } from '../parts'
+import { BillRows, MainTitle, Options, Selector, TopBar } from '../parts'
 import { electricityTariffs } from '../tariff'
 
 const languages = (Object.keys(languageNames) as Language[]).map((value) => ({
@@ -32,7 +35,7 @@ export function HistoryScreen() {
   const { data, t } = useApp()
   return (
     <main className="page">
-      <h1>{t('history')}</h1>
+      <MainTitle>{t('history')}</MainTitle>
       {data.bills.length > 0 ? (
         <BillRows bills={data.bills} />
       ) : (
@@ -49,16 +52,41 @@ export function HistoryScreen() {
 
 export function Settings() {
   const { update, t, language } = useApp()
-  const tariff = electricityTariffs[electricityTariffs.length - 1]
   return (
     <main className="page">
-      <h1>{t('settings')}</h1>
+      <MainTitle>{t('settings')}</MainTitle>
       <Selector
         label={t('language')}
         options={languages}
         value={language}
         onPick={(value) => update((d) => ({ ...d, language: value }))}
       />
+      <ul className="rows">
+        {(['about', 'privacy', 'terms'] as const).map((page) => (
+          <li key={page}>
+            <button type="button" onClick={() => go(page)}>
+              <strong>{t(page)}</strong>
+              <ChevronRight aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </main>
+  )
+}
+
+export function About() {
+  const { t, language } = useApp()
+  const tariff = electricityTariffs[electricityTariffs.length - 1]
+  const [version, setVersion] = useState<string>()
+  useEffect(() => {
+    // Only the installed app has a version.
+    AppInfo.getInfo().then((info) => setVersion(info.version), () => {})
+  }, [])
+  return (
+    <main className="page">
+      <TopBar title={t('about')} />
+      <p>{t('disclosure')}</p>
       <section>
         <h2>{t('rates')}</h2>
         <p>{t('ratesFrom', { date: dateName(tariff.effectiveFrom, language) })}</p>
@@ -68,10 +96,25 @@ export function Settings() {
           </a>
         </p>
       </section>
-      <section>
-        <h2>{t('about')}</h2>
-        <p>{t('disclosure')}</p>
-      </section>
+      {version && <p className="note">{t('version', { n: version })}</p>}
+    </main>
+  )
+}
+
+export function Legal({ page }: { page: 'privacy' | 'terms' }) {
+  const { t, language } = useApp()
+  return (
+    <main className="page">
+      <TopBar title={t(page)} />
+      {(page === 'privacy' ? privacy : terms)[language].map(({ heading, text }) => (
+        <section key={heading}>
+          <h2>{heading}</h2>
+          {text.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </section>
+      ))}
+      <p className="note">{t('updated', { date: dateName(legalUpdated, language) })}</p>
     </main>
   )
 }

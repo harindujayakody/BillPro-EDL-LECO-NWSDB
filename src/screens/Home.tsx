@@ -5,7 +5,7 @@ import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
 import { type Bill, lastSixMonths, money, units } from '../model'
 import { go, swap } from '../nav'
-import { Amount, BillRows } from '../parts'
+import { Amount, BillRows, MainTitle } from '../parts'
 
 /** One bar a month from zero. Tap a bar to see its amount. */
 function Months({ bills }: { bills: Bill[] }) {
@@ -75,10 +75,12 @@ export function Home() {
   const latest = data.bills[0]
   return (
     <main className="page">
-      <h1 className="brand">
-        <img src={icon} alt="" />
-        BillPro
-      </h1>
+      <MainTitle>
+        <span className="brand">
+          <img src={icon} alt="" />
+          BillPro
+        </span>
+      </MainTitle>
       <div className="total">
         <button type="button" className="total-open" onClick={() => go(latest ? `bill/${latest.month}` : 'calc')}>
           <span>{latest ? t('estimatedTotal', { month: dateName(latest.month, language) }) : t('noReadings')}</span>

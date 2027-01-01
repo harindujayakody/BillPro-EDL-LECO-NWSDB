@@ -69,3 +69,6 @@ export function lastSixMonths(bills: Bill[]): { month: string; total: number | u
     }))
     .reverse()
 }
+
+/** Where a released drawer goes. `at` is 0 shut to 1 open, `speed` is px per ms, positive to the right. */
+export const opens = (at: number, speed: number) => (Math.abs(speed) > 0.4 ? speed > 0 : at > 0.5)
