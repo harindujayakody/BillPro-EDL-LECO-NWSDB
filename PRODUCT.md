@@ -2,7 +2,9 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Status: draft, 1 January 2027. Items marked **(assumed)** come from the brand kit or earlier research and have not been confirmed by the owner.
+Updated 2 January 2027. Items marked **(assumed)** come from the brand kit or earlier research, and the owner has not confirmed them.
+
+For progress, see the [roadmap](ROADMAP.md).
 
 ## Platform
 
@@ -12,11 +14,11 @@ android
 
 Capacitor 9 and React 19 (owner's choice), with TypeScript and Vite. Capacitor 9 needs Node 24 or newer and Android Studio 2026.1.4 or newer.
 
-This replaces the Expo / React Native prototype described in `brand-kits/README.md`. That prototype is a visual and behavioural reference. None of its code carries over.
+An earlier Expo prototype, described in `brand-kits/README.md`, is kept for reference. None of its code is used.
 
 ## Users
 
-- **Primary:** a person in a Sri Lankan household who wants to know what the electricity or water bill will be before it arrives. They are often standing at the meter with a phone in one hand.
+- **Primary:** someone in a Sri Lankan household who wants to know the electricity or water bill before it arrives. They are often at the meter with a phone in one hand.
 - **Secondary (assumed):** landlords and owners of more than one home or meter. They are the likeliest buyers of Pro.
 
 ## Product Purpose
@@ -29,21 +31,21 @@ Success means people come back every month to enter the next reading, and their 
 
 **BillPro tells you how many units you have left before your bill jumps.**
 
-Domestic electricity is not a smooth scale. Crossing certain limits reprices earlier units and raises the fixed charge. Using PUCSL's published formula for 30 days:
+Electricity does not get more expensive gradually. Crossing certain limits reprices earlier units and raises the fixed charge. For a 30-day bill, PUCSL's published formula gives:
 
-| Units | Estimate | One more unit | Extra cost |
+| Units | Estimate | With one more unit | Extra cost |
 |---|---|---|---|
 | 60 | Rs. 630 | Rs. 1,260 | Rs. 630 |
 | 90 | Rs. 1,840 | Rs. 2,468 | Rs. 628 |
 | 120 | Rs. 3,280 | Rs. 3,824 | Rs. 544 |
 | 180 | Rs. 6,420 | Rs. 8,450 | Rs. 2,030 |
 
-A mid-month reading can warn someone in time to act. We call this feature **Block watch**.
+A reading in the middle of the month can warn someone in time to act. This feature is called **Block watch**.
 
 ## Operating Context
 
 - A reading is taken at the meter, often outdoors, in bright sun, with a poor signal.
-- Bills do not always cover 30 days. PUCSL scales the block limits to the number of days, so the day count changes the cost.
+- Bills do not always cover 30 days. PUCSL scales the block limits to the number of days, so the same units can cost more or less.
 - PUCSL reviews electricity tariffs roughly every quarter. A rate change must reach users quickly.
 
 ## Capabilities and Constraints
@@ -63,6 +65,8 @@ A mid-month reading can warn someone in time to act. We call this feature **Bloc
 11. About, Privacy and Terms pages, and links that open the app
 
 ### Version 1.0, Pro (one-time purchase)
+
+Both are built and open to everyone until the purchase exists.
 
 - More than one home
 - PDF export of history and estimates
@@ -109,7 +113,7 @@ Both calculators stay free.
 ## Brand Commitments
 
 - Name: **BillPro**. Store title: **BillPro: Electricity & Water**. The owner keeps this name knowing other Play apps use it.
-- Identity: the Graphite edition in `brand-kits/`, with the receipt, bolt and water drop mark from `BillPro-Brand-Kit`.
+- Identity: the Graphite edition, with the receipt, bolt and water drop mark. See the [brand guide](brand-kits/BRAND.md).
 - Fonts (owner's choice): Geist for English, Geist Mono for numbers, Noto Serif Sinhala for Sinhala.
 - Direction (owner's choice): modern and bold, with restrained motion.
 - Voice: short and direct. Never imply a debt, a payment or a guaranteed saving.
@@ -127,11 +131,11 @@ Required disclosure, in About and in the store listing:
 
 ## Product Principles
 
-1. **Right before beautiful.** An estimate that misses the real bill ends the relationship.
+1. **Right before beautiful.** People stop trusting BillPro if an estimate misses the real bill.
 2. **First estimate before any setup.** Only the language choice comes first: no account, home name or permission prompt.
-3. **Warn while it still helps.** A number before the limit beats a chart after it.
+3. **Warn while it still helps.** Tell people before they cross a limit, not after.
 4. **Show the working.** Every total opens into the rates, the effective date and the source.
-5. **Private by absence.** Do not collect what the app does not need.
+5. **Collect only what is needed.** Data the app never had cannot leak.
 
 ## Accessibility & Inclusion
 
