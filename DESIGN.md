@@ -222,7 +222,7 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 | Bill details | That bill's estimate | Enter actual bill |
 | History | Each month's total | Open a month |
 | Reminders | Day of the month | Turn on |
-| Settings | None | Language, homes, analytics switch, Pro, About, Privacy, Terms |
+| Settings | None | Language, homes, analytics switch, Pro, then a list with About, Privacy, Terms |
 | About, Privacy, Terms | None | None |
 
 **First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
@@ -300,7 +300,7 @@ Every selector (language, home, month, dates, reminder day) is a themed field th
 
 ### Sidebar
 
-Opens from the left by the menu button or a drag that starts just inside the screen edge, because Android uses the edge itself for Back. It follows the finger, can be reversed mid-way, and settles open or closed by distance and speed. Holds Settings, About, Privacy and Terms. Closes by drag, backdrop, button or Android Back.
+Opens from the left by the menu button or a drag that starts just inside the screen edge, because Android uses the edge itself for Back. It follows the finger, can be reversed mid-way, and settles open or closed by distance and speed: a flick decides, otherwise the nearer side. The drag starts within 72 px of the left side of a main page. Holds Settings, About, Privacy and Terms. Closes by drag, backdrop, button or Android Back.
 
 ### Share card
 

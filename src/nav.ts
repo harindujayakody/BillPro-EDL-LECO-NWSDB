@@ -15,7 +15,7 @@ const show = () => {
 }
 
 /** Tabs are level 0. Correcting a bill opens from that bill, so it is the deepest. */
-const depth = (path: string) => (path.startsWith('calc/') ? 2 : /^(calc|bill)/.test(path) ? 1 : 0)
+const depth = (path: string) => (path.startsWith('calc/') ? 2 : /^(calc|bill|about|privacy|terms)/.test(path) ? 1 : 0)
 
 if (depth(route) === 0) tab = route
 
@@ -41,8 +41,13 @@ addEventListener('hashchange', () => {
   if (change > 0) scrolled.set(route, scrollY)
   top = change < 0 && !toOtherTab ? (scrolled.get(read()) ?? 0) : 0
   // The styles choose the motion from this.
-  document.documentElement.dataset.nav = toOtherTab ? 'tab' : change > 0 ? 'forward' : 'back'
-  if (toOtherTab || !document.startViewTransition) show()
+  const root = document.documentElement
+  // A drawer or sheet is still closing above the page, so the page only fades in below it.
+  const under = document.querySelector('dialog[open]') !== null
+  root.dataset.nav = toOtherTab ? 'tab' : under ? 'under' : change > 0 ? 'forward' : 'back'
+  // Only between Home and the calculator is there a card at both ends to grow from and into.
+  root.toggleAttribute('data-grow', [route, read()].sort().join() === ',calc')
+  if (toOtherTab || under || !document.startViewTransition) show()
   else {
     const transition = document.startViewTransition(() => flushSync(show))
     // Rejects when a newer transition replaces this one. The screen still changes.

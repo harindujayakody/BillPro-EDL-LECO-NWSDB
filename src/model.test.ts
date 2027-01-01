@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { dateName, texts } from './i18n'
-import { type Bill, lastSixMonths, money, monthsBetween, parseNumber, putBill, readingBefore } from './model'
+import { privacy, terms } from './legal'
+import { type Bill, lastSixMonths, money, monthsBetween, opens, parseNumber, putBill, readingBefore } from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate } from './tariff'
 
@@ -58,4 +59,16 @@ test('the Home chart spans six months across a new year and keeps missing months
   const months = lastSixMonths([bill('2027-01', 55), bill('2026-11', 70), bill('2026-07', 40)])
   expect(months.map((m) => m.month)).toEqual(['2026-08', '2026-09', '2026-10', '2026-11', '2026-12', '2027-01'])
   expect(months.map((m) => m.total !== undefined)).toEqual([false, false, false, true, false, true])
+})
+
+test('a released drawer follows a flick, or else the nearer side', () => {
+  expect([opens(0.2, 0), opens(0.8, 0), opens(0.2, 0.9), opens(0.8, -0.9)]).toEqual([false, true, true, false])
+})
+
+test('Privacy and Terms have the same parts in every language', () => {
+  for (const page of [privacy, terms]) {
+    const shape = (l: 'en' | 'si' | 'ta') => page[l].map((s) => s.text.length)
+    expect(shape('si')).toEqual(shape('en'))
+    expect(shape('ta')).toEqual(shape('en'))
+  }
 })
