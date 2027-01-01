@@ -1,16 +1,26 @@
 # BillPro roadmap
 
-Status: draft, 1 January 2027. See [PRODUCT.md](PRODUCT.md) for what and why, and [DESIGN.md](DESIGN.md) for how it looks and moves.
+Updated 2 January 2027. [PRODUCT.md](PRODUCT.md) explains what BillPro does and why. [DESIGN.md](DESIGN.md) covers how it looks and moves.
+
+| Milestone | Status |
+|---|---|
+| M0 Project base | Built |
+| M1 Tariff engine | Built. Waiting for real bills to compare. |
+| M2 Core app | Built. Waiting for five people to try it. |
+| M3 Splash and motion | Built. Waiting for a test on a low-cost phone. |
+| M4 Languages, Firebase, reminders | Built. Waiting for reviewers and tests on a real phone. |
+| M5 Sharing and Pro | Sharing, PDF and homes are built. The purchase is not. |
+| M6 Release | Not started |
 
 Milestones are in order and have no dates. Each one ends when its exit check passes.
 
 ## Start these now
 
-They depend on other people and can hold up launch.
+These depend on other people and can hold up the launch.
 
 - [x] **Get the water tariff.** Gazette Extraordinary 2398/19 of 21 August 2024.
 - [ ] **Collect real bills.** At least 10 electricity (EDL and LECO) and 10 water, covering low, middle and high use and different day counts. Remove names, addresses and account numbers. Keep them out of this public repo.
-- [ ] **Check the Play developer account.** Newer personal accounts need 12 testers opted in for 14 days before production access.
+- [ ] **Check the Play developer account.** Personal accounts created after 13 November 2023 need 12 testers opted in for 14 days in a row before production access. An organization account needs a D-U-N-S number.
 - [ ] **Line up reviewers.** One native Sinhala and one native Tamil speaker.
 - [x] **Choose the package ID.** `lk.infiax.billpro`. It is permanent after the first upload.
 
@@ -25,7 +35,7 @@ They depend on other people and can hold up launch.
 
 ## M1: Tariff engine
 
-The most important milestone. It has no screens.
+Everything else depends on these numbers being right. This milestone has no screens.
 
 - [x] Tariffs stored as dated data: effective date, blocks, fixed charges, source link
 - [x] Electricity calculation with block limits scaled to billing days
@@ -59,11 +69,11 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 - [x] Language choice on first launch, changeable in Settings, with every text stored as a translation ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
 - [x] One themed selector for language, home, month, dates and reminder day, with no default system popups ([#6](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/6))
-- [ ] Home, calculator, charge breakdown, bill details and history
-- [ ] Block watch
-- [ ] Save, correct and replace a month; enter the actual bill
-- [ ] Storage on the phone, with a version number so later updates can migrate it
-- [ ] Empty, error and partial-month states
+- [x] Home, calculator, charge breakdown, bill details and history
+- [x] Block watch
+- [x] Save, correct and replace a month; enter the actual bill
+- [x] Storage on the phone, with a version number so later updates can migrate it
+- [x] Empty, error and partial-month states
 
 **Exit:** five people who have not seen BillPro each get an estimate from a real meter reading without help.
 
@@ -83,15 +93,15 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M4: Languages, Firebase, reminders and access
 
-- [ ] All text in English, Sinhala and Tamil, including errors and notifications ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
+- [ ] All text in English, Sinhala and Tamil, including errors and notifications. Written, and waiting for native reviewers. ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
 - [x] Firebase Analytics, on by default with a switch in Settings, without readings, amounts or home names ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
 - [x] Firebase Crashlytics, for both Android and JavaScript errors ([#3](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/3))
-- [ ] Firebase push notifications for news such as tariff changes ([#4](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/4))
+- [ ] Firebase push notifications for news such as tariff changes. Built, and waiting for a test on a real phone. ([#4](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/4))
 - [x] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on ([#34](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/34))
 - [x] Reminder survives a restart and a time change
 - [x] Screen reader, 200% text and 320 px width pass ([#36](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/36))
-- [ ] Separate About, Privacy and Terms pages, opened from the sidebar and Settings. Rates and sources go in About. ([#15](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/15))
-- [ ] Deep links on `billpro.web.app`, or `billprolk.web.app` if it is taken ([#16](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/16))
+- [ ] Separate About, Privacy and Terms pages, opened from the sidebar and Settings. Built, and waiting for a legal review. ([#15](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/15))
+- [ ] Deep links on `billprolk.web.app`. They still need the Play signing fingerprint. ([#16](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/16))
 
 **Exit:** both native speakers approve every screen on a phone. A test event, a test crash and a test push all arrive, and the app still works offline.
 
@@ -102,15 +112,16 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 - [x] More than one home. Open to everyone until the purchase exists. ([#40](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/40))
 - [x] PDF export with correct Sinhala and Tamil. Open to everyone until the purchase exists. ([#38](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/38))
 
-PDF risk: common JavaScript PDF libraries often break Sinhala and Tamil letter shapes. Print the page through Android's own print system instead, which needs a small native plugin. Try this early in the milestone.
+The PDF goes through Android's own print system, because common JavaScript PDF libraries often break Sinhala and Tamil letters. Text copied out of the PDF can still come out broken in those two languages.
 
 **Exit:** a shared card arrives readable in WhatsApp. Buy, restore after reinstalling, and refund all work with a Play test account.
 
 ## M6: Release
 
 - [ ] Real screenshots for [billpro-listing.md](billpro-listing.md), and remove anything the build does not do
-- [ ] Public privacy policy link, support email, Data safety form and government-app declaration. The policy and form must cover Firebase.
-- [ ] Check that Android backup of saved readings matches what the privacy policy says
+- [x] Public [privacy policy](https://billprolk.web.app/privacy) and support email
+- [ ] Data safety form and government-app declaration. The form must cover Firebase.
+- [ ] Check that Android backup of saved readings matches what the privacy policy says. Cloud backup is off. Copying to a new phone with Android's setup still needs a test.
 - [ ] Closed test, then a staged release
 
 **Exit:** closed testers report no wrong estimates and no open crash.
@@ -149,9 +160,9 @@ Do these only if the evidence supports them.
 Every bug or fix follows the same path:
 
 1. **Issue:** what happens, what should happen, steps and phone model
-2. **Branch:** `fix/<issue number>-<short name>`
+2. **Branch:** one branch per issue, from `main`
 3. **Pull request:** includes `Closes #<issue number>`, with a test that fails without the fix where possible
-4. **Merge:** after the checks pass
+4. **Merge:** after the checks pass. Then delete the branch, so only `main` remains.
 
 Wrong estimates come before every other bug.
 

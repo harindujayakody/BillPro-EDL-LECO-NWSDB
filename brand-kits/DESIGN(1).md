@@ -1,5 +1,7 @@
 # BillPro · Graphite design system
 
+> Describes the first Expo prototype, kept for reference only. The app now follows [the design system](../DESIGN.md) and [the brand guide](BRAND.md).
+
 Version 1.0 · Mobile product design and engineering handoff
 
 ## Product decisions

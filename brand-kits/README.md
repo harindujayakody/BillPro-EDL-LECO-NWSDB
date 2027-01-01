@@ -1,5 +1,7 @@
 # BillPro Graphite
 
+> Describes the first Expo prototype, kept for reference only. The app now follows [the design system](../DESIGN.md) and [the brand guide](BRAND.md).
+
 Mobile UI prototype for Sri Lankan household electricity and water estimates. The same React Native components render in the native project and web preview. The archive contains source, a lockfile, an interactive preview, brand and design guides, and model tests. It does not contain a signed application.
 
 ## Open the demo

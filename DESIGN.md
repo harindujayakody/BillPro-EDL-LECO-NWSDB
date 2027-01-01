@@ -112,17 +112,17 @@ components:
 
 # Design System: BillPro
 
-Status: direction for the first build, 1 January 2027. Nothing here has been rendered yet, so update it from the real screens after milestone M2.
+Updated 2 January 2027 from the built app. The values at the top of this file are the source for `src/tokens.css`, and a test fails when the colours differ.
 
-This file replaces `brand-kits/DESIGN(1).md` for the Capacitor app. `brand-kits/BRAND.md` still covers voice, number formats and the disclosure. Where the two differ, this file wins.
+The [brand guide](brand-kits/BRAND.md) covers the name, mark, voice and number formats.
 
 ## Overview
 
 **Creative North Star: "The Meter Face"**
 
-A meter does one job: it shows a number you can read from a metre away. BillPro does the same. One number owns each screen, set large in Geist Mono. Everything else is quiet.
+You can read a meter from a metre away because it shows one number. BillPro works the same way: each screen has one large number in Geist Mono, and everything around it stays plain.
 
-Boldness comes from scale, weight and solid colour. It never comes from gradients, glass, glow or decoration.
+The bold look comes from size, weight and solid colour, without gradients, glass, glow or decoration.
 
 **Key characteristics**
 
@@ -131,9 +131,9 @@ Boldness comes from scale, weight and solid colour. It never comes from gradient
 - Everything below them is plain white and flat
 - Motion explains where things went, then stops
 
-**What changed from the kit**
+**What changed from the first brand kit**
 
-| Kit | Now | Why |
+| First kit | Now | Why |
 |---|---|---|
 | Inter | Geist, Geist Mono, Noto Serif Sinhala | Owner's choice |
 | 32–33 px total | 56 px total | Bold direction |
@@ -161,8 +161,8 @@ Near-black and near-white carry the app. Colour names a utility or a direction o
 
 - **Mint** (#5CE3AD): a decrease, on graphite only.
 - **Peach** (#FFBD97): an increase, on graphite only.
-- **Evergreen** (#097651): switches that are on, and saved confirmations on white.
-- **Error** (#B3261E): invalid input only. A high bill is not an error.
+- **Evergreen** (#097651): reserved for confirmations on white. Nothing uses it yet.
+- **Error** (#B3261E): invalid input, messages that something failed, and delete buttons. A high bill is not an error.
 
 ### Neutral
 
@@ -178,13 +178,13 @@ Near-black and near-white carry the app. Colour names a utility or a direction o
 
 ## Typography
 
-**Interface:** Geist. **Numbers:** Geist Mono. **Sinhala:** Noto Serif Sinhala. **Tamil:** Noto Serif Tamil, proposed to match the Sinhala because neither Geist nor the Sinhala font contains Tamil.
+**Interface:** Geist. **Numbers:** Geist Mono. **Sinhala:** Noto Serif Sinhala. **Tamil:** Noto Serif Tamil, which matches the Sinhala. Neither Geist nor the Sinhala font contains Tamil.
 
 All four are open source (OFL 1.1) and bundled, so the app never loads a font from the internet.
 
 ### Hierarchy
 
-- **Amount** (Geist Mono 700, 56 px): the one number that owns the screen
+- **Amount** (Geist Mono 700, 56 px): the screen's main number
 - **Amount medium** (Geist Mono 700, 28 px): utility cards, reading inputs
 - **Number** (Geist Mono 600, 16 px): rows, tables, dates
 - **Title** (Geist 800, 24 px): screen titles
@@ -196,7 +196,7 @@ All four are open source (OFL 1.1) and bundled, so the app never loads a font fr
 
 **The Mono Number Rule.** Every digit the user reads as data is Geist Mono: money, units, days, months, readings. Digits inside a sentence stay in the sentence's font.
 
-**The Small Rs. Rule.** In large amounts, "Rs." is Geist 600 at 20 px on the same baseline. The digits are the hero.
+**The Small Rs. Rule.** In large amounts, "Rs." is Geist 600 at 20 px on the same baseline. The digits stand out.
 
 **The Sinhala Room Rule.** Sinhala and Tamil use line height 1.6 and zero letter spacing. Titles drop to weight 700 and may wrap to two lines. Never cut text off with "…".
 
@@ -210,19 +210,20 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 - 18 px side padding, 12 px between cards, 28 px between sections.
 - Draw edge to edge, and pad for the status bar, gesture bar and keyboard.
 - The main action sits at the bottom, within thumb reach, above the bottom bar, or above the keyboard when it is open.
-- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. The home switcher is at the top of Home. A menu button opens the sidebar.
+- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. With more than one home, the home selector is at the top of Home and History. A menu button opens the sidebar.
 - Scrolling content ends 24 px above the bar, so the bar never covers the last row.
 
 ### Screens
 
-| Screen | The number that owns it | Main action |
+| Screen | Main number | Main action |
 |---|---|---|
 | Home | This month's total | Tap amber or blue to add a reading |
 | Calculator | The estimate, updating as you type | Save reading |
 | Bill details | That bill's estimate | Enter actual bill |
-| History | Each month's total | Open a month |
+| History | Each bill's amount | Open a bill, or save all as a PDF |
 | Reminders | Day of the month | The switch that turns it on |
-| Settings | None | Language, homes, analytics switch, Pro, then a list with About, Privacy, Terms |
+| Settings | None | Language, news and reports switches, then a list with Homes, About, Privacy and Terms |
+| Homes | None | Add a home. Tap one to rename or delete it. |
 | About, Privacy, Terms | None | None |
 
 **First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
@@ -239,7 +240,7 @@ Flat. Depth comes from solid colour against near-white. Only three things float,
 
 - 18 px cards, 12 px buttons and inputs, 24 px on the bottom bar and the top of sheets
 - No pills, except the switch control
-- Lucide icons, 2 px stroke, 24 px, always with a text label. The Back arrow is the only icon that may stand alone.
+- Lucide icons, 2 px stroke, 24 px, always with a text label. Only the menu, Back and close buttons may stand alone, and each has a name for screen readers.
 - Icons are always outlined, including the selected tab. Filling a Lucide icon spoils its shape.
 
 ## Components
@@ -269,7 +270,7 @@ A solid graphite bar floating above the page: 72 px tall, 12 px from the sides a
 - **Not selected:** outlined icon and label in `#A9AEB7`.
 - **Labels** always show, at 12 px or larger. At large text sizes they wrap and the bar grows. Ask translators for the shortest natural word.
 - **Touch area:** the full quarter of the bar, 72 px tall.
-- **Badge:** an 8 px mint dot on Reminders when this month's reading is due. The screen reader says "reading due".
+- **Badge:** an 8 px mint dot with a 2 px graphite ring on Reminders when this month's reading is due. The screen reader says "reading due".
 - **On every page,** including inner ones, where the tab the user came from stays selected. Hidden only while the keyboard is open and on the first-launch language choice.
 - Tapping the selected tab scrolls to the top.
 
@@ -285,7 +286,7 @@ For a push message that arrives while the app is open. A graphite card at the to
 
 ### Block watch
 
-A horizontal bar on the electricity calculator and bill details, split at the real block limits for the billing days entered. A marker shows the current units. The sentence above it does the work:
+A horizontal bar on the electricity calculator and bill details, split at the real block limits for the billing days entered. A marker shows the current units. The sentence above it says what matters:
 
 > **8 units left** before your bill jumps by about Rs. 630
 
@@ -301,7 +302,8 @@ The figures come from the tariff engine, never from fixed text.
 
 - **Primary:** graphite, white text, 56 px, full width. One per screen.
 - **Secondary:** white with a field border.
-- **Pressed:** scales to 0.98. **Disabled:** canvas fill, secondary text, with the reason shown nearby.
+- **Delete:** the secondary button with error-colour text, then a solid error button to confirm.
+- **Pressed:** scales to 0.98. Form buttons are never disabled: pressing one too early shows what is missing. Share buttons wait until the picture is ready.
 - **Focus:** 3 px Main Blue outline with a 2 px gap. On blue and graphite, the outline is white. On amber, it is graphite.
 
 ### Selectors
@@ -318,13 +320,17 @@ A graphite picture of one bill: month, utility, units, breakdown and total. The 
 
 Bill details opens it as a preview in a bottom sheet, with WhatsApp first and "More apps" for Android's share menu. Without WhatsApp, both open the share menu.
 
+### PDF
+
+The history as a table on A4: month, utility, units, days, estimate and actual bill. It has the home's name when there is more than one, and says the amounts are estimates. The headings repeat on each page, and a row never splits across pages. Android's own print screen makes the file, so Sinhala and Tamil letters keep their shape.
+
 ### Bottom sheet
 
-For selectors, the share preview and confirming a replacement. Closes by button, backdrop, swipe or Android Back.
+For selectors, the share preview, editing a home, and confirming a replacement or deletion. Closes by button, backdrop, swipe or Android Back.
 
 ## Motion
 
-Motion shows where something came from or went. It never decorates and never makes anyone wait.
+Motion shows where something came from or went. It is never decoration, and nobody waits for it.
 
 ### Tokens
 
@@ -393,7 +399,7 @@ Use CSS and the browser's View Transitions. No animation library. Where View Tra
 
 ### Do
 
-- **Do** let one number own each screen.
+- **Do** give each screen one main number.
 - **Do** put graphite text on amber and white text on blue.
 - **Do** write "estimate" next to every calculated amount, and show the tariff date within one tap.
 - **Do** keep touch targets at 48 px or larger.

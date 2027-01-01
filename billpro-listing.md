@@ -1,7 +1,10 @@
 # BillPro: Google Play listing
 
-Describes the planned first version. Delete any line for a feature that is not in the build you publish.
-Sinhala and Tamil are drafts: have a native speaker review them before publishing.
+Text and settings for the first release. Before publishing:
+
+- Remove the **BILLPRO PRO** section if the purchase is not in that build.
+- Have native speakers review the Sinhala and Tamil. Both are drafts.
+- Add the block warning and picture sharing to the Sinhala and Tamil. Only the English has them.
 
 ## English (default, en-GB)
 
@@ -19,16 +22,17 @@ Estimate Sri Lanka electricity & water bills from meter readings. Works offline.
 ```
 Know your electricity and water bill before it arrives.
 
-BillPro is a bill calculator for homes in Sri Lanka. Enter your previous and current meter readings to see the units used, an estimated cost and how the charge is worked out.
+BillPro is a bill calculator for homes in Sri Lanka. Enter your previous and current meter readings to see the units you used, the estimated cost and how the charge is worked out.
 
 ELECTRICITY BILL CALCULATOR
 • Enter meter readings or units
 • Set the number of days in your billing period
 • See the energy charge and fixed charge separately
+• Know how many units are left before your bill jumps
 • Uses domestic electricity tariff rates
 
 WATER BILL CALCULATOR
-• Estimate a domestic water bill from your units
+• Estimate a domestic water bill from meter readings or units
 • See the usage charge and service charge separately
 
 TRACK YOUR USAGE
@@ -36,6 +40,7 @@ TRACK YOUR USAGE
 • Compare this month with earlier months
 • Enter your actual bill and compare it with the estimate
 • Set a reminder to read your meter
+• Share a bill as a picture
 
 PRIVATE AND SIMPLE
 • Works offline
@@ -183,11 +188,12 @@ Use real app screens.
 - App or game: App
 - Category: Tools
 - Price: free, with in-app purchases
-- Ads: declare "Yes" only if the build shows ads
+- Ads: no. Version 1.0 has none.
 - Target audience: 18 and over
 - Government apps declaration: not developed by or on behalf of a government
 - Data safety: complete it from the final build. Firebase Analytics, Crashlytics and push notifications collect data, so do not declare "nothing collected".
-- Privacy policy URL and support email: you need to supply both
+- Privacy policy: https://billprolk.web.app/privacy
+- Support email: apps@infiax.com
 
 ## Keywords to track weekly
 
