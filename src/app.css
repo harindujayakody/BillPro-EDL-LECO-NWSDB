@@ -7,6 +7,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  /* Keeps a focused field clear of the fixed button and bottom bar. */
+  scroll-padding-bottom: 110px;
 }
 
 body {
