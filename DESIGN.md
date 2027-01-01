@@ -137,7 +137,7 @@ Boldness comes from scale, weight and solid colour. It never comes from gradient
 | Inter | Geist, Geist Mono, Noto Serif Sinhala | Owner's choice |
 | 32–33 px total | 56 px total | Bold direction |
 | White utility cards with sparklines | Solid amber and blue cards with the amount | Bold direction |
-| Hamburger drawer with blur | Removed | It repeated the tabs and home switcher, and blur is slow in a WebView |
+| Hamburger drawer with blur | Drawer without blur, dragged by finger | Owner asked for a drawer. Blur is slow in a WebView. |
 | Amber text `#B66A00` | `#8F5200` | The old pair was 3.7:1, below the 4.5:1 minimum |
 | Input outline `#E3E4E8` | `#858A94` | The old outline was 1.3:1, hard to see in sunlight |
 | Plain white tab bar | Floating graphite bar with a sliding marker and animated icons | Owner asked for a richer bar |
@@ -208,8 +208,8 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 - Design width 390 px. Must work from 320 px. Content is capped at 500 px and centred.
 - 18 px side padding, 12 px between cards, 28 px between sections.
 - Draw edge to edge, and pad for the status bar, gesture bar and keyboard.
-- The main action sits at the bottom, within thumb reach, above the keyboard.
-- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. The home switcher is at the top of Home.
+- The main action sits at the bottom, within thumb reach, above the bottom bar, or above the keyboard when it is open.
+- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. The home switcher is at the top of Home. A menu button opens the sidebar.
 - Scrolling content ends 24 px above the bar, so the bar never covers the last row.
 
 ### Screens
@@ -221,16 +221,18 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 | Bill details | That bill's estimate | Enter actual bill |
 | History | Each month's total | Open a month |
 | Reminders | Day of the month | Turn on |
-| Settings | None | Language, homes, analytics switch, rates and sources, Pro, about |
+| Settings | None | Language, homes, analytics switch, Pro, About, Privacy, Terms |
+| About, Privacy, Terms | None | None |
 
 **First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
 
 ## Elevation & Depth
 
-Flat. Depth comes from solid colour against near-white. Only two things float, and only they have a shadow:
+Flat. Depth comes from solid colour against near-white. Only three things float, and only they have a shadow:
 
 - **Bottom bar:** `0 8px 24px rgba(21, 23, 25, 0.20)`
 - **Bottom sheet:** `0 -8px 32px rgba(21, 23, 25, 0.16)`, over a 40% graphite backdrop
+- **Sidebar:** `8px 0 32px rgba(21, 23, 25, 0.16)`, over the same backdrop
 
 ## Shapes
 
@@ -265,7 +267,7 @@ A solid graphite bar floating above the page: 72 px tall, 12 px from the sides a
 - **Labels** always show, at 12 px or larger. At large text sizes they wrap and the bar grows. Ask translators for the shortest natural word.
 - **Touch area:** the full quarter of the bar, 72 px tall.
 - **Badge:** an 8 px mint dot on Reminders when this month's reading is due. The screen reader says "reading due".
-- **Hidden** when the keyboard is open and on inner screens such as the calculator.
+- **On every page,** including inner ones, where the tab the user came from stays selected. Hidden only while the keyboard is open and on the first-launch language choice.
 - Tapping the selected tab scrolls to the top.
 
 ### Block watch
@@ -292,6 +294,14 @@ The figures come from the tariff engine, never from fixed text.
 ### Selectors
 
 Every selector (language, home, month, dates, reminder day) is a themed field that opens the bottom sheet. Never use the default Android or browser popup. Options are at least 48 px tall. The selected one has a check mark and weight 700. Long Sinhala and Tamil options wrap.
+
+### Sidebar
+
+Opens from the left by the menu button or a drag that starts just inside the screen edge, because Android uses the edge itself for Back. It follows the finger, can be reversed mid-way, and settles open or closed by distance and speed. Holds Settings, About, Privacy and Terms. Closes by drag, backdrop, button or Android Back.
+
+### Share card
+
+A graphite picture of one bill: month, utility, units, breakdown and total. It always says "Estimate" and shows the tariff date.
 
 ### Bottom sheet
 
@@ -348,7 +358,8 @@ Android notes:
 | Open a screen | New screen fades in and moves 24 px from the right, 240 ms |
 | Go back | The reverse, 160 ms |
 | Switch tab | The page cross-fades, 160 ms. In the bar, the white block slides to the new tab in 240 ms while the icon fills and plays its motion once. |
-| Open an inner screen | The bottom bar slides down and fades, 160 ms. It returns on the way back. |
+| Open an inner screen | The bottom bar stays still |
+| Open the sidebar | Follows the finger. By button, slides in 240 ms and out 160 ms. |
 | Open a sheet | Rises from the bottom 240 ms, leaves in 160 ms |
 | Utility card to calculator | The card's colour expands into the calculator header, 240 ms |
 | Estimate changes while typing | Instant. Digits never roll. |

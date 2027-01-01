@@ -71,8 +71,9 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 - [ ] Android system splash: graphite with the white bolt
 - [ ] Invisible handover, then the splash contracts into the total card
-- [ ] Floating bottom bar: sliding marker, filled icons and one short motion per icon
-- [ ] Screen, tab and sheet transitions
+- [ ] Floating bottom bar on every page: sliding marker, filled icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
+- [ ] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
+- [ ] Sidebar drawer that follows the finger, iOS style ([#14](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/14))
 - [ ] Reduced-motion version
 - [ ] Splash leaves even if loading fails
 
@@ -87,24 +88,26 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 - [ ] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on
 - [ ] Reminder survives a restart and a time change
 - [ ] Screen reader, 200% text and 320 px width pass
-- [ ] Rates and sources, About and privacy screens
+- [ ] Separate About, Privacy and Terms pages, opened from the sidebar and Settings. Rates and sources go in About. ([#15](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/15))
+- [ ] Deep links on `billpro.web.app`, or `billprolk.web.app` if it is taken ([#16](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/16))
 
 **Exit:** both native speakers approve every screen on a phone. A test event, a test crash and a test push all arrive, and the app still works offline.
 
-## M5: Pro
+## M5: Sharing and Pro
 
+- [ ] Share a bill as a picture card, with a WhatsApp button ([#11](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/11))
 - [ ] One-time purchase and restore through Google Play
 - [ ] More than one home
 - [ ] PDF export with correct Sinhala and Tamil
 
 PDF risk: common JavaScript PDF libraries often break Sinhala and Tamil letter shapes. Print the page through Android's own print system instead, which needs a small native plugin. Try this early in the milestone.
 
-**Exit:** buy, restore after reinstalling, and refund all work with a Play test account.
+**Exit:** a shared card arrives readable in WhatsApp. Buy, restore after reinstalling, and refund all work with a Play test account.
 
 ## M6: Release
 
 - [ ] Real screenshots for [billpro-listing.md](billpro-listing.md), and remove anything the build does not do
-- [ ] Privacy policy, support email, Data safety form and government-app declaration. The policy and form must cover Firebase.
+- [ ] Public privacy policy link, support email, Data safety form and government-app declaration. The policy and form must cover Firebase.
 - [ ] Check that Android backup of saved readings matches what the privacy policy says
 - [ ] Closed test, then a staged release
 

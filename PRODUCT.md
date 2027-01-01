@@ -59,6 +59,8 @@ A mid-month reading can warn someone in time to act. We call this feature **Bloc
 7. English, Sinhala and Tamil, chosen on first launch and changeable in Settings
 8. Works offline, with no sign-up
 9. Push notifications for news such as tariff changes
+10. Share a bill as a picture card, by WhatsApp or any other app
+11. About, Privacy and Terms pages, and links that open the app
 
 ### Version 1.0, Pro (one-time purchase)
 
@@ -82,7 +84,7 @@ Both calculators stay free.
 - Correcting a reading keeps the actual bill amount already entered.
 - Reject blanks, negative use and non-numeric input. Zero use is valid.
 - Every saved estimate keeps the tariff version that produced it, so old records do not change when rates do.
-- Readings, bills and home names stay on the phone. Firebase receives only usage events, crash reports and the token needed for push notifications. Analytics is on by default, with a switch in Settings to turn it off.
+- Readings, bills and home names stay on the phone, unless the user shares a bill card. Firebase receives only usage events, crash reports and the token needed for push notifications. Analytics is on by default, with a switch in Settings to turn it off.
 
 ### Terminology
 
