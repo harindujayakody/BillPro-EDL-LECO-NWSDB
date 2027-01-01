@@ -182,6 +182,12 @@ svg {
   fill: currentColor;
 }
 
+/* Long words break instead of overflowing when text is enlarged. */
+.topbar h1,
+.watch p span {
+  min-width: 0;
+}
+
 /* Amounts never wrap or shorten: they step down in size instead. */
 
 .amount {
@@ -260,7 +266,7 @@ svg {
 .page .utility {
   display: grid;
   flex: 1 1 8.5rem;
-  grid-template-columns: auto;
+  max-width: 100%;
   align-content: space-between;
   gap: var(--space-xs);
   min-height: 148px;
@@ -320,6 +326,7 @@ svg {
 }
 
 .text-button {
+  max-width: 100%;
   min-height: 48px;
   padding-inline: var(--space-sm);
   margin-right: calc(var(--space-sm) * -1);
@@ -741,6 +748,7 @@ input.box {
 .tabbar button {
   display: grid;
   flex: 1 1 0;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
   gap: 2px;
