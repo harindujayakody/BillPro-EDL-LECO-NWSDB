@@ -5,6 +5,14 @@ const config: CapacitorConfig = {
   appId: 'lk.infiax.billpro',
   appName: 'BillPro',
   webDir: 'dist',
+  plugins: {
+    SystemBars: {
+      // Dark bar icons, because the app is always light.
+      style: 'LIGHT',
+      // The page runs under the bars from the first frame, so the splash never shifts.
+      initialViewportFitValueHint: 'cover',
+    },
+  },
 }
 
 export default config

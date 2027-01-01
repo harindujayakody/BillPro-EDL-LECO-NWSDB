@@ -69,7 +69,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M3: Splash and motion
 
-- [ ] Android system splash: graphite with the white bolt
+- [ ] App icon and Android splash from the brand kit
 - [ ] Invisible handover, then the splash contracts into the total card
 - [ ] Floating bottom bar on every page: sliding marker, filled icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
 - [ ] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
