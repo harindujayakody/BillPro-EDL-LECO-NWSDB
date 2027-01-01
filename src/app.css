@@ -839,6 +839,19 @@ input.box {
   color: var(--surface);
 }
 
+/* Share card. The height is held, so the sheet does not jump when the picture arrives. */
+.card-preview {
+  display: grid;
+  place-items: center;
+  height: min(46dvh, 420px);
+}
+
+.card-preview img {
+  max-width: 100%;
+  max-height: min(46dvh, 420px);
+  border-radius: var(--radius-control);
+}
+
 /* Drawer */
 
 /* Opening and closing moves the focus. The outline is for keyboards, not for a finger. */

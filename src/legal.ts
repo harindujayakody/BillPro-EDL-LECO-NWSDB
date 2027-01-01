@@ -10,7 +10,7 @@ export const privacy: Record<Language, Section[]> = {
   en: [
     {
       heading: 'In short',
-      text: ['Your readings and bills stay on your phone. BillPro does not send them to us or to anyone else.'],
+      text: ['Your readings and bills stay on your phone unless you share one yourself. BillPro never sends them to us.'],
     },
     {
       heading: 'What is kept on your phone',
@@ -24,6 +24,12 @@ export const privacy: Record<Language, Section[]> = {
       text: [
         'Nothing. This version has no account, advertising, analytics or crash reports.',
         'If a later version adds any of these, this page will change first and say what is sent and how to turn it off.',
+      ],
+    },
+    {
+      heading: 'Sharing a bill',
+      text: [
+        'If you choose to share a bill, BillPro makes a picture of it and gives it only to the app you pick, such as WhatsApp. That app’s own privacy policy then applies.',
       ],
     },
     {
@@ -41,7 +47,7 @@ export const privacy: Record<Language, Section[]> = {
   si: [
     {
       heading: 'කෙටියෙන්',
-      text: ['ඔබේ කියවීම් සහ බිල්පත් ඔබේ දුරකථනයේම පවතී. BillPro ඒවා අපට හෝ වෙනත් කිසිවෙකුට හෝ යවන්නේ නැත.'],
+      text: ['ඔබම බෙදා නොගන්නේ නම්, ඔබේ කියවීම් සහ බිල්පත් ඔබේ දුරකථනයේම පවතී. BillPro කිසි විටෙක ඒවා අපට යවන්නේ නැත.'],
     },
     {
       heading: 'ඔබේ දුරකථනයේ තබා ගන්නා දේ',
@@ -55,6 +61,12 @@ export const privacy: Record<Language, Section[]> = {
       text: [
         'කිසිවක් නැත. මෙම අනුවාදයේ ගිණුම්, දැන්වීම්, භාවිත විශ්ලේෂණ හෝ බිඳවැටීම් වාර්තා නැත.',
         'පසු අනුවාදයකට මේවායින් එකක් එක් කළහොත්, පළමුව මෙම පිටුව වෙනස් කර, යවන දේ සහ එය නවත්වන ආකාරය සඳහන් කරමු.',
+      ],
+    },
+    {
+      heading: 'බිල්පතක් බෙදාගැනීම',
+      text: [
+        'ඔබ බිල්පතක් බෙදාගැනීමට තෝරාගත්තොත්, BillPro එහි පින්තූරයක් සාදා ඔබ තෝරන යෙදුමට පමණක් ලබා දෙයි. උදාහරණයක් ලෙස WhatsApp. ඉන්පසු එම යෙදුමේ පෞද්ගලිකත්ව ප්‍රතිපත්තිය අදාළ වේ.',
       ],
     },
     {
@@ -72,7 +84,7 @@ export const privacy: Record<Language, Section[]> = {
   ta: [
     {
       heading: 'சுருக்கமாக',
-      text: ['உங்கள் அளவீடுகளும் கட்டணங்களும் உங்கள் தொலைபேசியிலேயே இருக்கும். BillPro அவற்றை எங்களுக்கோ வேறு யாருக்குமோ அனுப்பாது.'],
+      text: ['நீங்களே பகிராத வரை, உங்கள் அளவீடுகளும் கட்டணங்களும் உங்கள் தொலைபேசியிலேயே இருக்கும். BillPro அவற்றை எங்களுக்கு ஒருபோதும் அனுப்பாது.'],
     },
     {
       heading: 'உங்கள் தொலைபேசியில் சேமிக்கப்படுபவை',
@@ -86,6 +98,12 @@ export const privacy: Record<Language, Section[]> = {
       text: [
         'எதுவும் இல்லை. இந்தப் பதிப்பில் கணக்கு, விளம்பரம், பயன்பாட்டுப் பகுப்பாய்வு, செயலிழப்பு அறிக்கைகள் எதுவும் இல்லை.',
         'பின்னர் இவற்றில் ஒன்று சேர்க்கப்பட்டால், முதலில் இந்தப் பக்கம் மாறும். என்ன அனுப்பப்படுகிறது, எப்படி நிறுத்துவது என்பதும் இங்கே இருக்கும்.',
+      ],
+    },
+    {
+      heading: 'கட்டணத்தைப் பகிர்தல்',
+      text: [
+        'நீங்கள் ஒரு கட்டணத்தைப் பகிரத் தேர்ந்தெடுத்தால், BillPro அதன் படத்தை உருவாக்கி நீங்கள் தேர்ந்தெடுக்கும் செயலிக்கு மட்டும் கொடுக்கும். உதாரணமாக WhatsApp. பின்னர் அந்தச் செயலியின் தனியுரிமைக் கொள்கை பொருந்தும்.',
       ],
     },
     {

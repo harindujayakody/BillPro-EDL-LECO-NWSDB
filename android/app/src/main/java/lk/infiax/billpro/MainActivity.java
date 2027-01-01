@@ -39,6 +39,7 @@ public class MainActivity extends BridgeActivity {
                 });
             }
         });
+        registerPlugin(BillSharePlugin.class);
         super.onCreate(savedInstanceState);
         getBridge().getWebView().addJavascriptInterface(this, "AndroidSplash");
         // The app is always light, so the bar icons stay dark when the phone uses a dark theme.
