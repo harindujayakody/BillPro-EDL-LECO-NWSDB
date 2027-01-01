@@ -16,7 +16,7 @@ import {
 import { type ComponentProps, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
-import { type Bill, digits, money, readingDue, unitOf, units as unitText, type Utility } from './model'
+import { type Bill, digits, homesOf, money, readingDue, switchHome, unitOf, units as unitText, type Utility } from './model'
 import { back, go, openLink, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
 import type { News } from './news'
 import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from './tariff'
@@ -163,7 +163,28 @@ export function Selector<V extends string>(props: {
   )
 }
 
-export function NumberField({
+/** Changes the home on the screen. Nothing while there is only one. */
+export function HomePicker() {
+  const { data, update, t } = useApp()
+  const homes = homesOf(data)
+  if (homes.length === 1) return null
+  return (
+    <Selector
+      label={t('house')}
+      options={homes.map((h) => ({ value: String(h.id), label: h.name || t('myHome') }))}
+      value={String(data.home?.id)}
+      onPick={(id) => update((d) => switchHome(d, Number(id)))}
+    />
+  )
+}
+
+/** The name of the home on the screen, when there are more. */
+export function useHomeName() {
+  const { data, t } = useApp()
+  return data.otherHomes?.length ? data.home?.name || t('myHome') : undefined
+}
+
+export function Field({
   label,
   error,
   hint,

@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AppContext } from './context'
 import { phoneLanguage, translator } from './i18n'
-import type { Data } from './model'
+import { type Data, monthOf, nextReading, switchHome } from './model'
 import { Drawer } from './drawer'
-import { keepPlace, listenForAndroidBack, listenForLinks, scrollToStart, useRoute, useSheet } from './nav'
+import { keepPlace, listenForAndroidBack, listenForLinks, openPath, scrollToStart, useRoute, useSheet } from './nav'
 import { listenForNews, type News, startNews, stopNews } from './news'
 import { fontsReady, playOpening } from './opening'
 import { Notice, TabBar } from './parts'
@@ -12,6 +12,7 @@ import { setReports, track } from './reports'
 import { BillDetails } from './screens/BillDetails'
 import { Calculator } from './screens/Calculator'
 import { Home } from './screens/Home'
+import { Homes } from './screens/Homes'
 import { About, ChooseLanguage, HistoryScreen, Legal, Reminders, Settings } from './screens/Other'
 import { emptyData, loadData, saveData, setDamagedDataAside } from './storage'
 
@@ -31,13 +32,25 @@ export function App() {
         latest.current = loaded
         setReports(loaded.reports !== false)
         setData(loaded)
+        return true
       },
-      () => setData('failed'),
+      () => {
+        setData('failed')
+        return false
+      },
     )
 
   useEffect(() => {
-    load()
-    const listeners = [listenForAndroidBack(), listenForLinks(), ...listenForNews(setNews), ...listenForReminder()]
+    const loaded = load()
+    /** A tap on the reminder opens the home and calculator that still need a reading. */
+    const openReading = async () => {
+      // Before loading there is only empty data, which must never be saved.
+      if (!(await loaded)) return
+      const next = nextReading(latest.current, monthOf(new Date()))
+      if (next) await update((d) => switchHome(d, next.home))
+      openPath(`calc/${next?.utility ?? 'electricity'}`)
+    }
+    const listeners = [listenForAndroidBack(), listenForLinks(), ...listenForNews(setNews), ...listenForReminder(openReading)]
     return () => listeners.forEach((listener) => listener.then((l) => l.remove()))
   }, [])
 
@@ -62,16 +75,14 @@ export function App() {
     else if (wantsNews === false) stopNews()
   }, [wantsNews, language])
 
-  const reminder = typeof data === 'object' && data.language ? data.reminder : undefined
-  const bills = typeof data === 'object' ? data.bills : undefined
   useEffect(() => {
-    if (!reminder || !bills) return
-    const plan = () => void (document.hidden || planReminders(reminder, bills, language))
+    if (typeof data !== 'object' || !data.language || !data.reminder) return
+    const plan = () => void (document.hidden || planReminders(data, language))
     plan()
     // The permission or the clock can change while the app is in the background.
     document.addEventListener('visibilitychange', plan)
     return () => document.removeEventListener('visibilitychange', plan)
-  }, [reminder, bills, language])
+  }, [data, language])
 
   const ready = data !== 'loading'
   useLayoutEffect(() => {
@@ -146,9 +157,11 @@ export function App() {
   const bill = data.bills.find((b) => b.utility === utility && b.month === month)
   const inner =
     screen === 'calc' ? (
-      <Calculator key={`${utility}/${month}`} utility={utility} bill={bill} />
+      <Calculator key={`${data.home?.id}/${utility}/${month}`} utility={utility} bill={bill} />
     ) : screen === 'bill' && bill ? (
       <BillDetails bill={bill} />
+    ) : screen === 'homes' ? (
+      <Homes />
     ) : screen === 'about' ? (
       <About />
     ) : screen === 'privacy' || screen === 'terms' ? (

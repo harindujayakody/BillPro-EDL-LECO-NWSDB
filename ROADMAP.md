@@ -99,7 +99,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 - [x] Share a bill as a picture card, with a WhatsApp button ([#11](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/11))
 - [ ] One-time purchase and restore through Google Play
-- [ ] More than one home
+- [x] More than one home. Open to everyone until the purchase exists. ([#40](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/40))
 - [x] PDF export with correct Sinhala and Tamil. Open to everyone until the purchase exists. ([#38](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/38))
 
 PDF risk: common JavaScript PDF libraries often break Sinhala and Tamil letter shapes. Print the page through Android's own print system instead, which needs a small native plugin. Try this early in the milestone.

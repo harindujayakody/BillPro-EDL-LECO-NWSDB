@@ -582,6 +582,13 @@ input.box {
   text-align: left;
 }
 
+/* A home can have any name, also one long word. */
+.selector,
+.options button,
+.rows strong:not(.num) {
+  overflow-wrap: anywhere;
+}
+
 .note {
   color: var(--secondary);
   font-size: var(--text-label);

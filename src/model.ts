@@ -24,8 +24,14 @@ export type Bill = {
  * `reports` is usage and crash reports. They are on unless it is false.
  * `news` is push messages. They are off unless it is true.
  * `reminder.day` is 1 to 28, so every month has it.
+ * `bills` belong to `home`, the one on the screen. The other homes wait in `otherHomes` with their own bills.
  */
-export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; reminder?: { on: boolean; day: number }; bills: Bill[] }
+export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; reminder?: { on: boolean; day: number }; home?: HomeName; bills: Bill[]; otherHomes?: HomeRecord[] }
+
+/** An empty name shows as "My home" in the user's language. */
+type HomeName = { id: number; name: string }
+
+export type HomeRecord = HomeName & { bills: Bill[] }
 
 /** Adds a bill, or replaces that utility's one for the month and keeps its actual amount. Newest first. */
 export function putBill(bills: Bill[], bill: Bill): Bill[] {
@@ -98,12 +104,51 @@ export function nextToRead(bills: Bill[], month: string): Utility | undefined {
   return (['electricity', 'water'] as const).find((u) => used.has(u) && !bills.some((b) => b.utility === u && b.month === month))
 }
 
-/** The next 12 reminders, at 9 in the morning. A month with all its readings saved has none. */
-export const reminderDates = (day: number, bills: Bill[], now: Date): Date[] =>
+const currentHome = ({ home = { id: 1, name: '' }, bills }: Data): HomeRecord => ({ ...home, bills })
+
+/** All homes, in the order they were added. */
+export const homesOf = (data: Data): HomeRecord[] => [currentHome(data), ...(data.otherHomes ?? [])].sort((a, b) => a.id - b.id)
+
+export function switchHome(data: Data, id: number): Data {
+  const homes = homesOf(data)
+  const next = homes.find((h) => h.id === id)
+  if (!next) return data
+  return { ...data, home: { id, name: next.name }, bills: next.bills, otherHomes: homes.filter((h) => h !== next) }
+}
+
+/** The new home is shown next, so the first reading goes into it. */
+export function addHome(data: Data, name: string): Data {
+  const id = homesOf(data).at(-1)!.id + 1
+  return switchHome({ ...data, otherHomes: [...(data.otherHomes ?? []), { id, name, bills: [] }] }, id)
+}
+
+export const renameHome = (data: Data, id: number, name: string): Data =>
+  currentHome(data).id === id
+    ? { ...data, home: { id, name } }
+    : { ...data, otherHomes: data.otherHomes?.map((h) => (h.id === id ? { ...h, name } : h)) }
+
+/** Removes a home and its bills. The last home stays. */
+export function removeHome(data: Data, id: number): Data {
+  const other = homesOf(data).find((h) => h.id !== id)
+  if (!other) return data
+  const shown = currentHome(data).id === id ? switchHome(data, other.id) : data
+  return { ...shown, otherHomes: shown.otherHomes?.filter((h) => h.id !== id) }
+}
+
+/** The first missing reading of the month. Looks at the home on the screen first. */
+export function nextReading(data: Data, month: string): { home: number; utility: Utility } | undefined {
+  for (const { id, bills } of [currentHome(data), ...(data.otherHomes ?? [])]) {
+    const utility = nextToRead(bills, month)
+    if (utility) return { home: id, utility }
+  }
+}
+
+/** The next 12 reminders, at 9 in the morning. A month with all its readings saved in every home has none. */
+export const reminderDates = (day: number, data: Data, now: Date): Date[] =>
   Array.from({ length: 13 }, (_, i) => new Date(now.getFullYear(), now.getMonth() + i, day, 9))
-    .filter((at) => at > now && nextToRead(bills, monthOf(at)) !== undefined)
+    .filter((at) => at > now && nextReading(data, monthOf(at)) !== undefined)
     .slice(0, 12)
 
 /** The day has come and this month still needs a reading. */
-export const readingDue = ({ reminder, bills }: Data, now: Date) =>
-  reminder?.on === true && now.getDate() >= reminder.day && nextToRead(bills, monthOf(now)) !== undefined
+export const readingDue = (data: Data, now: Date) =>
+  data.reminder?.on === true && now.getDate() >= data.reminder.day && nextReading(data, monthOf(now)) !== undefined

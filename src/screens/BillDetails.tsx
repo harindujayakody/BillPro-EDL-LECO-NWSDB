@@ -5,7 +5,7 @@ import { useApp } from '../context'
 import { dateName } from '../i18n'
 import { type Bill, money, parseNumber, putBill, unitOf, units } from '../model'
 import { back, go, useSheet } from '../nav'
-import { Amount, BlockWatch, Charges, NumberField, Sheet, TopBar } from '../parts'
+import { Amount, BlockWatch, Charges, Field, Sheet, TopBar } from '../parts'
 import { tariffById } from '../tariff'
 
 function ActualBill({ bill }: { bill: Bill }) {
@@ -30,7 +30,7 @@ function ActualBill({ bill }: { bill: Bill }) {
 
   return (
     <form onSubmit={submit} noValidate>
-      <NumberField
+      <Field
         label={t('actualBill')}
         value={typed}
         onChange={(e) => setTyped(e.target.value)}
