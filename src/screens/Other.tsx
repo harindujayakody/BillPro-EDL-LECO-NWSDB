@@ -1,10 +1,11 @@
 import { App as AppInfo } from '@capacitor/app'
+import { registerPlugin } from '@capacitor/core'
 import { ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
 import { contact, legalUpdated, privacy, terms } from '../legal'
-import { type Data, type Language, monthOf, reminderDates } from '../model'
+import { type Bill, type Data, type Language, money, monthOf, reminderDates, unitOf, units } from '../model'
 import { go } from '../nav'
 import { askForNotifications, notificationsAllowed } from '../news'
 import { BillRows, MainTitle, Options, Selector, Switch, TopBar } from '../parts'
@@ -33,13 +34,73 @@ export function ChooseLanguage({ onDone }: { onDone: (language: Language) => voi
   )
 }
 
+const PrintPage = registerPlugin<{ print: (options: { name: string }) => Promise<void> }>('PrintPage')
+
+/** Today, as YYYY-MM-DD. */
+const today = () => `${monthOf(new Date())}-${String(new Date().getDate()).padStart(2, '0')}`
+
+/** What the PDF shows. Hidden on the screen. Android prints the page, so Sinhala and Tamil letters keep their shape. */
+function Report({ bills }: { bills: Bill[] }) {
+  const { t, language } = useApp()
+  return (
+    <section className="report">
+      <h1>{t('pdfTitle')}</h1>
+      <p>BillPro · {dateName(today(), language)}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>{t('billMonth')}</th>
+            <th />
+            <th>{t('unitsMode')}</th>
+            <th>{t('billingDays')}</th>
+            <th>{t('estimate')}</th>
+            <th>{t('actualBill')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bills.map((b) => (
+            <tr key={`${b.utility}/${b.month}`}>
+              <td>{dateName(b.month, language)}</td>
+              <td>{t(b.utility)}</td>
+              <td className="num">
+                {units(b.units)} {unitOf[b.utility]}
+              </td>
+              <td className="num">{b.days}</td>
+              <td className="num">{money(b.estimate.total)}</td>
+              <td className="num">{b.actual === undefined ? '–' : money(b.actual)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{t('disclosure')}</p>
+    </section>
+  )
+}
+
 export function HistoryScreen() {
   const { data, t } = useApp()
+  const [failed, setFailed] = useState(false)
+  // shortcut: open to everyone. It moves behind Pro when the purchase exists.
+  const print = () => {
+    setFailed(false)
+    PrintPage.print({ name: `BillPro-${today()}` }).catch(() => setFailed(true))
+  }
   return (
     <main className="page">
       <MainTitle>{t('history')}</MainTitle>
       {data.bills.length > 0 ? (
-        <BillRows bills={data.bills} />
+        <>
+          <BillRows bills={data.bills} />
+          {failed && (
+            <p className="note error" role="alert">
+              {t('pdfFailed')}
+            </p>
+          )}
+          <button type="button" className="secondary" onClick={print}>
+            {t('savePdf')}
+          </button>
+          <Report bills={data.bills} />
+        </>
       ) : (
         <div className="empty">
           <p>{t('historyEmpty')}</p>

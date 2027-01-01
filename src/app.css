@@ -1423,3 +1423,69 @@ input.box {
     animation: fade-in 120ms both !important;
   }
 }
+
+/* The PDF of the history */
+
+@media screen {
+  .page > .report {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+  }
+
+  body {
+    background: #fff;
+    font-size: 10pt;
+  }
+
+  #root > :not(.page),
+  .page > :not(.report) {
+    display: none !important;
+  }
+
+  .page {
+    display: block;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .page > .report {
+    display: block;
+  }
+
+  .report h1 {
+    font-size: 18pt;
+  }
+
+  .report table {
+    width: 100%;
+    margin-block: 6mm;
+    border-collapse: collapse;
+  }
+
+  .report :is(th, td) {
+    padding: 1.5mm 3mm 1.5mm 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .report :is(th, td):nth-child(n + 3) {
+    padding-right: 0;
+    padding-left: 3mm;
+    text-align: right;
+  }
+
+  .report td {
+    white-space: nowrap;
+  }
+
+  .report :is(tr, p) {
+    break-inside: avoid;
+  }
+}
