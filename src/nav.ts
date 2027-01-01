@@ -118,21 +118,23 @@ export const listenForAndroidBack = () =>
     else App.minimizeApp()
   })
 
-/** Opens a web link, also when the app was closed. Everything above the tab leaves the history, so Back goes Home. */
-export const listenForLinks = () =>
-  App.addListener('appUrlOpen', ({ url }) => {
-    const path = linkPath(url)
-    const open = () => {
-      if (depth(path) === 0) return openTab(path)
-      if (read() !== '') history.replaceState(null, '', '#/')
-      go(path)
-    }
-    const steps = depth(read()) + (history.state?.sheet ? 1 : 0)
-    if (steps === 0 || history.length <= steps) return open()
-    // Waits for the hash change that follows, so the two moves stay in order.
-    addEventListener('popstate', () => setTimeout(open), { once: true })
-    history.go(-steps)
-  })
+/** Opens a web link. Everything above the tab leaves the history, so Back goes Home. */
+export function openLink(url: string) {
+  const path = linkPath(url)
+  const open = () => {
+    if (depth(path) === 0) return openTab(path)
+    if (read() !== '') history.replaceState(null, '', '#/')
+    go(path)
+  }
+  const steps = depth(read()) + (history.state?.sheet ? 1 : 0)
+  if (steps === 0 || history.length <= steps) return open()
+  // Waits for the hash change that follows, so the two moves stay in order.
+  addEventListener('popstate', () => setTimeout(open), { once: true })
+  history.go(-steps)
+}
+
+/** Also runs for the link that started the app. */
+export const listenForLinks = () => App.addListener('appUrlOpen', ({ url }) => openLink(url))
 
 /** A sheet is a history step, so Android Back closes it. */
 export function useSheet() {

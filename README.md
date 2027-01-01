@@ -41,3 +41,14 @@ Usage and crash reports go to the Firebase project `billprolk`. The app builds a
 https://billprolk.web.app holds the public Privacy, Terms and About pages, built from the app's own texts. Build it with `npm run web`. Publish it with `firebase deploy --only hosting` after any change to those texts.
 
 Links to its pages open the matching screen in the app: `/`, `/calc/electricity`, `/calc/water`, `/history`, `/settings`, `/about`, `/privacy` and `/terms`. Android asks the website for permission in `web/static/.well-known/assetlinks.json`. It lists the test build's fingerprint. Add the Play signing fingerprint before release.
+
+## Push messages
+
+News, such as a rate change, goes to people who turned on **News and rate changes** in Settings. Each language is a topic: `news_en`, `news_si` and `news_ta`.
+
+1. In the Firebase console, open **Messaging** and create a **Firebase Notification message**.
+2. Write the title and text in one language. Choose **Topic** as the target, then that language's topic.
+3. To open a screen on tap, add the custom data key `link` with an address from the list above, such as `https://billprolk.web.app/about`.
+4. Repeat for the other two languages.
+
+Never add a service account key to this repo or the app.
