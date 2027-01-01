@@ -7,11 +7,12 @@ import { listenForAndroidBack, listenForLinks, scrollToStart, useRoute, useSheet
 import { listenForNews, type News, startNews, stopNews } from './news'
 import { fontsReady, playOpening } from './opening'
 import { Notice, TabBar } from './parts'
+import { listenForReminder, planReminders } from './reminder'
 import { setReports, track } from './reports'
 import { BillDetails } from './screens/BillDetails'
 import { Calculator } from './screens/Calculator'
 import { Home } from './screens/Home'
-import { About, ChooseLanguage, HistoryScreen, Legal, Settings } from './screens/Other'
+import { About, ChooseLanguage, HistoryScreen, Legal, Reminders, Settings } from './screens/Other'
 import { emptyData, loadData, saveData, setDamagedDataAside } from './storage'
 
 export function App() {
@@ -36,7 +37,7 @@ export function App() {
 
   useEffect(() => {
     load()
-    const listeners = [listenForAndroidBack(), listenForLinks(), ...listenForNews(setNews)]
+    const listeners = [listenForAndroidBack(), listenForLinks(), ...listenForNews(setNews), ...listenForReminder()]
     return () => listeners.forEach((listener) => listener.then((l) => l.remove()))
   }, [])
 
@@ -54,6 +55,17 @@ export function App() {
     if (wantsNews) startNews(language)
     else if (wantsNews === false) stopNews()
   }, [wantsNews, language])
+
+  const reminder = typeof data === 'object' && data.language ? data.reminder : undefined
+  const bills = typeof data === 'object' ? data.bills : undefined
+  useEffect(() => {
+    if (!reminder || !bills) return
+    const plan = () => void (document.hidden || planReminders(reminder, bills, language))
+    plan()
+    // The permission or the clock can change while the app is in the background.
+    document.addEventListener('visibilitychange', plan)
+    return () => document.removeEventListener('visibilitychange', plan)
+  }, [reminder, bills, language])
 
   const ready = data !== 'loading'
   useLayoutEffect(() => {
@@ -140,7 +152,7 @@ export function App() {
   return (
     <AppContext value={{ data, update, language, t, menu }}>
       {alert}
-      {inner ?? (screen === 'history' ? <HistoryScreen /> : screen === 'settings' ? <Settings /> : <Home />)}
+      {inner ?? (screen === 'history' ? <HistoryScreen /> : screen === 'reminders' ? <Reminders /> : screen === 'settings' ? <Settings /> : <Home />)}
       <Notice news={news} onClose={() => setNews(undefined)} />
       <TabBar />
       <Drawer />

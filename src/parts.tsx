@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  Bell,
   Check,
   ChevronDown,
   ChevronRight,
@@ -15,7 +16,7 @@ import {
 import { type ComponentProps, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
-import { type Bill, digits, money, unitOf, units as unitText, type Utility } from './model'
+import { type Bill, digits, money, readingDue, unitOf, units as unitText, type Utility } from './model'
 import { back, go, openLink, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
 import type { News } from './news'
 import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from './tariff'
@@ -308,6 +309,7 @@ export function BillRows({ bills }: { bills: Bill[] }) {
 const tabs = [
   { path: '', key: 'home', Icon: House },
   { path: 'history', key: 'history', Icon: History },
+  { path: 'reminders', key: 'reminders', Icon: Bell },
   { path: 'settings', key: 'settings', Icon: SlidersHorizontal },
 ] as const
 
@@ -376,7 +378,15 @@ export function Notice({ news, onClose }: { news?: News; onClose: () => void }) 
 }
 
 export function TabBar() {
-  const { t } = useApp()
+  const { t, data } = useApp()
+  // The day can change while the app waits in the background.
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const look = () => setNow(new Date())
+    document.addEventListener('visibilitychange', look)
+    return () => document.removeEventListener('visibilitychange', look)
+  }, [])
+  const due = readingDue(data, now)
   const route = useRoute()
   const selected = useTab()
   const bar = useRef<HTMLElement>(null)
@@ -407,10 +417,12 @@ export function TabBar() {
           key={path}
           type="button"
           className={`tab-${key}`}
+          aria-label={key === 'reminders' && due ? `${t(key)}, ${t('readingDue')}` : undefined}
           aria-current={route === path ? 'page' : selected === path ? 'true' : undefined}
           onClick={() => openTab(path)}
         >
           <Icon className="tab-icon" aria-hidden />
+          {key === 'reminders' && due && <span className="due" aria-hidden />}
           {t(key)}
         </button>
       ))}

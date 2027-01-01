@@ -118,9 +118,10 @@ export const listenForAndroidBack = () =>
     else App.minimizeApp()
   })
 
-/** Opens a web link. Everything above the tab leaves the history, so Back goes Home. */
-export function openLink(url: string) {
-  const path = linkPath(url)
+export const openLink = (url: string) => openPath(linkPath(url))
+
+/** Opens a screen from outside the app. Everything above the tab leaves the history, so Back goes Home. */
+export function openPath(path: string) {
   const open = () => {
     if (depth(path) === 0) return openTab(path)
     if (read() !== '') history.replaceState(null, '', '#/')

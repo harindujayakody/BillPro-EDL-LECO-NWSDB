@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { dateName, texts } from './i18n'
 import { privacy, terms } from './legal'
-import { type Bill, lastSixMonths, linkPath, money, monthsBetween, opens, parseNumber, putBill, readingBefore } from './model'
+import { type Bill, lastSixMonths, linkPath, money, monthOf, monthsBetween, nextToRead, opens, parseNumber, putBill, readingDue, readingBefore, reminderDates } from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate, waterTariffs } from './tariff'
 
@@ -91,4 +91,19 @@ test('web links open only known screens', () => {
   expect(['/calc/water', '/privacy/', '/about?utm=x#si', '/'].map(at)).toEqual(['calc/water', 'privacy', 'about', ''])
   expect(['/bill/water/2027-01', '/calc/water/2027-01', '/calc/gas', '/x/privacy', '/__proto__'].map(at)).toEqual(Array(5).fill(''))
   expect(linkPath('not a link')).toBe('')
+})
+
+test('reminders come each month at 9, except in months already saved', () => {
+  const water = (month: string) => bill(month, 10, { utility: 'water' })
+  const now = new Date(2026, 11, 5, 10)
+  const at = (day: number, bills: Bill[] = []) => reminderDates(day, bills, now).map((d) => `${monthOf(d)}-${d.getDate()} ${d.getHours()}`)
+  expect(at(5)).toHaveLength(12)
+  expect(at(5).slice(0, 2)).toEqual(['2027-01-5 9', '2027-02-5 9'])
+  expect(at(28)[2]).toBe('2027-02-28 9')
+  expect(at(6, [bill('2026-12', 10)])[0]).toBe('2027-01-6 9')
+  // Water was saved before, so this month still needs it.
+  expect(at(6, [bill('2026-12', 10), water('2026-11')])[0]).toBe('2026-12-6 9')
+  expect(nextToRead([bill('2026-12', 10), water('2026-11')], '2026-12')).toBe('water')
+  const due = (day: number, on = true, bills: Bill[] = []) => readingDue({ version: 1, bills, reminder: { on, day } }, now)
+  expect([due(5), due(6), due(5, false), due(5, true, [bill('2026-12', 10)])]).toEqual([true, false, false, false])
 })

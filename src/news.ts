@@ -13,12 +13,17 @@ export type News = { title: string; body: string; link?: string }
 
 const granted = (answer: Promise<{ receive: string }>) => answer.then((a) => a.receive === 'granted', () => false)
 
-export const newsAllowed = () => granted(Messaging.checkPermissions())
-export const askForNews = () => granted(Messaging.requestPermissions())
+/** Permission for every kind of notification. */
+export const notificationsAllowed = () => granted(Messaging.checkPermissions())
+export const askForNotifications = () => granted(Messaging.requestPermissions())
 
-// One at a time. A late "on" after an "off" would sign the phone up again.
-let last: Promise<unknown> = Promise.resolve()
-const next = (job: () => Promise<unknown>) => void (last = last.then(job).catch(ignore))
+/** Runs jobs one at a time, so a late "on" never undoes an "off". */
+export function inOrder() {
+  let last: Promise<unknown> = Promise.resolve()
+  return (job: () => Promise<unknown>) => void (last = last.then(job).catch(ignore))
+}
+
+const next = inOrder()
 
 /** Signs up for one language's news. Repeated at each start, to finish what a lost connection stopped. */
 export const startNews = (language: Language) =>
