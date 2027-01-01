@@ -1,5 +1,6 @@
 import { Droplet, Plus, Zap } from 'lucide-react'
 import { useApp } from '../context'
+import icon from '../icon.png'
 import { dateName } from '../i18n'
 import { type Bill, money, units } from '../model'
 import { go, swap } from '../nav'
@@ -26,9 +27,7 @@ export function Home() {
   return (
     <main className="page with-tabs">
       <h1 className="brand">
-        <span>
-          <Zap aria-hidden />
-        </span>
+        <img src={icon} alt="" />
         BillPro
       </h1>
       <button type="button" className="total" onClick={() => go(latest ? `bill/${latest.month}` : 'calc')}>

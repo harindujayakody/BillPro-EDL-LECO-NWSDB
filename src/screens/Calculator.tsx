@@ -1,4 +1,5 @@
-import { type FormEvent, useState } from 'react'
+import { Check } from 'lucide-react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useApp } from '../context'
 import { dateName } from '../i18n'
@@ -21,7 +22,13 @@ export function Calculator({ bill }: { bill?: Bill }) {
   const [typedUnits, setUnits] = useState(text(bill?.units))
   const [typedDays, setDays] = useState(String(bill?.days ?? 30))
   const [checked, setChecked] = useState<Record<string, boolean>>({})
-  const [saving, setSaving] = useState(false)
+  const [saving, setSaving] = useState<false | 'saving' | 'saved'>(false)
+  // Shows the check, then leaves. Leaving earlier with Back cancels the timer.
+  useEffect(() => {
+    if (saving !== 'saved') return
+    const timer = setTimeout(back, 600)
+    return () => clearTimeout(timer)
+  }, [saving])
   const replaceSheet = useSheet()
 
   const previous = typedPrevious ?? text(readingBefore(data.bills, month))
@@ -48,8 +55,8 @@ export function Calculator({ bill }: { bill?: Bill }) {
     checked[name] && value === undefined ? t('errNumber') : undefined
 
   async function save() {
-    if (!result || saving) return
-    setSaving(true)
+    if (!result) return
+    setSaving('saving')
     const readings = mode === 'readings' ? { previous: from, current: to } : {}
     const next: Bill = {
       utility: 'electricity',
@@ -59,12 +66,12 @@ export function Calculator({ bill }: { bill?: Bill }) {
       ...readings,
       estimate: result,
     }
-    if (await update((d) => ({ ...d, bills: putBill(d.bills, next) }))) back()
-    else setSaving(false)
+    setSaving((await update((d) => ({ ...d, bills: putBill(d.bills, next) }))) ? 'saved' : false)
   }
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (saving) return
     // Render the errors now, so focus can move to the first one.
     flushSync(() => setChecked({ previous: true, current: true, units: true, days: true }))
     if (!result) e.currentTarget.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
@@ -141,9 +148,10 @@ export function Calculator({ bill }: { bill?: Bill }) {
         />
 
         {result && <Charges estimate={result} />}
-        <div className="action">
-          <button type="submit" className="primary" disabled={saving}>
-            {t('saveReading')}
+        <div className="action" aria-live="polite">
+          <button type="submit" className="primary">
+            {saving === 'saved' && <Check aria-hidden />}
+            {t(saving === 'saved' ? 'saved' : 'saveReading')}
           </button>
         </div>
       </form>

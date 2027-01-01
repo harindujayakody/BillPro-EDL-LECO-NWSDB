@@ -67,7 +67,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M3: Splash and motion
 
-- [ ] Android system splash: graphite with the white bolt
+- [ ] App icon and Android splash from the brand kit
 - [ ] Invisible handover, then the splash contracts into the total card
 - [ ] Floating bottom bar: sliding marker, filled icons and one short motion per icon
 - [ ] Screen, tab and sheet transitions

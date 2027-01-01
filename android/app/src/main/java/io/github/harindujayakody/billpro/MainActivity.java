@@ -1,14 +1,61 @@
 package io.github.harindujayakody.billpro;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
+import androidx.core.splashscreen.SplashScreen;
+import androidx.core.splashscreen.SplashScreenViewProvider;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
 
+    /** The splash leaves after this long even if the page never paints. */
+    private static final long SPLASH_LIMIT_MS = 4000;
+
+    private boolean pagePainted = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        long start = SystemClock.uptimeMillis();
+        splash.setKeepOnScreenCondition(() -> !pagePainted && SystemClock.uptimeMillis() - start < SPLASH_LIMIT_MS);
+        // The page shows the same picture, so remove the splash at once instead of fading it.
+        splash.setOnExitAnimationListener(SplashScreenViewProvider::remove);
+
+        bridgeBuilder.addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                view.postVisualStateCallback(0, new WebView.VisualStateCallback() {
+                    @Override
+                    public void onComplete(long requestId) {
+                        pagePainted = true;
+                    }
+                });
+            }
+        });
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        getBridge().getWebView().addJavascriptInterface(this, "AndroidSplash");
+        // The app is always light, so the bar icons stay dark when the phone uses a dark theme.
+        SystemBarStyle light = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
+        EdgeToEdge.enable(this, light, light);
+    }
+
+    /**
+     * opening.ts calls this as the splash starts to close. Before WebView 140 the window shows behind the
+     * system bars, so it turns light at that moment. Setting a new background here would reset the padding.
+     */
+    @JavascriptInterface
+    public void closing() {
+        runOnUiThread(() -> {
+            if (getWindow().getDecorView().getBackground() instanceof ColorDrawable background) {
+                background.setColor(getColor(R.color.canvas));
+            }
+        });
     }
 }

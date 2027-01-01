@@ -237,7 +237,7 @@ Flat. Depth comes from solid colour against near-white. Only two things float, a
 - 18 px cards, 12 px buttons and inputs, 24 px on the bottom bar and the top of sheets
 - No pills, except the switch control
 - Lucide icons, 2 px stroke, 24 px, always with a text label. The Back arrow is the only icon that may stand alone.
-- Icons are outlined. Only the bolt and the selected tab icon are filled.
+- Icons are outlined. Only the selected tab icon is filled.
 
 ## Components
 
@@ -313,9 +313,9 @@ No bounce, parallax, particles or looping. Only the bottom bar icons may turn, a
 
 ### App opening: the splash becomes the bill card
 
-1. **System splash.** Graphite background, white bolt in the centre. No text, tagline or spinner.
-2. **Handover, 0 ms.** The app's first frame is the same graphite screen with the bolt in the same place and size, so the switch is invisible.
-3. **Close to card, 0–420 ms.** The graphite screen contracts into the total card on Home. The bolt fades in the first 120 ms.
+1. **System splash.** `#0D0F12` background with the receipt mark from the brand kit in the centre. No text, tagline or spinner.
+2. **Handover, 0 ms.** The app's first frame is the same dark screen with the mark in the same place and size, so the switch is invisible.
+3. **Close to card, 0–420 ms.** The graphite screen contracts into the total card on Home. The mark fades in the first 120 ms.
 4. **Number in, 240–400 ms.** The amount fades in on the card. It does not count up.
 5. **Cards in, 280–480 ms.** Amber, then blue 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
 6. **Bar in, 280–480 ms.** The bottom bar rises 16 px and fades in.
@@ -332,10 +332,9 @@ Rules:
 
 Android notes:
 
-- On Android 12 and newer the system always shows its own splash. Style it with a graphite background and the bolt icon, and do not add a second one. The bolt must fit the centre circle, two thirds of the icon's width.
-- In `@capacitor/splash-screen`, set `launchAutoHide: false` and call `hide()` after the matching web frame has painted.
-- Set the WebView and window background to graphite so no white frame flashes.
-- Android 12 may skip the splash icon from some launchers. The graphite background still makes the handover clean.
+- On Android 12 and newer the system always shows its own splash. Style it with the brand kit's background and splash icon, and do not add a second one. The mark must fit the centre circle, two thirds of the icon's width. The kit's file already does.
+- `MainActivity` keeps the system splash until the matching web frame has painted, for 4 seconds at most. No splash plugin is needed.
+- Android 12 may skip the splash icon from some launchers. The dark background still makes the handover clean.
 
 ### Between screens
 
@@ -343,7 +342,7 @@ Android notes:
 |---|---|
 | Open a screen | New screen fades in and moves 24 px from the right, 240 ms |
 | Go back | The reverse, 160 ms |
-| Switch tab | The page cross-fades, 160 ms. In the bar, the white block slides to the new tab in 240 ms while the icon fills and plays its motion once. |
+| Switch tab | The new page fades in, 160 ms. The bar stays live, so quick taps are not lost. In the bar, the white block slides to the new tab in 240 ms while the icon fills and plays its motion once. |
 | Open an inner screen | The bottom bar slides down and fades, 160 ms. It returns on the way back. |
 | Open a sheet | Rises from the bottom 240 ms, leaves in 160 ms |
 | Utility card to calculator | The card's colour expands into the calculator header, 240 ms |

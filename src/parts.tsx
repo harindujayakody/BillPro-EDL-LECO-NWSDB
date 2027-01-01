@@ -3,9 +3,6 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  History,
-  House,
-  SlidersHorizontal,
   TriangleAlert,
   X,
 } from 'lucide-react'
@@ -50,7 +47,7 @@ export function Sheet({ sheet, title, children }: { sheet: SheetState; title: st
   return (
     <dialog
       ref={ref}
-      className="sheet"
+      className={sheet.closing ? 'sheet closing' : 'sheet'}
       aria-labelledby={id}
       onCancel={(e) => {
         e.preventDefault()
@@ -269,27 +266,65 @@ export function BillRows({ bills }: { bills: Bill[] }) {
 }
 
 const tabs = [
-  { path: '', key: 'home', Icon: House },
-  { path: 'history', key: 'history', Icon: History },
-  { path: 'settings', key: 'settings', Icon: SlidersHorizontal },
+  {
+    path: '',
+    key: 'home',
+    icon: (
+      <>
+        <path className="solid" d="M21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9" />
+        <path className="solid roof" d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10" />
+        <path className="cut" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+      </>
+    ),
+  },
+  {
+    path: 'history',
+    key: 'history',
+    icon: (
+      <>
+        <path className="solid" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path className="cut hands" d="M12 7v5l4 2" />
+      </>
+    ),
+  },
+  {
+    path: 'settings',
+    key: 'settings',
+    icon: (
+      <>
+        <path d="M3 7h18M3 17h18" />
+        <circle className="knob knob-right" cx="16" cy="7" r="3" />
+        <circle className="knob knob-left" cx="8" cy="17" r="3" />
+      </>
+    ),
+  },
 ] as const
 
-// Reminders joins in M4. The sliding marker and icon motion come in M3.
+/** Lucide shapes, drawn here so their parts can move. Reminders joins in M4. */
 export function TabBar() {
   const { t } = useApp()
   const route = useRoute()
   return (
     <nav className="tabbar">
-      {tabs.map(({ path, key, Icon }) => (
+      <span
+        className="marker"
+        aria-hidden
+        style={{
+          width: `${100 / tabs.length}%`,
+          transform: `translateX(${tabs.findIndex((tab) => tab.path === route) * 100}%)`,
+        }}
+      />
+      {tabs.map(({ path, key, icon }) => (
         <button
           key={path}
           type="button"
           aria-current={route === path ? 'page' : undefined}
           onClick={() => (route === path ? scrollTo({ top: 0 }) : swap(path))}
         >
-          <span className="tab-icon">
-            <Icon aria-hidden />
-          </span>
+          <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden>
+            {icon}
+          </svg>
           {t(key)}
         </button>
       ))}
