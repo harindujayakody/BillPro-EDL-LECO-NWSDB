@@ -1,0 +1,58 @@
+import type { Estimate } from './tariff'
+
+export type Language = 'en' | 'si' | 'ta'
+
+export type Bill = {
+  utility: 'electricity'
+  /** YYYY-MM */
+  month: string
+  units: number
+  days: number
+  /** Meter readings. Missing when the user typed units. */
+  previous?: number
+  current?: number
+  /** Saved in full, so an old bill keeps its amounts when rates change. */
+  estimate: Estimate
+  actual?: number
+}
+
+export type Data = { version: 1; language?: Language; bills: Bill[] }
+
+/** Adds a bill, or replaces the one for that month and keeps its actual amount. Newest first. */
+export function putBill(bills: Bill[], bill: Bill): Bill[] {
+  const same = (b: Bill) => b.utility === bill.utility && b.month === bill.month
+  const actual = bill.actual ?? bills.find(same)?.actual
+  return [...bills.filter((b) => !same(b)), { ...bill, actual }].sort((a, b) => b.month.localeCompare(a.month))
+}
+
+/** The last meter reading saved before a month, to fill in "previous". */
+export const readingBefore = (bills: Bill[], month: string) =>
+  bills.find((b) => b.month < month && b.current !== undefined)?.current
+
+/** Zero or more, commas allowed. Undefined for anything else. */
+export function parseNumber(text: string): number | undefined {
+  const clean = text.replaceAll(',', '').trim()
+  return /^(\d+\.?\d*|\.\d+)$/.test(clean) ? Number(clean) : undefined
+}
+
+export const digits = (n: number) =>
+  n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
+
+/** The no-break space keeps "Rs." and the amount on one line. */
+export const money = (n: number) => `Rs.\u00a0${digits(n)}`
+
+export const units = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+export const monthOf = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+
+/** Months from `first` to `last`, newest first. */
+export function monthsBetween(first: string, last: string): string[] {
+  const months: string[] = []
+  let [year, month] = last.split('-').map(Number)
+  for (;;) {
+    const value = `${year}-${String(month).padStart(2, '0')}`
+    if (value < first) return months
+    months.push(value)
+    if (--month === 0) [year, month] = [year - 1, 12]
+  }
+}

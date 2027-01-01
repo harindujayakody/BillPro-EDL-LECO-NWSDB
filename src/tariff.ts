@@ -89,12 +89,15 @@ export function estimate(units: number, days: number, tariff: Tariff): Estimate 
   return { tariffId: tariff.id, units, days, lines, usageCharge, fixedCharge, total: cents(usageCharge + fixedCharge) }
 }
 
+/** Every unit count where the price changes, lowest first. */
+export const blockLimits = (days: number, tariff: Tariff) =>
+  [...new Set(tariff.bands.flatMap((band) => band.blocks.map((block) => scaled(block.upTo, days))))]
+    .filter((limit) => limit !== Infinity)
+    .sort((a, b) => a - b)
+
 /** Block watch: units left before the next limit, and what the first unit past it adds. Undefined past the last limit. */
 export function nextJump(units: number, days: number, tariff: Tariff) {
-  const limit = tariff.bands
-    .flatMap((band) => band.blocks.map((block) => scaled(block.upTo, days)))
-    .filter((l) => l >= units && l !== Infinity)
-    .sort((a, b) => a - b)[0]
+  const limit = blockLimits(days, tariff).find((l) => l >= units)
   if (limit === undefined) return undefined
   const cost = estimate(limit + 1, days, tariff).total - estimate(limit, days, tariff).total
   return { limit, unitsLeft: limit - units, cost: cents(cost) }
