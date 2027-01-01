@@ -221,7 +221,7 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 | Bill details | That bill's estimate | Enter actual bill |
 | History | Each month's total | Open a month |
 | Reminders | Day of the month | Turn on |
-| Settings | None | Language, homes, rates and sources, Pro, about |
+| Settings | None | Language, homes, analytics switch, rates and sources, Pro, about |
 
 **First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
 

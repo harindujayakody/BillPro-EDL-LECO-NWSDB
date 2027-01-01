@@ -82,7 +82,7 @@ Both calculators stay free.
 - Correcting a reading keeps the actual bill amount already entered.
 - Reject blanks, negative use and non-numeric input. Zero use is valid.
 - Every saved estimate keeps the tariff version that produced it, so old records do not change when rates do.
-- Readings, bills and home names stay on the phone. Firebase receives only usage events, crash reports and the token needed for push notifications.
+- Readings, bills and home names stay on the phone. Firebase receives only usage events, crash reports and the token needed for push notifications. Analytics is on by default, with a switch in Settings to turn it off.
 
 ### Terminology
 
@@ -103,7 +103,6 @@ Both calculators stay free.
 - Whether taxes appear on domestic bills beyond PUCSL's formula. Check against real bills.
 - Whether LECO bills match PUCSL's formula exactly. Check against real LECO bills.
 - Support email and privacy policy address.
-- Whether analytics is on by default with a switch in Settings, or off until the user agrees.
 
 ## Brand Commitments
 

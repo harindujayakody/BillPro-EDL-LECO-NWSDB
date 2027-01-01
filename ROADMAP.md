@@ -79,7 +79,7 @@ Also test 28, 31 and 60 days, and compare each with PUCSL's calculator.
 ## M4: Languages, Firebase, reminders and access
 
 - [ ] All text in English, Sinhala and Tamil, including errors and notifications ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
-- [ ] Firebase Analytics, without readings, amounts or home names ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
+- [ ] Firebase Analytics, on by default with a switch in Settings, without readings, amounts or home names ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
 - [ ] Firebase Crashlytics, for both Android and JavaScript errors ([#3](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/3))
 - [ ] Firebase push notifications for news such as tariff changes ([#4](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/4))
 - [ ] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on
