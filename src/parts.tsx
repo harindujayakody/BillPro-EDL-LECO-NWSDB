@@ -3,19 +3,21 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  Droplet,
   History,
   House,
   Menu,
   SlidersHorizontal,
   TriangleAlert,
   X,
+  Zap,
 } from 'lucide-react'
 import { type ComponentProps, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
-import { type Bill, digits, money, units as unitText } from './model'
+import { type Bill, digits, money, unitOf, units as unitText, type Utility } from './model'
 import { back, go, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
-import { blockLimits, electricityTariffs, type Estimate, nextJump, type Tariff } from './tariff'
+import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from './tariff'
 
 const arrived = new Set<string>()
 
@@ -65,8 +67,11 @@ export function Sheet({ sheet, title, children }: { sheet: SheetState; title: st
   const ref = useRef<HTMLDialogElement>(null)
   const dragFrom = useRef<number>(undefined)
   const id = useId()
-  useEffect(() => {
-    ref.current?.showModal()
+  useLayoutEffect(() => {
+    const dialog = ref.current!
+    dialog.showModal()
+    // Closing it, not only removing it, returns focus to the button that opened it.
+    return () => dialog.close()
   }, [])
   return (
     <dialog
@@ -231,9 +236,9 @@ export function BlockWatch({ units, days, tariff }: { units: number; days: numbe
   )
 }
 
-export function Charges({ estimate }: { estimate: Estimate }) {
+export function Charges({ utility, estimate }: { utility: Utility; estimate: Estimate }) {
   const { t, language } = useApp()
-  const tariff = electricityTariffs.find((x) => x.id === estimate.tariffId)
+  const tariff = tariffById(estimate.tariffId)
   return (
     <section>
       <h2>{t('charges')}</h2>
@@ -241,15 +246,21 @@ export function Charges({ estimate }: { estimate: Estimate }) {
         {estimate.lines.map((line) => (
           <div key={line.rate}>
             <dt className="num">
-              {unitText(line.units)} kWh × {digits(line.rate)}
+              {unitText(line.units)} {unitOf[utility]} × {digits(line.rate)}
             </dt>
             <dd className="num">{money(line.amount)}</dd>
           </div>
         ))}
         <div>
-          <dt>{t('fixedCharge')}</dt>
+          <dt>{t(utility === 'water' ? 'serviceCharge' : 'fixedCharge')}</dt>
           <dd className="num">{money(estimate.fixedCharge)}</dd>
         </div>
+        {estimate.vat && (
+          <div>
+            <dt>{t('vat', { n: String(estimate.vat.percent) })}</dt>
+            <dd className="num">{money(estimate.vat.amount)}</dd>
+          </div>
+        )}
         <div className="sum">
           <dt>{t('estimate')}</dt>
           <dd className="num">{money(estimate.total)}</dd>
@@ -258,10 +269,11 @@ export function Charges({ estimate }: { estimate: Estimate }) {
       {tariff && (
         <p className="note">
           <a href={tariff.source} target="_blank" rel="noreferrer">
-            {t('ratesFrom', { date: dateName(tariff.effectiveFrom, language) })}
+            {t(utility === 'water' ? 'waterRatesFrom' : 'ratesFrom', { date: dateName(tariff.effectiveFrom, language) })}
           </a>
         </p>
       )}
+      {utility === 'water' && <p className="note">{t('waterScope')}</p>}
     </section>
   )
 }
@@ -271,11 +283,14 @@ export function BillRows({ bills }: { bills: Bill[] }) {
   return (
     <ul className="rows">
       {bills.map((b) => (
-        <li key={b.month}>
-          <button type="button" onClick={() => go(`bill/${b.month}`)}>
+        <li key={`${b.utility}/${b.month}`}>
+          <button type="button" onClick={() => go(`bill/${b.utility}/${b.month}`)}>
+            <b className={`badge ${b.utility}`}>{b.utility === 'water' ? <Droplet aria-hidden /> : <Zap aria-hidden />}</b>
             <span>
               <strong>{dateName(b.month, language)}</strong>
-              <small className="num">{unitText(b.units)} kWh</small>
+              <small>
+                {t(b.utility)} · <span className="num">{unitText(b.units)} {unitOf[b.utility]}</span>
+              </small>
             </span>
             <span className="end">
               <strong className="num">{money(b.estimate.total)}</strong>

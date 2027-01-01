@@ -1,3 +1,5 @@
+import type { Utility } from './model'
+
 export type Block = { upTo: number; rate: number; fixed: number }
 
 /**
@@ -10,6 +12,8 @@ export type Tariff = {
   effectiveFrom: string
   source: string
   bands: { upTo: number; blocks: Block[] }[]
+  /** Added to the usage and fixed charges. */
+  vatPercent?: number
 }
 
 export type Estimate = {
@@ -19,6 +23,7 @@ export type Estimate = {
   lines: { units: number; rate: number; amount: number }[]
   usageCharge: number
   fixedCharge: number
+  vat?: { percent: number; amount: number }
   total: number
 }
 
@@ -56,6 +61,41 @@ export const electricityTariffs: Tariff[] = [
   },
 ]
 
+/**
+ * Gazette Extraordinary 2398/19 of 21 August 2024, tariff table 02: homes other than Samurdhi and tenement gardens.
+ * The gazette adds VAT to home bills but leaves out the rate, which has been 18% since January 2024.
+ */
+export const waterTariffs: Tariff[] = [
+  {
+    id: 'water-domestic-2024-08-21',
+    effectiveFrom: '2024-08-21',
+    source: 'https://www.waterboard.lk/current-water-tariff_/',
+    vatPercent: 18,
+    bands: [
+      {
+        upTo: Infinity,
+        blocks: [
+          { upTo: 5, rate: 50, fixed: 300 },
+          { upTo: 10, rate: 70, fixed: 300 },
+          { upTo: 15, rate: 90, fixed: 300 },
+          { upTo: 20, rate: 100, fixed: 400 },
+          { upTo: 25, rate: 120, fixed: 500 },
+          { upTo: 30, rate: 150, fixed: 600 },
+          { upTo: 40, rate: 170, fixed: 1500 },
+          { upTo: 50, rate: 195, fixed: 3000 },
+          { upTo: 75, rate: 225, fixed: 3500 },
+          { upTo: 100, rate: 250, fixed: 4000 },
+          { upTo: Infinity, rate: 280, fixed: 4500 },
+        ],
+      },
+    ],
+  },
+]
+
+export const tariffsFor: Record<Utility, Tariff[]> = { electricity: electricityTariffs, water: waterTariffs }
+
+export const tariffById = (id: string) => [...electricityTariffs, ...waterTariffs].find((t) => t.id === id)
+
 /** The tariff in force on an ISO date (YYYY-MM-DD), or undefined if the date is before the first one. */
 // shortcut: a bill that spans a rate change uses one tariff, split it when a second tariff is added
 export function tariffOn(date: string, tariffs: Tariff[]): Tariff | undefined {
@@ -65,6 +105,7 @@ export function tariffOn(date: string, tariffs: Tariff[]): Tariff | undefined {
 }
 
 // PUCSL rounds scaled limits down and does not scale the fixed charge.
+// shortcut: water follows the same rule, change it when NWSDB or real bills show how it treats other than 30 days
 const scaled = (limit: number, days: number) => Math.floor((limit * days) / 30)
 
 const cents = (amount: number) => Math.round(amount * 100) / 100
@@ -86,7 +127,11 @@ export function estimate(units: number, days: number, tariff: Tariff): Estimate 
   }
 
   const usageCharge = cents(lines.reduce((sum, line) => sum + line.amount, 0))
-  return { tariffId: tariff.id, units, days, lines, usageCharge, fixedCharge, total: cents(usageCharge + fixedCharge) }
+  const net = usageCharge + fixedCharge
+  const percent = tariff.vatPercent
+  const vat = percent === undefined ? undefined : { percent, amount: cents((net * percent) / 100) }
+  const total = cents(net + (vat?.amount ?? 0))
+  return { tariffId: tariff.id, units, days, lines, usageCharge, fixedCharge, ...(vat && { vat }), total }
 }
 
 /** Every unit count where the price changes, lowest first. */

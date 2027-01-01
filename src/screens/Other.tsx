@@ -7,7 +7,7 @@ import { legalUpdated, privacy, terms } from '../legal'
 import type { Language } from '../model'
 import { go } from '../nav'
 import { BillRows, MainTitle, Options, Selector, TopBar } from '../parts'
-import { electricityTariffs } from '../tariff'
+import { electricityTariffs, waterTariffs } from '../tariff'
 
 const languages = (Object.keys(languageNames) as Language[]).map((value) => ({
   value,
@@ -41,7 +41,7 @@ export function HistoryScreen() {
       ) : (
         <div className="empty">
           <p>{t('historyEmpty')}</p>
-          <button type="button" className="primary" onClick={() => go('calc')}>
+          <button type="button" className="primary" onClick={() => go('calc/electricity')}>
             {t('addFirst')}
           </button>
         </div>
@@ -77,7 +77,6 @@ export function Settings() {
 
 export function About() {
   const { t, language } = useApp()
-  const tariff = electricityTariffs[electricityTariffs.length - 1]
   const [version, setVersion] = useState<string>()
   useEffect(() => {
     // Only the installed app has a version.
@@ -89,12 +88,21 @@ export function About() {
       <p>{t('disclosure')}</p>
       <section>
         <h2>{t('rates')}</h2>
-        <p>{t('ratesFrom', { date: dateName(tariff.effectiveFrom, language) })}</p>
-        <p>
-          <a href={tariff.source} target="_blank" rel="noreferrer">
-            {t('ratesSource')}
-          </a>
-        </p>
+        {(
+          [
+            ['ratesFrom', 'ratesSource', electricityTariffs.at(-1)!],
+            ['waterRatesFrom', 'waterSource', waterTariffs.at(-1)!],
+          ] as const
+        ).map(([from, source, tariff]) => (
+          <p key={from}>
+            {t(from, { date: dateName(tariff.effectiveFrom, language) })}
+            <br />
+            <a href={tariff.source} target="_blank" rel="noreferrer">
+              {t(source)}
+            </a>
+          </p>
+        ))}
+        <p>{t('waterScope')}</p>
       </section>
       {version && <p className="note">{t('version', { n: version })}</p>}
     </main>

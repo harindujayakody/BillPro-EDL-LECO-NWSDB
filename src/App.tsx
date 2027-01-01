@@ -18,7 +18,7 @@ export function App() {
   // The newest data, so two quick saves never overwrite each other.
   const latest = useRef<Data>(emptyData)
   const queue = useRef<Promise<unknown>>(Promise.resolve())
-  const [screen, month] = useRoute().split('/')
+  const [screen, of, month] = useRoute().split('/')
   const menu = useSheet()
 
   const load = () =>
@@ -43,7 +43,7 @@ export function App() {
   useLayoutEffect(() => {
     // Newer browsers return a promise here, so it must not be the effect's return value.
     scrollToStart()
-  }, [screen, month])
+  }, [screen, of, month])
 
   const ready = data !== 'loading'
   useLayoutEffect(() => {
@@ -104,10 +104,11 @@ export function App() {
     )
   }
 
-  const bill = data.bills.find((b) => b.month === month)
+  const utility = of === 'water' ? 'water' : 'electricity'
+  const bill = data.bills.find((b) => b.utility === utility && b.month === month)
   const inner =
     screen === 'calc' ? (
-      <Calculator key={month} bill={bill} />
+      <Calculator key={`${utility}/${month}`} utility={utility} bill={bill} />
     ) : screen === 'bill' && bill ? (
       <BillDetails bill={bill} />
     ) : screen === 'about' ? (

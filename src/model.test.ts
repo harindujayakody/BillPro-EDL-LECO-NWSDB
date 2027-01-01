@@ -3,7 +3,7 @@ import { dateName, texts } from './i18n'
 import { privacy, terms } from './legal'
 import { type Bill, lastSixMonths, money, monthsBetween, opens, parseNumber, putBill, readingBefore } from './model'
 import { parseData } from './storage'
-import { electricityTariffs, estimate } from './tariff'
+import { electricityTariffs, estimate, waterTariffs } from './tariff'
 
 const bill = (month: string, units: number, more: Partial<Bill> = {}): Bill => ({
   utility: 'electricity',
@@ -23,8 +23,8 @@ test('replacing a month keeps its actual bill and the newest-first order', () =>
 
 test('previous reading comes from the last earlier month that has one', () => {
   const bills = [bill('2027-01', 5, { current: 900 }), bill('2026-12', 50), bill('2026-11', 70, { current: 400 })]
-  expect(readingBefore(bills, '2027-01')).toBe(400)
-  expect(readingBefore(bills, '2026-11')).toBeUndefined()
+  expect(readingBefore(bills, 'electricity', '2027-01')).toBe(400)
+  expect(readingBefore(bills, 'electricity', '2026-11')).toBeUndefined()
 })
 
 test('reads only plain numbers of zero or more', () => {
@@ -71,4 +71,17 @@ test('Privacy and Terms have the same parts in every language', () => {
     expect(shape('si')).toEqual(shape('en'))
     expect(shape('ta')).toEqual(shape('en'))
   }
+})
+
+test('electricity and water in one month stay separate and add up in the chart', () => {
+  const water = bill('2027-01', 20, { utility: 'water', current: 77, estimate: estimate(20, 30, waterTariffs[0]) })
+  const bills = putBill([bill('2027-01', 60), bill('2026-12', 50, { current: 900 })], water)
+  expect(bills.map((b) => [b.month, b.utility])).toEqual([
+    ['2027-01', 'electricity'],
+    ['2027-01', 'water'],
+    ['2026-12', 'electricity'],
+  ])
+  expect(readingBefore(bills, 'water', '2027-01')).toBeUndefined()
+  expect([readingBefore(bills, 'water', '2027-02'), readingBefore(bills, 'electricity', '2027-02')]).toEqual([77, 900])
+  expect(lastSixMonths(bills).at(-1)!.total).toBe(630 + 2301)
 })

@@ -1,8 +1,8 @@
 import { registerPlugin } from '@capacitor/core'
 import { dateName, translator } from './i18n'
 import iconUrl from './icon.png'
-import { type Bill, digits, type Language, money, units } from './model'
-import { electricityTariffs } from './tariff'
+import { type Bill, digits, type Language, money, unitOf, units } from './model'
+import { tariffById } from './tariff'
 
 const WIDTH = 1080
 const EDGE = 72
@@ -20,7 +20,10 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
     '--amber',
     '--graphite',
   ].map(css)
-  const tariff = electricityTariffs.find((x) => x.id === bill.estimate.tariffId)
+  const tariff = tariffById(bill.estimate.tariffId)
+  const unit = unitOf[bill.utility]
+  const fixedName = t(bill.utility === 'water' ? 'serviceCharge' : 'fixedCharge')
+  const vat = bill.estimate.vat
 
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')!
@@ -52,8 +55,8 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
     return lines
   }
 
-  const ratesFrom = tariff && t('ratesFrom', { date: dateName(tariff.effectiveFrom, language) })
-  const sample = [t('electricity'), t('fixedCharge'), t('estimate'), t('actualBill'), t('cardNote'), ratesFrom].join('')
+  const ratesFrom = tariff && t(bill.utility === 'water' ? 'waterRatesFrom' : 'ratesFrom', { date: dateName(tariff.effectiveFrom, language) })
+  const sample = [t(bill.utility), fixedName, t('vat', { n: '' }), t('estimate'), t('actualBill'), t('cardNote'), ratesFrom].join('')
   const icon = new Image()
   icon.src = iconUrl
   await Promise.all([
@@ -84,13 +87,13 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
   })
   text(t('estimate'), right - 28, 117, tag, graphite, 'right')
 
-  const title = `${t('electricity')} · ${dateName(bill.month, language)}`
+  const title = `${t(bill.utility)} · ${dateName(bill.month, language)}`
   text(title, EDGE, 250, fit(title, 700, 48, words, room), white)
   const total = digits(bill.estimate.total)
   text('Rs.', EDGE, 420, `700 56px ${words}`, white)
   const rs = widthOf('Rs.', `700 56px ${words}`) + 18
   text(total, EDGE + rs, 420, fit(total, 700, 168, numbers, room - rs), white)
-  const use = `${units(bill.units)} kWh · ${t('days', { n: String(bill.days) })}`
+  const use = `${units(bill.units)} ${unit} · ${t('days', { n: String(bill.days) })}`
   text(use, EDGE, 496, `500 40px ${words}`, quiet)
 
   let y = 560
@@ -107,9 +110,10 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
     y += 88
   }
   for (const part of bill.estimate.lines) {
-    row(`${units(part.units)} kWh × ${digits(part.rate)}`, money(part.amount), false, numbers)
+    row(`${units(part.units)} ${unit} × ${digits(part.rate)}`, money(part.amount), false, numbers)
   }
-  row(t('fixedCharge'), money(bill.estimate.fixedCharge))
+  row(fixedName, money(bill.estimate.fixedCharge))
+  if (vat) row(t('vat', { n: String(vat.percent) }), money(vat.amount))
   row(t('estimate'), money(bill.estimate.total), true)
   if (bill.actual !== undefined) row(t('actualBill'), money(bill.actual), true)
 

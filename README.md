@@ -1,6 +1,6 @@
 # BillPro
 
-Android app that estimates Sri Lankan household electricity and water bills from meter readings. In development: no bill calculation works yet.
+Android app that estimates Sri Lankan household electricity and water bills from meter readings. In development, not released yet.
 
 - [PRODUCT.md](PRODUCT.md): what it does and for whom
 - [DESIGN.md](DESIGN.md): how it looks and moves

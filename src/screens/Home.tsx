@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
-import { type Bill, lastSixMonths, money, units } from '../model'
+import { type Bill, lastSixMonths, money, unitOf, units, type Utility } from '../model'
 import { go, swap } from '../nav'
 import { Amount, BillRows, MainTitle } from '../parts'
 
@@ -54,11 +54,12 @@ function Months({ bills }: { bills: Bill[] }) {
   )
 }
 
-/** Against the month just before, in words. Nothing if that month has no bill. */
+/** Against the month just before, in words. Nothing unless both months have bills for the same utilities. */
 function Change({ bills }: { bills: Bill[] }) {
   const { t } = useApp()
   const [before, now] = lastSixMonths(bills).slice(-2)
-  if (before.total === undefined || now.total === undefined) return null
+  const utilities = (month: string) => bills.filter((b) => b.month === month).map((b) => b.utility).join()
+  if (before.total === undefined || now.total === undefined || utilities(before.month) !== utilities(now.month)) return null
   const change = Math.round((now.total - before.total) * 100) / 100
   if (change === 0) return <span className="hint">{t('changeNone')}</span>
   const amount = money(Math.abs(change))
@@ -70,9 +71,42 @@ function Change({ bills }: { bills: Bill[] }) {
   )
 }
 
+/** The newest bill of one utility. The whole card opens its calculator. */
+function UtilityCard({ utility }: { utility: Utility }) {
+  const { data, t } = useApp()
+  const latest = data.bills.find((b) => b.utility === utility)
+  const Icon = utility === 'water' ? Droplet : Zap
+  return (
+    <button type="button" className={`utility ${utility}`} onClick={() => go(`calc/${utility}`)}>
+      <span className="utility-name">
+        <Icon aria-hidden />
+        {t(utility)}
+      </span>
+      {latest && (
+        <>
+          <span className="amount-md num">{money(latest.estimate.total)}</span>
+          <span className="num">
+            {units(latest.units)} {unitOf[utility]}
+          </span>
+        </>
+      )}
+      <span className="add">
+        <Plus aria-hidden />
+        {t('addReading')}
+      </span>
+    </button>
+  )
+}
+
 export function Home() {
   const { data, t, language } = useApp()
   const latest = data.bills[0]
+  const newest = data.bills.filter((b) => b.month === latest.month)
+  const open = () => {
+    if (!latest) go('calc/electricity')
+    else if (newest.length > 1) swap('history')
+    else go(`bill/${latest.utility}/${latest.month}`)
+  }
   return (
     <main className="page">
       <MainTitle>
@@ -82,38 +116,17 @@ export function Home() {
         </span>
       </MainTitle>
       <div className="total">
-        <button type="button" className="total-open" onClick={() => go(latest ? `bill/${latest.month}` : 'calc')}>
+        <button type="button" className="total-open" onClick={open}>
           <span>{latest ? t('estimatedTotal', { month: dateName(latest.month, language) }) : t('noReadings')}</span>
-          <Amount value={latest?.estimate.total ?? 0} />
-          <span className="hint">{latest ? t('electricityOnly') : t('addFirst')}</span>
+          <Amount value={latest ? lastSixMonths(data.bills).at(-1)!.total : 0} />
+          <span className="hint">{!latest ? t('addFirst') : newest.length > 1 ? t('bothUtilities') : t(latest.utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>
           {latest && <Change bills={data.bills} />}
         </button>
         {latest && <Months bills={data.bills} />}
       </div>
       <div className="utilities">
-        <button type="button" className="utility electricity" onClick={() => go('calc')}>
-          <span className="utility-name">
-            <Zap aria-hidden />
-            {t('electricity')}
-          </span>
-          {latest && (
-            <>
-              <span className="amount-md num">{money(latest.estimate.total)}</span>
-              <span className="num">{units(latest.units)} kWh</span>
-            </>
-          )}
-          <span className="add">
-            <Plus aria-hidden />
-            {t('addReading')}
-          </span>
-        </button>
-        <section className="utility water">
-          <span className="utility-name">
-            <Droplet aria-hidden />
-            {t('water')}
-          </span>
-          <strong>{t('comingSoon')}</strong>
-        </section>
+        <UtilityCard utility="electricity" />
+        <UtilityCard utility="water" />
       </div>
       {latest && (
         <section>

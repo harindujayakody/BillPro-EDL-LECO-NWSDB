@@ -8,7 +8,7 @@ Milestones are in order and have no dates. Each one ends when its exit check pas
 
 They depend on other people and can hold up launch.
 
-- [ ] **Get the water tariff.** Obtain the current domestic gazette or written confirmation from NWSDB. Water cannot ship without it.
+- [x] **Get the water tariff.** Gazette Extraordinary 2398/19 of 21 August 2024.
 - [ ] **Collect real bills.** At least 10 electricity (EDL and LECO) and 10 water, covering low, middle and high use and different day counts. Remove names, addresses and account numbers. Keep them out of this public repo.
 - [ ] **Check the Play developer account.** Newer personal accounts need 12 testers opted in for 14 days before production access.
 - [ ] **Line up reviewers.** One native Sinhala and one native Tamil speaker.
@@ -29,7 +29,7 @@ The most important milestone. It has no screens.
 
 - [x] Tariffs stored as dated data: effective date, blocks, fixed charges, source link
 - [x] Electricity calculation with block limits scaled to billing days
-- [ ] Water calculation, once the rates are confirmed
+- [x] Water calculation ([#24](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/24)). Bills for other than 30 days still need checking against real ones.
 - [x] "Units left before the next jump" and its cost
 - [x] Each saved estimate records its tariff version
 
@@ -57,8 +57,8 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M2: Core app
 
-- [ ] Language choice on first launch, changeable in Settings, with every text stored as a translation ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
-- [ ] One themed selector for language, home, month, dates and reminder day, with no default system popups ([#6](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/6))
+- [x] Language choice on first launch, changeable in Settings, with every text stored as a translation ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
+- [x] One themed selector for language, home, month, dates and reminder day, with no default system popups ([#6](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/6))
 - [ ] Home, calculator, charge breakdown, bill details and history
 - [ ] Block watch
 - [ ] Save, correct and replace a month; enter the actual bill
