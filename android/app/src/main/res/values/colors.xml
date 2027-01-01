@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same as #splash in index.html. -->
+    <color name="splash">#0D0F12</color>
+    <!-- The canvas colour in tokens.css. -->
+    <color name="canvas">#FAFAFA</color>
+</resources>

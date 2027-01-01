@@ -166,20 +166,10 @@ svg {
   gap: var(--space-sm);
 }
 
-.brand span {
-  display: grid;
-  place-items: center;
+.brand img {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: var(--graphite);
-  color: var(--surface);
-}
-
-.brand svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
+  border-radius: 8px;
 }
 
 /* Long words break instead of overflowing when text is enlarged. */
@@ -500,17 +490,16 @@ input.box {
 }
 
 .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
   background: var(--graphite);
   color: var(--surface);
 }
 
 .primary.danger {
   background: var(--error);
-}
-
-.primary:disabled {
-  background: var(--border);
-  color: var(--secondary);
 }
 
 .secondary {
@@ -746,14 +735,15 @@ input.box {
 }
 
 .tabbar button {
+  position: relative;
   display: grid;
   flex: 1 1 0;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
+  align-content: start;
   justify-items: center;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
-  padding: var(--space-sm) 2px;
+  padding: 10px 2px var(--space-sm);
   border-radius: var(--radius-sheet);
   color: var(--on-graphite-secondary);
   font-size: 0.75rem;
@@ -766,22 +756,105 @@ input.box {
   outline-offset: -4px;
 }
 
-.tab-icon {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 32px;
-  border-radius: var(--radius-control);
-}
-
 .tabbar [aria-current] {
   color: var(--surface);
   font-weight: 700;
 }
 
-.tabbar [aria-current] .tab-icon {
+/* The white block behind the selected icon slides between tabs. */
+.marker {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  transition: transform var(--t-move) var(--ease);
+}
+
+.marker::before {
+  width: 56px;
+  height: 32px;
+  border-radius: var(--radius-control);
   background: var(--surface);
-  color: var(--graphite);
+  content: '';
+}
+
+.tab-icon {
+  height: 32px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab-icon * {
+  transition:
+    fill var(--t-fast) var(--ease),
+    stroke var(--t-fast) var(--ease);
+}
+
+.knob {
+  fill: var(--graphite);
+}
+
+[aria-current] .tab-icon {
+  stroke: var(--graphite);
+}
+
+[aria-current] .solid {
+  fill: var(--graphite);
+}
+
+[aria-current] .cut {
+  stroke: var(--surface);
+}
+
+/* Each icon moves once, and only when its tab is chosen. */
+[data-nav='tab'] [aria-current] :is(.roof, .hands, .knob) {
+  animation: var(--t-icon) var(--ease);
+}
+
+[data-nav='tab'] [aria-current] .roof {
+  animation-name: roof;
+}
+
+[data-nav='tab'] [aria-current] .hands {
+  transform-origin: 12px 12px;
+  animation-name: hands;
+}
+
+[data-nav='tab'] [aria-current] .knob-right {
+  animation-name: knob-right;
+}
+
+[data-nav='tab'] [aria-current] .knob-left {
+  animation-name: knob-left;
+}
+
+@keyframes roof {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes hands {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes knob-right {
+  from {
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes knob-left {
+  from {
+    transform: translateX(8px);
+  }
 }
 
 .alert {
@@ -794,8 +867,176 @@ input.box {
   font-weight: 600;
 }
 
+/* Motion between screens */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes to-right {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes bar-down {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes bar-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* A new tab fades in on the page alone, so the bar stays live and quick taps are not lost. */
+[data-nav='tab'] .with-tabs {
+  animation: fade-in var(--t-fast) var(--ease);
+}
+
+.tabbar {
+  view-transition-name: tabbar;
+}
+
+/* The electricity card on Home grows into the calculator header. */
+.utility.electricity,
+output.hero {
+  view-transition-name: electricity;
+}
+
+::view-transition {
+  background: var(--canvas);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+
+[data-nav='forward']::view-transition-old(root) {
+  animation: fade-out var(--t-press) var(--ease-exit) both;
+}
+
+[data-nav='forward']::view-transition-new(root) {
+  animation: from-right var(--t-move) var(--ease) both;
+}
+
+[data-nav='back']::view-transition-old(root) {
+  animation: to-right var(--t-press) var(--ease-exit) both;
+}
+
+[data-nav='back']::view-transition-new(root) {
+  animation: fade-in var(--t-fast) var(--ease) both;
+}
+
+::view-transition-old(tabbar) {
+  animation: bar-down var(--t-fast) var(--ease-exit) both;
+}
+
+::view-transition-new(tabbar) {
+  animation: bar-up var(--t-fast) var(--ease) both;
+}
+
+::view-transition-group(electricity) {
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--amber);
+  animation-duration: var(--t-move);
+  animation-timing-function: var(--ease);
+}
+
+[data-nav='back']::view-transition-group(electricity) {
+  animation-duration: var(--t-fast);
+}
+
+/* The text keeps its size while the card grows around it. */
+::view-transition-old(electricity),
+::view-transition-new(electricity) {
+  width: auto;
+  height: auto;
+  animation-duration: var(--t-fast);
+}
+
+.sheet {
+  animation: sheet-up var(--t-move) var(--ease);
+}
+
+.sheet::backdrop {
+  animation: fade-in var(--t-move) var(--ease);
+}
+
+.sheet.closing {
+  pointer-events: none;
+  animation: sheet-down var(--t-fast) var(--ease-exit) forwards;
+}
+
+.sheet.closing::backdrop {
+  animation: fade-out var(--t-fast) var(--ease-exit) forwards;
+}
+
+/* Less motion: every movement becomes a short fade. */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before {
     transition-duration: 1ms !important;
+  }
+
+  .tab-icon * {
+    animation: none !important;
+  }
+
+  button:active:not(:disabled) {
+    transform: none;
+  }
+
+  /* The whole screen fades as one, so nothing jumps ahead. */
+  .tabbar,
+  .utility.electricity,
+  output.hero {
+    view-transition-name: none;
+  }
+
+  ::view-transition-old(*),
+  .sheet.closing,
+  .sheet.closing::backdrop {
+    animation: fade-out 120ms both !important;
+  }
+
+  ::view-transition-new(*),
+  .sheet:not(.closing),
+  .sheet:not(.closing)::backdrop {
+    animation: fade-in 120ms both !important;
   }
 }

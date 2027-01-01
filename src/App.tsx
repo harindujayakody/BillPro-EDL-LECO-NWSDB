@@ -3,6 +3,7 @@ import { AppContext } from './context'
 import { phoneLanguage, translator } from './i18n'
 import type { Data } from './model'
 import { listenForAndroidBack, useRoute } from './nav'
+import { fontsReady, playOpening } from './opening'
 import { TabBar } from './parts'
 import { BillDetails } from './screens/BillDetails'
 import { Calculator } from './screens/Calculator'
@@ -19,8 +20,8 @@ export function App() {
   const [screen, month] = useRoute().split('/')
 
   const load = () =>
-    loadData().then(
-      (loaded) => {
+    Promise.all([loadData(), fontsReady()]).then(
+      ([loaded]) => {
         latest.current = loaded
         setData(loaded)
       },
@@ -41,6 +42,11 @@ export function App() {
     // Newer browsers return a promise here, so it must not be the effect's return value.
     scrollTo(0, 0)
   }, [screen, month])
+
+  const ready = data !== 'loading'
+  useLayoutEffect(() => {
+    if (ready) playOpening()
+  }, [ready])
 
   const update = (change: (data: Data) => Data): Promise<boolean> => {
     const save = async () => {
