@@ -115,6 +115,7 @@ Do these only if the evidence supports them.
 | Idea | Do it when |
 |---|---|
 | Update tariffs without an app update | A rate change reaches users too slowly through Play |
+| Read a bill from an uploaded PDF with AI ([#9](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/9)) | Version 1.0 is stable, and we have decided whether the AI runs on the phone or online |
 | Tenant bill splitting | Landlords ask for it or buy Pro |
 | Home-screen widget | People return monthly but ask for quicker access |
 | Backup and restore file | Users report losing history |
