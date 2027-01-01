@@ -1,0 +1,48 @@
+/* Values come from DESIGN.md. tokens.test.ts fails if the colours drift apart. */
+:root {
+  --graphite: #151719;
+  --ink: #17181b;
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --border: #e3e4e8;
+  --field-border: #858a94;
+  --secondary: #666b74;
+  --on-graphite-secondary: #a9aeb7;
+  --amber: #e1991b;
+  --amber-tint: #fff0cc;
+  --amber-ink: #8f5200;
+  --water: #2464cf;
+  --water-tint: #e3efff;
+  --mint: #5ce3ad;
+  --peach: #ffbd97;
+  --evergreen: #097651;
+  --error: #b3261e;
+
+  --font-text: 'Geist Variable', 'Noto Serif Sinhala Variable', 'Noto Serif Tamil Variable', sans-serif;
+  --font-number: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --text-amount: 3.5rem;
+  --text-amount-md: 1.75rem;
+  --text-title: 1.5rem;
+  --text-heading: 1.125rem;
+  --text-body: 1rem;
+  --text-label: 0.875rem;
+
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-sheet: 24px;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 18px;
+  --space-xl: 28px;
+
+  --t-press: 100ms;
+  --t-fast: 160ms;
+  --t-move: 240ms;
+  --t-icon: 320ms;
+  --t-open: 420ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
