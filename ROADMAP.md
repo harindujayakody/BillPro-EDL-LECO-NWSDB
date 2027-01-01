@@ -97,7 +97,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M5: Sharing and Pro
 
-- [ ] Share a bill as a picture card, with a WhatsApp button ([#11](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/11))
+- [x] Share a bill as a picture card, with a WhatsApp button ([#11](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/11))
 - [ ] One-time purchase and restore through Google Play
 - [ ] More than one home
 - [ ] PDF export with correct Sinhala and Tamil

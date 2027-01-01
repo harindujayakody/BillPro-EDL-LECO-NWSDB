@@ -304,11 +304,13 @@ Opens from the left by the menu button or a drag that starts just inside the scr
 
 ### Share card
 
-A graphite picture of one bill: month, utility, units, breakdown and total. It always says "Estimate" and shows the tariff date.
+A graphite picture of one bill: month, utility, units, breakdown and total. The actual bill is a second total, if it was entered. It always says "Estimate", shows the tariff date, and says it is not an official bill or a request for payment. It never carries a name or address. 1080 px wide, as tall as its content, and a long amount steps down in size.
+
+Bill details opens it as a preview in a bottom sheet, with WhatsApp first and "More apps" for Android's share menu. Without WhatsApp, both open the share menu.
 
 ### Bottom sheet
 
-For selectors and confirming a replacement. Closes by button, backdrop, swipe or Android Back.
+For selectors, the share preview and confirming a replacement. Closes by button, backdrop, swipe or Android Back.
 
 ## Motion
 
