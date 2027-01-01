@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">BillPro</string>
     <string name="title_activity_main">BillPro</string>
-    <string name="package_name">io.github.harindujayakody.billpro</string>
-    <string name="custom_url_scheme">io.github.harindujayakody.billpro</string>
+    <string name="package_name">lk.infiax.billpro</string>
+    <string name="custom_url_scheme">lk.infiax.billpro</string>
 </resources>

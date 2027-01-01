@@ -1,4 +1,4 @@
-package io.github.harindujayakody.billpro;
+package lk.infiax.billpro;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

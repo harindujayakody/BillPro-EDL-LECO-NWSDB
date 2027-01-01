@@ -12,7 +12,7 @@ They depend on other people and can hold up launch.
 - [ ] **Collect real bills.** At least 10 electricity (EDL and LECO) and 10 water, covering low, middle and high use and different day counts. Remove names, addresses and account numbers. Keep them out of this public repo.
 - [ ] **Check the Play developer account.** Newer personal accounts need 12 testers opted in for 14 days before production access.
 - [ ] **Line up reviewers.** One native Sinhala and one native Tamil speaker.
-- [ ] **Choose the package ID.** It is permanent after the first upload.
+- [x] **Choose the package ID.** `lk.infiax.billpro`. It is permanent after the first upload.
 
 ## M0: Project base
 

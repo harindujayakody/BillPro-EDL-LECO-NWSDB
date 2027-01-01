@@ -102,7 +102,6 @@ Both calculators stay free.
 - Price of Pro. Earlier revenue estimates assumed Rs. 499.
 - Whether taxes appear on domestic bills beyond PUCSL's formula. Check against real bills.
 - Whether LECO bills match PUCSL's formula exactly. Check against real LECO bills.
-- Android package ID. It cannot change after the first upload.
 - Support email and privacy policy address.
 - Whether analytics is on by default with a switch in Settings, or off until the user agrees.
 
