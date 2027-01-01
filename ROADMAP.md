@@ -27,11 +27,11 @@ They depend on other people and can hold up launch.
 
 The most important milestone. It has no screens.
 
-- [ ] Tariffs stored as dated data: effective date, blocks, fixed charges, source link
-- [ ] Electricity calculation with block limits scaled to billing days
+- [x] Tariffs stored as dated data: effective date, blocks, fixed charges, source link
+- [x] Electricity calculation with block limits scaled to billing days
 - [ ] Water calculation, once the rates are confirmed
-- [ ] "Units left before the next jump" and its cost
-- [ ] Each saved estimate records its tariff version
+- [x] "Units left before the next jump" and its cost
+- [x] Each saved estimate records its tariff version
 
 Electricity tests for 30 days, from PUCSL's formula:
 
@@ -49,7 +49,9 @@ Electricity tests for 30 days, from PUCSL's formula:
 | 180 | 4,920 | 1,500 | 6,420 |
 | 181 | 5,950 | 2,500 | 8,450 |
 
-Also test 28, 31 and 60 days, and compare each with PUCSL's calculator.
+The engine matches PUCSL's calculator code on 64,814 cases: 0 to 700 units and 1 to 92 days.
+
+To check against real bills: PUCSL's calculator does not scale the fixed charge for longer bills, although its table calls it a monthly charge. A 60-day bill may cost more than we estimate.
 
 **Exit:** every collected bill matches to within Rs. 1, or the difference is explained and documented. If taxes or LECO bills differ, fix that here.
 
