@@ -2,8 +2,12 @@ import type { Estimate } from './tariff'
 
 export type Language = 'en' | 'si' | 'ta'
 
+export type Utility = 'electricity' | 'water'
+
+export const unitOf: Record<Utility, string> = { electricity: 'kWh', water: 'm³' }
+
 export type Bill = {
-  utility: 'electricity'
+  utility: Utility
   /** YYYY-MM */
   month: string
   units: number
@@ -18,16 +22,18 @@ export type Bill = {
 
 export type Data = { version: 1; language?: Language; bills: Bill[] }
 
-/** Adds a bill, or replaces the one for that month and keeps its actual amount. Newest first. */
+/** Adds a bill, or replaces that utility's one for the month and keeps its actual amount. Newest first. */
 export function putBill(bills: Bill[], bill: Bill): Bill[] {
   const same = (b: Bill) => b.utility === bill.utility && b.month === bill.month
   const actual = bill.actual ?? bills.find(same)?.actual
-  return [...bills.filter((b) => !same(b)), { ...bill, actual }].sort((a, b) => b.month.localeCompare(a.month))
+  return [...bills.filter((b) => !same(b)), { ...bill, actual }].sort(
+    (a, b) => b.month.localeCompare(a.month) || a.utility.localeCompare(b.utility),
+  )
 }
 
-/** The last meter reading saved before a month, to fill in "previous". */
-export const readingBefore = (bills: Bill[], month: string) =>
-  bills.find((b) => b.month < month && b.current !== undefined)?.current
+/** The last reading of that utility's meter saved before a month, to fill in "previous". */
+export const readingBefore = (bills: Bill[], utility: Utility, month: string) =>
+  bills.find((b) => b.utility === utility && b.month < month && b.current !== undefined)?.current
 
 /** Zero or more, commas allowed. Undefined for anything else. */
 export function parseNumber(text: string): number | undefined {
@@ -65,7 +71,7 @@ export function lastSixMonths(bills: Bill[]): { month: string; total: number | u
     .map((m) => ({ month: m, saved: bills.filter((b) => b.month === m) }))
     .map(({ month, saved }) => ({
       month,
-      total: saved.length > 0 ? saved.reduce((sum, b) => sum + b.estimate.total, 0) : undefined,
+      total: saved.length > 0 ? Math.round(saved.reduce((sum, b) => sum + b.estimate.total, 0) * 100) / 100 : undefined,
     }))
     .reverse()
 }

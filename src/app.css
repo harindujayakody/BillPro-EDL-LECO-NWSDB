@@ -374,11 +374,6 @@ svg {
   text-align: left;
 }
 
-.utility strong {
-  font-size: var(--text-heading);
-  line-height: 1.4;
-}
-
 .utility-name {
   display: flex;
   flex-wrap: wrap;
@@ -401,8 +396,7 @@ svg {
   height: 20px;
 }
 
-.electricity,
-.hero {
+.electricity {
   background: var(--amber);
   color: var(--graphite);
 }
@@ -414,6 +408,11 @@ svg {
 .water {
   background: var(--water);
   color: var(--surface);
+}
+
+.water:focus-visible {
+  outline-color: var(--surface);
+  outline-offset: -5px;
 }
 
 .section-head {
@@ -471,6 +470,34 @@ svg {
 
 .rows li > button > strong {
   flex: 1;
+}
+
+.rows small span {
+  display: inline;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.badge.electricity {
+  background: var(--amber-tint);
+}
+
+.badge.water {
+  background: var(--water-tint);
+}
+
+.badge.electricity svg {
+  color: var(--amber-ink);
+}
+
+.badge.water svg {
+  color: var(--water);
 }
 
 .rows .end {
@@ -1118,10 +1145,11 @@ input.box {
   animation: arrive var(--t-move) var(--ease) backwards;
 }
 
-/* The electricity card on Home grows into the calculator header. */
-[data-grow] .utility.electricity,
+/* The tapped utility card on Home grows into the calculator header. */
+[data-grow='electricity'] .utility.electricity,
+[data-grow='water'] .utility.water,
 [data-grow] output.hero {
-  view-transition-name: electricity;
+  view-transition-name: utility;
 }
 
 ::view-transition {
@@ -1159,7 +1187,7 @@ input.box {
   display: none;
 }
 
-::view-transition-group(electricity) {
+::view-transition-group(utility) {
   overflow: clip;
   border-radius: var(--radius-card);
   background: var(--amber);
@@ -1167,13 +1195,17 @@ input.box {
   animation-timing-function: var(--ease);
 }
 
-[data-nav='back']::view-transition-group(electricity) {
+[data-grow='water']::view-transition-group(utility) {
+  background: var(--water);
+}
+
+[data-nav='back']::view-transition-group(utility) {
   animation-duration: var(--t-fast);
 }
 
 /* The text keeps its size while the card grows around it. */
-::view-transition-old(electricity),
-::view-transition-new(electricity) {
+::view-transition-old(utility),
+::view-transition-new(utility) {
   width: auto;
   height: auto;
   animation-duration: var(--t-fast);
@@ -1220,7 +1252,7 @@ input.box {
 
   /* The whole screen fades as one, so nothing jumps ahead. */
   .tabbar,
-  [data-grow] .utility.electricity,
+  [data-grow] .utility,
   [data-grow] output.hero {
     view-transition-name: none;
   }

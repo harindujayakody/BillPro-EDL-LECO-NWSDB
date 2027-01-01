@@ -15,7 +15,7 @@ const show = () => {
 }
 
 /** Tabs are level 0. Correcting a bill opens from that bill, so it is the deepest. */
-const depth = (path: string) => (path.startsWith('calc/') ? 2 : /^(calc|bill|about|privacy|terms)/.test(path) ? 1 : 0)
+const depth = (path: string) => (/^calc\/\w+\//.test(path) ? 2 : /^(calc|bill|about|privacy|terms)/.test(path) ? 1 : 0)
 
 if (depth(route) === 0) tab = route
 
@@ -46,7 +46,9 @@ addEventListener('hashchange', () => {
   const under = document.querySelector('dialog[open]') !== null
   root.dataset.nav = toOtherTab ? 'tab' : under ? 'under' : change > 0 ? 'forward' : 'back'
   // Only between Home and the calculator is there a card at both ends to grow from and into.
-  root.toggleAttribute('data-grow', [route, read()].sort().join() === ',calc')
+  const [home, card] = [route, read()].sort()
+  if (home === '' && /^calc\/\w+$/.test(card)) root.dataset.grow = card.slice(5)
+  else delete root.dataset.grow
   if (toOtherTab || under || !document.startViewTransition) show()
   else {
     const transition = document.startViewTransition(() => flushSync(show))

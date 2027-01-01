@@ -97,13 +97,14 @@ Both calculators stay free.
 | Utility | Status | Source |
 |---|---|---|
 | Electricity | Domestic rates effective 11 May 2026. PUCSL's 10 November 2026 decision kept them until the next revision. | [PUCSL decisions](https://www.pucsl.gov.lk/end-user-tariff-decisions/), [PUCSL calculator](https://www.pucsl.gov.lk/calculator/) |
-| Water | **Not verified.** NWSDB's tariff page shows no readable rate table, and third-party sites disagree. Needs the gazette or NWSDB confirmation. | [NWSDB tariff page](https://www.waterboard.lk/current-water-tariff_/) |
+| Water | Domestic rates effective 21 August 2024: Gazette Extraordinary 2398/19, table 02. The only later amendment found, 2461/41 of 7 November 2025, changes Port City alone. Home bills carry VAT, 18%. **Not confirmed:** how bills for other than 30 days are adjusted. | [NWSDB tariff page](https://www.waterboard.lk/current-water-tariff_/), [gazettes](https://documents.gov.lk/) |
 
 ### Undecided
 
 - Price of Pro. Earlier revenue estimates assumed Rs. 499.
 - Whether taxes appear on domestic bills beyond PUCSL's formula. Check against real bills.
 - Whether LECO bills match PUCSL's formula exactly. Check against real LECO bills.
+- How NWSDB adjusts blocks and the service charge for other than 30 days. Its [bill calculator](https://ebis.waterboard.lk/DirectPay/#/BillCalculator) would show it, but was not working on 1 January 2027.
 - Support email and privacy policy address.
 
 ## Brand Commitments

@@ -3,10 +3,10 @@ import { type FormEvent, useEffect, useState } from 'react'
 import { drawCard, sendCard } from '../card'
 import { useApp } from '../context'
 import { dateName } from '../i18n'
-import { type Bill, money, parseNumber, putBill, units } from '../model'
+import { type Bill, money, parseNumber, putBill, unitOf, units } from '../model'
 import { back, go, useSheet } from '../nav'
 import { Amount, BlockWatch, Charges, NumberField, Sheet, TopBar } from '../parts'
-import { electricityTariffs } from '../tariff'
+import { tariffById } from '../tariff'
 
 function ActualBill({ bill }: { bill: Bill }) {
   const { update, t } = useApp()
@@ -59,7 +59,7 @@ function ShareCard({ bill }: { bill: Bill }) {
   return (
     <>
       <div className="card-preview">
-        {picture && <img src={picture} alt={`${t('estimate')}, ${dateName(bill.month, language)}, ${money(bill.estimate.total)}`} />}
+        {picture && <img src={picture} alt={`${t(bill.utility)}, ${t('estimate')}, ${dateName(bill.month, language)}, ${money(bill.estimate.total)}`} />}
       </div>
       {failed && (
         <p className="note error" role="alert">
@@ -82,7 +82,7 @@ export function BillDetails({ bill }: { bill: Bill }) {
   const sheet = useSheet()
   const shareSheet = useSheet()
   const name = dateName(bill.month, language)
-  const tariff = electricityTariffs.find((x) => x.id === bill.estimate.tariffId)
+  const tariff = tariffById(bill.estimate.tariffId)
 
   async function remove() {
     const others = (b: Bill) => b.month !== bill.month || b.utility !== bill.utility
@@ -91,23 +91,23 @@ export function BillDetails({ bill }: { bill: Bill }) {
 
   return (
     <main className="page">
-      <TopBar title={name} />
-      <div className="hero">
+      <TopBar title={`${t(bill.utility)}, ${name}`} />
+      <div className={`hero ${bill.utility}`}>
         <span>{t('estimate')}</span>
-        <Amount value={bill.estimate.total} arrive={bill.month} />
+        <Amount value={bill.estimate.total} arrive={`${bill.utility}/${bill.month}`} />
         <span>
-          <span className="num">{units(bill.units)} kWh</span> · {t('days', { n: String(bill.days) })}
+          <span className="num">{units(bill.units)} {unitOf[bill.utility]}</span> · {t('days', { n: String(bill.days) })}
         </span>
       </div>
-      {tariff && bill.units > 0 && <BlockWatch units={bill.units} days={bill.days} tariff={tariff} />}
+      {bill.utility === 'electricity' && tariff && bill.units > 0 && <BlockWatch units={bill.units} days={bill.days} tariff={tariff} />}
       <ActualBill bill={bill} />
-      <Charges estimate={bill.estimate} />
+      <Charges utility={bill.utility} estimate={bill.estimate} />
       <div className="stack">
         <button type="button" className="primary" onClick={shareSheet.show}>
           <Share2 aria-hidden />
           {t('share')}
         </button>
-        <button type="button" className="secondary" onClick={() => go(`calc/${bill.month}`)}>
+        <button type="button" className="secondary" onClick={() => go(`calc/${bill.utility}/${bill.month}`)}>
           {t('correct')}
         </button>
         <button type="button" className="secondary danger" onClick={sheet.show}>

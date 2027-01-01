@@ -3,15 +3,15 @@ import { type FormEvent, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useApp } from '../context'
 import { dateName } from '../i18n'
-import { type Bill, money, monthOf, monthsBetween, parseNumber, putBill, readingBefore, units as unitText } from '../model'
+import { type Bill, money, monthOf, monthsBetween, parseNumber, putBill, readingBefore, unitOf, units as unitText, type Utility } from '../model'
 import { back, useSheet } from '../nav'
 import { Amount, BlockWatch, Charges, NumberField, Selector, Sheet, TopBar } from '../parts'
-import { electricityTariffs, estimate, tariffOn } from '../tariff'
+import { estimate, tariffOn, tariffsFor } from '../tariff'
 
 const text = (n: number | undefined) => (n === undefined ? '' : String(n))
 
 /** `bill` is the saved bill being corrected. Without it, this is a new reading. */
-export function Calculator({ bill }: { bill?: Bill }) {
+export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill }) {
   const { data, update, t, language } = useApp()
   const thisMonth = monthOf(new Date())
   const [month, setMonth] = useState(bill?.month ?? thisMonth)
@@ -31,7 +31,7 @@ export function Calculator({ bill }: { bill?: Bill }) {
   }, [saving])
   const replaceSheet = useSheet()
 
-  const previous = typedPrevious ?? text(readingBefore(data.bills, month))
+  const previous = typedPrevious ?? text(readingBefore(data.bills, utility, month))
   const from = parseNumber(previous)
   const to = parseNumber(current)
   const lower = from !== undefined && to !== undefined && to < from
@@ -45,10 +45,11 @@ export function Calculator({ bill }: { bill?: Bill }) {
         : undefined
 
   // The rates at the end of the bill month. The month list starts where the rates start.
-  const tariff = tariffOn(`${month}-31`, electricityTariffs)!
+  const tariffs = tariffsFor[utility]
+  const tariff = tariffOn(`${month}-31`, tariffs)!
   const result = used !== undefined && daysOk ? estimate(used, days, tariff) : undefined
-  const months = monthsBetween(electricityTariffs[0].effectiveFrom.slice(0, 7), thisMonth)
-  const saved = bill ? undefined : data.bills.find((b) => b.month === month)
+  const months = monthsBetween(tariffs[0].effectiveFrom.slice(0, 7), thisMonth)
+  const saved = bill ? undefined : data.bills.find((b) => b.utility === utility && b.month === month)
 
   const check = (name: string) => () => setChecked((c) => ({ ...c, [name]: true }))
   const numberError = (name: string, value: number | undefined) =>
@@ -59,7 +60,7 @@ export function Calculator({ bill }: { bill?: Bill }) {
     setSaving('saving')
     const readings = mode === 'readings' ? { previous: from, current: to } : {}
     const next: Bill = {
-      utility: 'electricity',
+      utility,
       month,
       units: result.units,
       days: result.days,
@@ -81,12 +82,12 @@ export function Calculator({ bill }: { bill?: Bill }) {
 
   return (
     <main className="page">
-      <TopBar title={bill ? t('correct') : t('electricity')} />
+      <TopBar title={bill ? t('correct') : t(utility)} />
       <form onSubmit={submit} noValidate>
-        <output className="hero">
+        <output className={`hero ${utility}`}>
           <span>{t('estimate')}</span>
           <Amount value={result?.total} />
-          <span>{result ? <span className="num">{unitText(result.units)} kWh</span> : t('enterReading')}</span>
+          <span>{result ? <span className="num">{unitText(result.units)} {unitOf[utility]}</span> : t('enterReading')}</span>
         </output>
         <fieldset className="segments">
           <legend className="label">{t('enterBy')}</legend>
@@ -126,7 +127,7 @@ export function Calculator({ bill }: { bill?: Bill }) {
             error={numberError('units', used)}
           />
         )}
-        {result && result.units > 0 && <BlockWatch units={result.units} days={result.days} tariff={tariff} />}
+        {utility === 'electricity' && result && result.units > 0 && <BlockWatch units={result.units} days={result.days} tariff={tariff} />}
         {bill ? (
           <p className="fixed-month">{dateName(month, language)}</p>
         ) : (
@@ -145,9 +146,10 @@ export function Calculator({ bill }: { bill?: Bill }) {
           onChange={(e) => setDays(e.target.value)}
           onBlur={check('days')}
           error={checked.days && !daysOk ? t('errDays') : undefined}
+          hint={utility === 'water' && daysOk && days !== 30 ? t('waterDays') : undefined}
         />
 
-        {result && <Charges estimate={result} />}
+        {result && <Charges utility={utility} estimate={result} />}
         <div className="action" aria-live="polite">
           <button type="submit" className="primary">
             {saving === 'saved' && <Check aria-hidden />}

@@ -248,11 +248,11 @@ Flat. Depth comes from solid colour against near-white. Only three things float,
 
 Graphite. Month label, the amount at 56 px, then the change from the month before in words: mint with ▼ for a decrease, peach with ▲ for an increase. If one utility is missing for the month, also show "Electricity only" or "Water only".
 
-**Six months:** one bar a month up to the newest bill, always from zero, 24 px wide with 4 px top corners. The newest is white, the others `#737982`. Short month names sit below. Tapping a bar turns it white and shows its amount in a row above the bars, over the chosen one. A month with no bill is a gap with its name. Tapping anywhere else opens the newest bill. Bars grow from the base in 320 ms, 30 ms apart, each time Home opens. Screen readers hear each month and amount.
+**Six months:** one bar a month up to the newest bill, always from zero, 24 px wide with 4 px top corners. The newest is white, the others `#737982`. Short month names sit below. Tapping a bar turns it white and shows its amount in a row above the bars, over the chosen one. A month with no bill is a gap with its name. Tapping anywhere else opens the newest bill, or History when that month has both utilities. The change is left out when the two months do not have the same utilities. Bars grow from the base in 320 ms, 30 ms apart, each time Home opens. Screen readers hear each month and amount.
 
 ### Utility cards
 
-Two equal columns. Each has an icon and name at the top, the amount at 28 px, then the units. The whole card is the button. Empty state: "Add reading".
+Two equal columns. Each card grows into its calculator header in the same colour. Each has an icon and name at the top, the amount at 28 px, then the units. The whole card is the button. Empty state: "Add reading".
 
 ### Bottom bar
 

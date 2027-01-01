@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { electricityTariffs, estimate, nextJump, tariffOn } from './tariff'
+import { electricityTariffs, estimate, nextJump, tariffOn, waterTariffs } from './tariff'
 
 const tariff = electricityTariffs[0]
 
@@ -57,4 +57,20 @@ test('picks the tariff in force on a date', () => {
   expect(tariffOn('2026-05-11', all)).toBe(tariff)
   expect(tariffOn('2027-03-31', all)).toBe(tariff)
   expect(tariffOn('2027-04-01', all)).toBe(later)
+})
+
+// Worked by hand from Gazette Extraordinary 2398/19, table 02, plus 18% VAT.
+test.each([
+  [0, 0, 300, 354],
+  [5, 250, 300, 649],
+  [15, 1050, 300, 1593],
+  [16, 1150, 400, 1829],
+  [20, 1550, 400, 2301],
+  [30, 2900, 600, 4130],
+  [40, 4600, 1500, 7198],
+  [101, 18705, 4500, 27381.9],
+])('%d units of water over 30 days', (units, usageCharge, fixedCharge, total) => {
+  const result = estimate(units, 30, waterTariffs[0])
+  expect(result).toMatchObject({ usageCharge, fixedCharge, total })
+  expect(result.vat).toEqual({ percent: 18, amount: Math.round((usageCharge + fixedCharge) * 18) / 100 })
 })
