@@ -16,10 +16,10 @@ They depend on other people and can hold up launch.
 
 ## M0: Project base
 
-- [ ] React, TypeScript and Vite app with Capacitor 9 and the Android project
-- [ ] Graphite colours, type scale and motion tokens as CSS variables
-- [ ] Geist, Geist Mono, Noto Serif Sinhala and Noto Serif Tamil bundled
-- [ ] GitHub check that runs types, tests and build on every PR
+- [x] React, TypeScript and Vite app with Capacitor 9 and the Android project
+- [x] Graphite colours, type scale and motion tokens as CSS variables
+- [x] Geist, Geist Mono, Noto Serif Sinhala and Noto Serif Tamil bundled
+- [x] GitHub check that runs types, tests and build on every PR
 
 **Exit:** the app opens on a real Android phone in airplane mode and shows all four fonts correctly.
 
