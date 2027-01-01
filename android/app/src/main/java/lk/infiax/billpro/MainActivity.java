@@ -1,5 +1,6 @@
 package lk.infiax.billpro;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -22,6 +23,10 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Android hands the old link or notification over again when it rebuilds the app. It was opened already.
+        boolean fromRecents = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        if (savedInstanceState != null || fromRecents) setIntent(new Intent(Intent.ACTION_MAIN));
+
         SplashScreen splash = SplashScreen.installSplashScreen(this);
         long start = SystemClock.uptimeMillis();
         splash.setKeepOnScreenCondition(() -> !pagePainted && SystemClock.uptimeMillis() - start < SPLASH_LIMIT_MS);

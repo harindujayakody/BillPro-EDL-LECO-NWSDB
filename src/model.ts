@@ -20,8 +20,11 @@ export type Bill = {
   actual?: number
 }
 
-/** `reports` is usage and crash reports. They are on unless it is false. */
-export type Data = { version: 1; language?: Language; reports?: boolean; bills: Bill[] }
+/**
+ * `reports` is usage and crash reports. They are on unless it is false.
+ * `news` is push messages. They are off unless it is true.
+ */
+export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; bills: Bill[] }
 
 /** Adds a bill, or replaces that utility's one for the month and keeps its actual amount. Newest first. */
 export function putBill(bills: Bill[], bill: Bill): Bill[] {

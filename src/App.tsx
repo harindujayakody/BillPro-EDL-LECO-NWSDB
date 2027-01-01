@@ -4,8 +4,9 @@ import { phoneLanguage, translator } from './i18n'
 import type { Data } from './model'
 import { Drawer } from './drawer'
 import { listenForAndroidBack, listenForLinks, scrollToStart, useRoute, useSheet } from './nav'
+import { listenForNews, type News, startNews, stopNews } from './news'
 import { fontsReady, playOpening } from './opening'
-import { TabBar } from './parts'
+import { Notice, TabBar } from './parts'
 import { setReports, track } from './reports'
 import { BillDetails } from './screens/BillDetails'
 import { Calculator } from './screens/Calculator'
@@ -15,6 +16,7 @@ import { emptyData, loadData, saveData, setDamagedDataAside } from './storage'
 
 export function App() {
   const [data, setData] = useState<Data | 'loading' | 'failed'>('loading')
+  const [news, setNews] = useState<News>()
   const [saveFailed, setSaveFailed] = useState(false)
   // The newest data, so two quick saves never overwrite each other.
   const latest = useRef<Data>(emptyData)
@@ -34,7 +36,7 @@ export function App() {
 
   useEffect(() => {
     load()
-    const listeners = [listenForAndroidBack(), listenForLinks()]
+    const listeners = [listenForAndroidBack(), listenForLinks(), ...listenForNews(setNews)]
     return () => listeners.forEach((listener) => listener.then((l) => l.remove()))
   }, [])
 
@@ -46,6 +48,12 @@ export function App() {
     // Newer browsers return a promise here, so it must not be the effect's return value.
     scrollToStart()
   }, [screen, of, month])
+
+  const wantsNews = typeof data === 'object' && data.language ? data.news : undefined
+  useEffect(() => {
+    if (wantsNews) startNews(language)
+    else if (wantsNews === false) stopNews()
+  }, [wantsNews, language])
 
   const ready = data !== 'loading'
   useLayoutEffect(() => {
@@ -133,6 +141,7 @@ export function App() {
     <AppContext value={{ data, update, language, t, menu }}>
       {alert}
       {inner ?? (screen === 'history' ? <HistoryScreen /> : screen === 'settings' ? <Settings /> : <Home />)}
+      <Notice news={news} onClose={() => setNews(undefined)} />
       <TabBar />
       <Drawer />
     </AppContext>

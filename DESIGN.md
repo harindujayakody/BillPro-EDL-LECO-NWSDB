@@ -277,6 +277,12 @@ A solid graphite bar floating above the page: 72 px tall, 12 px from the sides a
 
 For on and off in Settings. 52 × 32 px, graphite with a white knob to the right when on, white with a grey border and knob when off. The whole row is the button, with a name and one line that says what it does. At large text the switch drops below the words.
 
+When it cannot be turned on, one line in the error colour below says why and what to do.
+
+### Notice
+
+For a push message that arrives while the app is open. A graphite card at the top, 18 px corners, with the title, text, a close button, and Open when the message has a link. It stays until closed.
+
 ### Block watch
 
 A horizontal bar on the electricity calculator and bill details, split at the real block limits for the billing days entered. A marker shows the current units. The sentence above it does the work:

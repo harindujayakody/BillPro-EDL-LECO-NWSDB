@@ -1148,6 +1148,43 @@ input.box {
   font-weight: 600;
 }
 
+/* A push message that arrived while the app was open */
+.notice {
+  position: fixed;
+  top: calc(var(--space-sm) + env(safe-area-inset-top));
+  right: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  gap: var(--space-sm);
+  width: calc(100% - 24px);
+  max-width: 476px;
+  max-height: 60dvh;
+  margin-inline: auto;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--graphite);
+  color: var(--surface);
+  box-shadow: 0 8px 24px rgba(21, 23, 25, 0.2);
+  animation: arrive var(--t-move) var(--ease) backwards;
+}
+
+.notice > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-block: var(--space-sm);
+}
+
+.notice p {
+  color: var(--on-graphite-secondary);
+}
+
+.notice .text-button {
+  padding-inline: 0;
+}
+
 /* Motion between screens */
 
 @keyframes fade-in {
@@ -1304,6 +1341,7 @@ input.box {
   }
 
   .arrive,
+  .notice,
   .column i,
   :is([data-nav='tab'], [data-nav='under']) .page {
     animation: fade-in 120ms backwards !important;

@@ -6,7 +6,8 @@ import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
 import { contact, legalUpdated, privacy, terms } from '../legal'
 import type { Language } from '../model'
 import { go } from '../nav'
-import { BillRows, MainTitle, Options, Selector, TopBar } from '../parts'
+import { askForNews, newsAllowed } from '../news'
+import { BillRows, MainTitle, Options, Selector, Switch, TopBar } from '../parts'
 import { setReports, track } from '../reports'
 import { electricityTariffs, waterTariffs } from '../tariff'
 
@@ -51,6 +52,34 @@ export function HistoryScreen() {
   )
 }
 
+/** Android asks for permission only when this is turned on. The phone's settings can take it back later. */
+function NewsSwitch() {
+  const { data, update, t } = useApp()
+  const [allowed, setAllowed] = useState(true)
+  const [asked, setAsked] = useState(false)
+  useEffect(() => {
+    const check = () => void newsAllowed().then(setAllowed)
+    check()
+    document.addEventListener('visibilitychange', check)
+    return () => document.removeEventListener('visibilitychange', check)
+  }, [])
+  const on = data.news === true && allowed
+  const turn = async () => {
+    const yes = !on && (await askForNews())
+    if (!on) {
+      setAsked(true)
+      setAllowed(yes)
+      if (!yes) return
+    }
+    await update((d) => ({ ...d, news: yes }))
+  }
+  return (
+    <Switch title={t('news')} note={t('newsNote')} on={on} onChange={turn}>
+      {!allowed && (asked || data.news) && t('newsBlocked')}
+    </Switch>
+  )
+}
+
 export function Settings() {
   const { data, update, t, language } = useApp()
   const reports = data.reports !== false
@@ -72,13 +101,8 @@ export function Settings() {
           update((d) => ({ ...d, language: value }))
         }}
       />
-      <label className="switch">
-        <span>
-          <strong>{t('reports')}</strong>
-          <small id="reports-note">{t('reportsNote')}</small>
-        </span>
-        <input type="checkbox" role="switch" aria-describedby="reports-note" checked={reports} onChange={turnReports} />
-      </label>
+      <NewsSwitch />
+      <Switch title={t('reports')} note={t('reportsNote')} on={reports} onChange={turnReports} />
       <ul className="rows">
         {(['about', 'privacy', 'terms'] as const).map((page) => (
           <li key={page}>

@@ -16,7 +16,8 @@ import { type ComponentProps, type ReactNode, useEffect, useId, useLayoutEffect,
 import { useApp } from './context'
 import { dateName } from './i18n'
 import { type Bill, digits, money, unitOf, units as unitText, type Utility } from './model'
-import { back, go, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
+import { back, go, openLink, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
+import type { News } from './news'
 import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from './tariff'
 
 const arrived = new Set<string>()
@@ -320,6 +321,60 @@ addEventListener('resize', () => {
 })
 
 /** Reminders joins in M4. */
+type SwitchProps = { title: string; note: string; on: boolean; onChange: () => void; children?: ReactNode }
+
+/** The children say why it cannot be turned on. */
+export function Switch({ title, note, on, onChange, children }: SwitchProps) {
+  const id = useId()
+  return (
+    <div>
+      <label className="switch">
+        <span>
+          <strong>{title}</strong>
+          <small id={id}>{note}</small>
+        </span>
+        <input type="checkbox" role="switch" aria-describedby={id} checked={on} onChange={onChange} />
+      </label>
+      <p className="note error" role="status">
+        {children}
+      </p>
+    </div>
+  )
+}
+
+/** A push message that arrived while the app was open. */
+export function Notice({ news, onClose }: { news?: News; onClose: () => void }) {
+  const { t } = useApp()
+  const link = news?.link
+  return (
+    <div role="status">
+      {news && (
+        <div className="notice">
+          <div>
+            <strong>{news.title}</strong>
+            <p>{news.body}</p>
+            {link && (
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => {
+                  onClose()
+                  openLink(link)
+                }}
+              >
+                {t('open')}
+              </button>
+            )}
+          </div>
+          <button type="button" className="icon-button" aria-label={t('close')} onClick={onClose}>
+            <X aria-hidden />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function TabBar() {
   const { t } = useApp()
   const route = useRoute()
