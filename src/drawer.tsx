@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 import { useApp } from './context'
 import icon from './icon.png'
 import { opens } from './model'
-import { go, openTab } from './nav'
+import { go, keepPlace, openTab } from './nav'
 import { EASE, lessMotion } from './opening'
 
 const items = [
@@ -60,7 +60,9 @@ export function Drawer() {
       if (!held.current) settle(1)
     } else {
       place(0)
+      if (!dialog.current!.open) return
       dialog.current!.close()
+      keepPlace()
     }
   }, [menu.open, menu.closing])
 

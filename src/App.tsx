@@ -3,7 +3,7 @@ import { AppContext } from './context'
 import { phoneLanguage, translator } from './i18n'
 import type { Data } from './model'
 import { Drawer } from './drawer'
-import { listenForAndroidBack, listenForLinks, scrollToStart, useRoute, useSheet } from './nav'
+import { keepPlace, listenForAndroidBack, listenForLinks, scrollToStart, useRoute, useSheet } from './nav'
 import { listenForNews, type News, startNews, stopNews } from './news'
 import { fontsReady, playOpening } from './opening'
 import { Notice, TabBar } from './parts'
@@ -49,6 +49,12 @@ export function App() {
     // Newer browsers return a promise here, so it must not be the effect's return value.
     scrollToStart()
   }, [screen, of, month])
+  const choosing = typeof data === 'object' && !data.language
+  const started = useRef(false)
+  useLayoutEffect(() => {
+    if (started.current) keepPlace()
+    started.current = true
+  }, [screen, of, month, choosing])
 
   const wantsNews = typeof data === 'object' && data.language ? data.news : undefined
   useEffect(() => {

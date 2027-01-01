@@ -28,6 +28,17 @@ const scrolled = new Map<string, number>()
 let top = 0
 export const scrollToStart = () => scrollTo(0, top)
 
+/** Opening a screen removes the focused button, and a screen reader loses its place. Starts it at the new heading. */
+export function keepPlace() {
+  const focused = document.activeElement
+  // A button in a sidebar that just closed keeps the focus for a moment, but has no box.
+  if (focused && focused !== document.body && focused.getClientRects().length > 0) return
+  const heading = document.querySelector('h1')
+  if (!heading) return
+  heading.tabIndex = -1
+  heading.focus({ preventScroll: true })
+}
+
 // The tab to show once the inner screens above it have left the history.
 let nextTab: string | undefined
 

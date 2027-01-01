@@ -57,6 +57,27 @@ h1 {
   text-wrap: balance;
 }
 
+/* A long Tamil word breaks instead of leaving a narrow screen with large text. */
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+
+/* Gets the focus when a screen opens, for screen readers. It is not a control. */
+h1:focus {
+  outline: 0;
+}
+
+/* Only for screen readers. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 h2 {
   font-size: var(--text-heading);
   font-weight: 700;
@@ -694,6 +715,7 @@ input.box {
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-control);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .primary {

@@ -228,7 +228,7 @@ const ta: Record<Key, string> = {
   continue: 'தொடரவும்',
   home: 'முகப்பு',
   history: 'வரலாறு',
-  // The hidden mark is where the word may break in the narrow bottom bar.
+  // Same hidden mark as in reminders.
   settings: 'அமைப்பு\u200bகள்',
   back: 'பின்செல்',
   close: 'மூடு',
@@ -300,7 +300,8 @@ const ta: Record<Key, string> = {
   actualShort: 'உண்மை {amount}',
   days: '{n} நாட்கள்',
   language: 'மொழி',
-  reminders: 'நினைவூட்டல்',
+  // The hidden mark is where the word may break in the narrow bottom bar.
+  reminders: 'நினைவூட்\u200bடல்',
   remindMe: 'ஒவ்வொரு மாதமும் நினைவூட்டு',
   remindNote: 'காலை 9 முதல் 10 மணிக்குள் ஒரு அறிவிப்பு. இது இணையம் இல்லாமல் இயங்கும், நீங்கள் ஏற்கனவே சேமித்த மாதங்களைத் தவிர்க்கும்.',
   reminderDay: 'மாதத்தின் நாள்',
