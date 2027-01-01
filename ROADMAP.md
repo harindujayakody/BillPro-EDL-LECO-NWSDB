@@ -1,0 +1,143 @@
+# BillPro roadmap
+
+Status: draft, 1 January 2027. See [PRODUCT.md](PRODUCT.md) for what and why, and [DESIGN.md](DESIGN.md) for how it looks and moves.
+
+Milestones are in order and have no dates. Each one ends when its exit check passes.
+
+## Start these now
+
+They depend on other people and can hold up launch.
+
+- [ ] **Get the water tariff.** Obtain the current domestic gazette or written confirmation from NWSDB. Water cannot ship without it.
+- [ ] **Collect real bills.** At least 10 electricity (EDL and LECO) and 10 water, covering low, middle and high use and different day counts. Remove names, addresses and account numbers. Keep them out of this public repo.
+- [ ] **Check the Play developer account.** Newer personal accounts need 12 testers opted in for 14 days before production access.
+- [ ] **Line up reviewers.** One native Sinhala and one native Tamil speaker.
+- [ ] **Choose the package ID.** It is permanent after the first upload.
+
+## M0: Project base
+
+- [ ] React, TypeScript and Vite app with Capacitor 9 and the Android project
+- [ ] Graphite colours, type scale and motion tokens as CSS variables
+- [ ] Geist, Geist Mono, Noto Serif Sinhala and Noto Serif Tamil bundled
+- [ ] GitHub check that runs types, tests and build on every PR
+
+**Exit:** the app opens on a real Android phone in airplane mode and shows all four fonts correctly.
+
+## M1: Tariff engine
+
+The most important milestone. It has no screens.
+
+- [ ] Tariffs stored as dated data: effective date, blocks, fixed charges, source link
+- [ ] Electricity calculation with block limits scaled to billing days
+- [ ] Water calculation, once the rates are confirmed
+- [ ] "Units left before the next jump" and its cost
+- [ ] Each saved estimate records its tariff version
+
+Electricity tests for 30 days, from PUCSL's formula:
+
+| Units | Charge | Fixed | Total |
+|---|---|---|---|
+| 0 | 0 | 80 | 80 |
+| 30 | 150 | 80 | 230 |
+| 31 | 159 | 210 | 369 |
+| 60 | 420 | 210 | 630 |
+| 61 | 860 | 400 | 1,260 |
+| 90 | 1,440 | 400 | 1,840 |
+| 91 | 1,468 | 1,000 | 2,468 |
+| 120 | 2,280 | 1,000 | 3,280 |
+| 121 | 2,324 | 1,500 | 3,824 |
+| 180 | 4,920 | 1,500 | 6,420 |
+| 181 | 5,950 | 2,500 | 8,450 |
+
+Also test 28, 31 and 60 days, and compare each with PUCSL's calculator.
+
+**Exit:** every collected bill matches to within Rs. 1, or the difference is explained and documented. If taxes or LECO bills differ, fix that here.
+
+## M2: Core app
+
+- [ ] Home, calculator, charge breakdown, bill details and history
+- [ ] Block watch
+- [ ] Save, correct and replace a month; enter the actual bill
+- [ ] Storage on the phone, with a version number so later updates can migrate it
+- [ ] Empty, error and partial-month states
+
+**Exit:** five people who have not seen BillPro each get an estimate from a real meter reading without help.
+
+## M3: Splash and motion
+
+- [ ] Android system splash: graphite with the white bolt
+- [ ] Invisible handover, then the splash contracts into the total card
+- [ ] Floating bottom bar: sliding marker, filled icons and one short motion per icon
+- [ ] Screen, tab and sheet transitions
+- [ ] Reduced-motion version
+- [ ] Splash leaves even if loading fails
+
+**Exit:** on a low-cost Android phone there is no white flash, no stuck splash and no visible stutter. Record the opening in slow motion to check.
+
+## M4: Languages, reminders and access
+
+- [ ] All text in English, Sinhala and Tamil, including errors and notifications
+- [ ] Monthly reminder, days 1 to 28, asking for permission only when turned on
+- [ ] Reminder survives a restart and a time change
+- [ ] Screen reader, 200% text and 320 px width pass
+- [ ] Rates and sources, About and privacy screens
+
+**Exit:** both native speakers approve every screen on a phone.
+
+## M5: Pro
+
+- [ ] One-time purchase and restore through Google Play
+- [ ] More than one home
+- [ ] PDF export with correct Sinhala and Tamil
+
+PDF risk: common JavaScript PDF libraries often break Sinhala and Tamil letter shapes. Print the page through Android's own print system instead, which needs a small native plugin. Try this early in the milestone.
+
+**Exit:** buy, restore after reinstalling, and refund all work with a Play test account.
+
+## M6: Release
+
+- [ ] Real screenshots for [billpro-listing.md](billpro-listing.md), and remove anything the build does not do
+- [ ] Privacy policy, support email, Data safety form and government-app declaration
+- [ ] Check that Android backup of saved readings matches what the privacy policy says
+- [ ] Closed test, then a staged release
+
+**Exit:** closed testers report no wrong estimates and no open crash.
+
+## After launch
+
+Do these only if the evidence supports them.
+
+| Idea | Do it when |
+|---|---|
+| Update tariffs without an app update | A rate change reaches users too slowly through Play |
+| Tenant bill splitting | Landlords ask for it or buy Pro |
+| Home-screen widget | People return monthly but ask for quicker access |
+| Backup and restore file | Users report losing history |
+| iOS | Android has steady monthly use |
+
+### Measure
+
+- Estimate against actual bill, from testers who agree to share
+- Monthly return, installs and uninstalls, from Play Console
+- Share of installs that buy Pro
+- Weekly rank for "Sri Lanka electricity bill calculator" and "water bill calculator"
+
+## Keeping tariffs correct
+
+1. Check the PUCSL and NWSDB pages at the start of every month, and when a change is in the news.
+2. Open an issue with the decision document linked.
+3. Add a new dated tariff. Never edit an old one.
+4. Add tests from the official calculator, then release.
+
+## How we work
+
+Every bug or fix follows the same path:
+
+1. **Issue:** what happens, what should happen, steps and phone model
+2. **Branch:** `fix/<issue number>-<short name>`
+3. **Pull request:** includes `Closes #<issue number>`, with a test that fails without the fix where possible
+4. **Merge:** after the checks pass
+
+Wrong estimates come before every other bug.
+
+Never put a real bill, account number, address or signing key in an issue or in this repo. It is public.

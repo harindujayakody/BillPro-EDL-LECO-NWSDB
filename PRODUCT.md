@@ -1,0 +1,139 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+Status: draft, 1 January 2027. Items marked **(assumed)** come from the brand kit or earlier research and have not been confirmed by the owner.
+
+## Platform
+
+android
+
+## Stack
+
+Capacitor 9 and React 19 (owner's choice), with TypeScript and Vite. Capacitor 9 needs Node 24 or newer and Android Studio 2026.1.4 or newer.
+
+This replaces the Expo / React Native prototype described in `brand-kits/README.md`. That prototype is a visual and behavioural reference. None of its code carries over.
+
+## Users
+
+- **Primary:** a person in a Sri Lankan household who wants to know what the electricity or water bill will be before it arrives. They are often standing at the meter with a phone in one hand.
+- **Secondary (assumed):** landlords and owners of more than one home or meter. They are the likeliest buyers of Pro.
+
+## Product Purpose
+
+Turn a meter reading into a clear cost estimate, show how the charge is made up, and keep a monthly history.
+
+Success means people come back every month to enter the next reading, and their estimates match the real bill.
+
+## Positioning
+
+**BillPro tells you how many units you have left before your bill jumps.**
+
+Domestic electricity is not a smooth scale. Crossing certain limits reprices earlier units and raises the fixed charge. Using PUCSL's published formula for 30 days:
+
+| Units | Estimate | One more unit | Extra cost |
+|---|---|---|---|
+| 60 | Rs. 630 | Rs. 1,260 | Rs. 630 |
+| 90 | Rs. 1,840 | Rs. 2,468 | Rs. 628 |
+| 120 | Rs. 3,280 | Rs. 3,824 | Rs. 544 |
+| 180 | Rs. 6,420 | Rs. 8,450 | Rs. 2,030 |
+
+A mid-month reading can warn someone in time to act. We call this feature **Block watch**.
+
+## Operating Context
+
+- A reading is taken at the meter, often outdoors, in bright sun, with a poor signal.
+- Bills do not always cover 30 days. PUCSL scales the block limits to the number of days, so the day count changes the cost.
+- PUCSL reviews electricity tariffs roughly every quarter. A rate change must reach users quickly.
+
+## Capabilities and Constraints
+
+### Version 1.0, free
+
+1. Electricity estimate from readings or units, with the number of billing days
+2. Water estimate from readings or units
+3. Charge breakdown: each block, plus the fixed or service charge
+4. Block watch for electricity
+5. Saved readings, monthly history, and actual bill against estimate
+6. Monthly reminder to read the meter
+7. English, Sinhala and Tamil
+8. Works offline, with no sign-up
+
+### Version 1.0, Pro (one-time purchase)
+
+- More than one home
+- PDF export of history and estimates
+
+Both calculators stay free.
+
+### Not in version 1.0
+
+- Bill payment, utility login or fetching official bills
+- Accounts, cloud sync or a server
+- Business, industrial, hotel or time-of-use tariffs
+- Ads
+- iOS
+- **Utility account numbers.** The prototype stores them, but nothing in the app uses them. Leaving them out avoids holding private identifiers.
+
+### Data rules
+
+- One record per home, utility and bill month. Saving over an existing month asks first.
+- Correcting a reading keeps the actual bill amount already entered.
+- Reject blanks, negative use and non-numeric input. Zero use is valid.
+- Every saved estimate keeps the tariff version that produced it, so old records do not change when rates do.
+- All data stays on the phone.
+
+### Terminology
+
+- "Estimate", never "your bill" for a calculated amount
+- Currency: `Rs. 4,850` or `Rs. 950.50`
+- Units: `120 kWh` and `15 m³`
+
+### Tariff status
+
+| Utility | Status | Source |
+|---|---|---|
+| Electricity | Domestic rates effective 11 May 2026. PUCSL's 10 November 2026 decision kept them until the next revision. | [PUCSL decisions](https://www.pucsl.gov.lk/end-user-tariff-decisions/), [PUCSL calculator](https://www.pucsl.gov.lk/calculator/) |
+| Water | **Not verified.** NWSDB's tariff page shows no readable rate table, and third-party sites disagree. Needs the gazette or NWSDB confirmation. | [NWSDB tariff page](https://www.waterboard.lk/current-water-tariff_/) |
+
+### Undecided
+
+- Price of Pro. Earlier revenue estimates assumed Rs. 499.
+- Whether taxes appear on domestic bills beyond PUCSL's formula. Check against real bills.
+- Whether LECO bills match PUCSL's formula exactly. Check against real LECO bills.
+- Android package ID. It cannot change after the first upload.
+- Support email and privacy policy address.
+
+## Brand Commitments
+
+- Name: **BillPro**. Store title: **BillPro: Electricity & Water**. The owner keeps this name knowing other Play apps use it.
+- Identity: the Graphite edition in `brand-kits/`, with the white bolt mark.
+- Fonts (owner's choice): Geist for English, Geist Mono for numbers, Noto Serif Sinhala for Sinhala.
+- Direction (owner's choice): modern and bold, with restrained motion.
+- Voice: short and direct. Never imply a debt, a payment or a guaranteed saving.
+- Never use the logos, seals or emblems of EDL, CEB, LECO, NWSDB, PUCSL or the state.
+
+Required disclosure, in About and in the store listing:
+
+> BillPro is an independent app. It is not affiliated with, endorsed by or representing the Government of Sri Lanka, PUCSL, EDL, CEB, LECO or NWSDB. Results are estimates and may differ from your official bill. You cannot pay bills in this app.
+
+## Evidence on Hand
+
+- Interactive prototype: `brand-kits/BillPro-Graphite.html`. Its rates and history are samples.
+- Store listing: `billpro-listing.md`
+- There are no users, reviews, ratings or accuracy results yet. Do not invent any.
+
+## Product Principles
+
+1. **Right before beautiful.** An estimate that misses the real bill ends the relationship.
+2. **First estimate before any setup.** No account, home name or permission prompt comes first.
+3. **Warn while it still helps.** A number before the limit beats a chart after it.
+4. **Show the working.** Every total opens into the rates, the effective date and the source.
+5. **Private by absence.** Do not collect what the app does not need.
+
+## Accessibility & Inclusion
+
+- Target WCAG 2.2 AA (assumed).
+- Sinhala and Tamil are full languages in the app, including errors and reminders. Native speakers review both before release.
+- Usable one-handed, in sunlight and at 200% text size.
+- Colour never carries meaning alone.

@@ -1,0 +1,380 @@
+---
+name: BillPro
+description: Graphite, bold edition. Big numbers, solid colour, quiet motion.
+colors:
+  graphite: "#151719"
+  ink: "#17181B"
+  canvas: "#FAFAFA"
+  surface: "#FFFFFF"
+  border: "#E3E4E8"
+  field-border: "#858A94"
+  secondary: "#666B74"
+  on-graphite-secondary: "#A9AEB7"
+  amber: "#E1991B"
+  amber-tint: "#FFF0CC"
+  amber-ink: "#8F5200"
+  water: "#2464CF"
+  water-tint: "#E3EFFF"
+  mint: "#5CE3AD"
+  peach: "#FFBD97"
+  evergreen: "#097651"
+  error: "#B3261E"
+typography:
+  amount:
+    fontFamily: "Geist Mono Variable, ui-monospace, monospace"
+    fontSize: "3.5rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  amount-md:
+    fontFamily: "Geist Mono Variable, ui-monospace, monospace"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.03em"
+  number:
+    fontFamily: "Geist Mono Variable, ui-monospace, monospace"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  title:
+    fontFamily: "Geist Variable, Noto Serif Sinhala Variable, Noto Serif Tamil Variable, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  heading:
+    fontFamily: "Geist Variable, Noto Serif Sinhala Variable, Noto Serif Tamil Variable, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  body:
+    fontFamily: "Geist Variable, Noto Serif Sinhala Variable, Noto Serif Tamil Variable, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  label:
+    fontFamily: "Geist Variable, Noto Serif Sinhala Variable, Noto Serif Tamil Variable, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.4
+rounded:
+  control: "12px"
+  card: "18px"
+  sheet: "24px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "18px"
+  xl: "28px"
+components:
+  button-primary:
+    backgroundColor: "{colors.graphite}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  summary-card:
+    backgroundColor: "{colors.graphite}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "18px"
+  utility-electricity:
+    backgroundColor: "{colors.amber}"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.card}"
+    padding: "18px"
+  utility-water:
+    backgroundColor: "{colors.water}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "18px"
+  bottom-bar:
+    backgroundColor: "{colors.graphite}"
+    textColor: "{colors.on-graphite-secondary}"
+    rounded: "{rounded.sheet}"
+    height: "72px"
+  bottom-bar-active:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.control}"
+    width: "56px"
+    height: "32px"
+  reading-input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.amount-md}"
+    rounded: "{rounded.control}"
+    height: "64px"
+---
+
+# Design System: BillPro
+
+Status: direction for the first build, 1 January 2027. Nothing here has been rendered yet, so update it from the real screens after milestone M2.
+
+This file replaces `brand-kits/DESIGN(1).md` for the Capacitor app. `brand-kits/BRAND.md` still covers voice, number formats and the disclosure. Where the two differ, this file wins.
+
+## Overview
+
+**Creative North Star: "The Meter Face"**
+
+A meter does one job: it shows a number you can read from a metre away. BillPro does the same. One number owns each screen, set large in Geist Mono. Everything else is quiet.
+
+Boldness comes from scale, weight and solid colour. It never comes from gradients, glass, glow or decoration.
+
+**Key characteristics**
+
+- One dominant number per screen
+- Three solid blocks on Home: graphite total, amber electricity, blue water
+- Everything below them is plain white and flat
+- Motion explains where things went, then stops
+
+**What changed from the kit**
+
+| Kit | Now | Why |
+|---|---|---|
+| Inter | Geist, Geist Mono, Noto Serif Sinhala | Owner's choice |
+| 32–33 px total | 56 px total | Bold direction |
+| White utility cards with sparklines | Solid amber and blue cards with the amount | Bold direction |
+| Hamburger drawer with blur | Removed | It repeated the tabs and home switcher, and blur is slow in a WebView |
+| Amber text `#B66A00` | `#8F5200` | The old pair was 3.7:1, below the 4.5:1 minimum |
+| Input outline `#E3E4E8` | `#858A94` | The old outline was 1.3:1, hard to see in sunlight |
+| Plain white tab bar | Floating graphite bar with a sliding marker and animated icons | Owner asked for a richer bar |
+| 49 px buttons | 56 px | One-handed use at the meter |
+
+## Colors
+
+Near-black and near-white carry the app. Colour names a utility or a direction of change.
+
+### Primary
+
+- **Graphite** (#151719): splash, total card, primary buttons, active tab.
+
+### Secondary
+
+- **Meter Amber** (#E1991B): electricity. Always with graphite text, never white.
+- **Main Blue** (#2464CF): water. Always with white text.
+
+### Tertiary
+
+- **Mint** (#5CE3AD): a decrease, on graphite only.
+- **Peach** (#FFBD97): an increase, on graphite only.
+- **Evergreen** (#097651): switches that are on, and saved confirmations on white.
+- **Error** (#B3261E): invalid input only. A high bill is not an error.
+
+### Neutral
+
+- **Canvas** (#FAFAFA), **Surface** (#FFFFFF), **Ink** (#17181B), **Secondary** (#666B74)
+- **Border** (#E3E4E8): dividers and card outlines. **Field border** (#858A94): inputs.
+- **Amber tint / ink** and **Water tint** with Main Blue: small utility badges in lists.
+
+### Named Rules
+
+**The Utility Owns Its Colour Rule.** Amber means electricity and blue means water. Neither is used for anything else.
+
+**The Word Too Rule.** Every colour signal also has a word, icon or sign: "▲ Rs. 320 more", not just peach.
+
+## Typography
+
+**Interface:** Geist. **Numbers:** Geist Mono. **Sinhala:** Noto Serif Sinhala. **Tamil:** Noto Serif Tamil, proposed to match the Sinhala because neither Geist nor the Sinhala font contains Tamil.
+
+All four are open source (OFL 1.1) and bundled, so the app never loads a font from the internet.
+
+### Hierarchy
+
+- **Amount** (Geist Mono 700, 56 px): the one number that owns the screen
+- **Amount medium** (Geist Mono 700, 28 px): utility cards, reading inputs
+- **Number** (Geist Mono 600, 16 px): rows, tables, dates
+- **Title** (Geist 800, 24 px): screen titles
+- **Heading** (Geist 700, 18 px): sections
+- **Body** (Geist 500, 16 px): text and buttons
+- **Label** (Geist 600, 14 px): field labels, hints, tabs. Nothing goes smaller than 12 px.
+
+### Named Rules
+
+**The Mono Number Rule.** Every digit the user reads as data is Geist Mono: money, units, days, months, readings. Digits inside a sentence stay in the sentence's font.
+
+**The Small Rs. Rule.** In large amounts, "Rs." is Geist 600 at 20 px on the same baseline. The digits are the hero.
+
+**The Sinhala Room Rule.** Sinhala and Tamil use line height 1.6 and zero letter spacing. Titles drop to weight 700 and may wrap to two lines. Never cut text off with "…".
+
+**The Unit Stays Latin Rule.** Keep `kWh` and `m³` in Geist Mono in every language. Noto Serif Sinhala has no `³`.
+
+If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or shorten money.
+
+## Layout
+
+- Design width 390 px. Must work from 320 px. Content is capped at 500 px and centred.
+- 18 px side padding, 12 px between cards, 28 px between sections.
+- Draw edge to edge, and pad for the status bar, gesture bar and keyboard.
+- The main action sits at the bottom, within thumb reach, above the keyboard.
+- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. The home switcher is at the top of Home.
+- Scrolling content ends 24 px above the bar, so the bar never covers the last row.
+
+### Screens
+
+| Screen | The number that owns it | Main action |
+|---|---|---|
+| Home | This month's total | Tap amber or blue to add a reading |
+| Calculator | The estimate, updating as you type | Save reading |
+| Bill details | That bill's estimate | Enter actual bill |
+| History | Each month's total | Open a month |
+| Reminders | Day of the month | Turn on |
+| Settings | None | Language, homes, rates and sources, Pro, about |
+
+**First run:** Home opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language follows the phone and can be changed in Settings.
+
+## Elevation & Depth
+
+Flat. Depth comes from solid colour against near-white. Only two things float, and only they have a shadow:
+
+- **Bottom bar:** `0 8px 24px rgba(21, 23, 25, 0.20)`
+- **Bottom sheet:** `0 -8px 32px rgba(21, 23, 25, 0.16)`, over a 40% graphite backdrop
+
+## Shapes
+
+- 18 px cards, 12 px buttons and inputs, 24 px on the bottom bar and the top of sheets
+- No pills, except the switch control
+- Lucide icons, 2 px stroke, 24 px, always with a text label. The Back arrow is the only icon that may stand alone.
+- Icons are outlined. Only the bolt and the selected tab icon are filled.
+
+## Components
+
+### Total card
+
+Graphite. Month label, the amount at 56 px, then the change from last month in words. A six-month mint line sits below it. If one utility is missing for the month, show "Electricity only" or "Water only" in place of the change.
+
+### Utility cards
+
+Two equal columns. Each has an icon and name at the top, the amount at 28 px, then the units. The whole card is the button. Empty state: "Add reading".
+
+### Bottom bar
+
+A solid graphite bar floating above the page: 72 px tall, 12 px from the sides and from the gesture area, 24 px corners.
+
+| Tab | Lucide icon | When selected |
+|---|---|---|
+| Home | `house` | The roof lifts 2 px and settles |
+| History | `history` | The clock hands make one sweep |
+| Reminders | `bell` | The bell swings once, 12° each way |
+| Settings | `sliders-horizontal` | The two sliders swap sides |
+
+- **Selected:** a white 56 × 32 px block behind the icon, a graphite filled icon, and a white label in weight 700.
+- **Not selected:** outlined icon and label in `#A9AEB7`.
+- **Labels** always show, at 12 px or larger. At large text sizes they wrap and the bar grows. Ask translators for the shortest natural word.
+- **Touch area:** the full quarter of the bar, 72 px tall.
+- **Badge:** an 8 px mint dot on Reminders when this month's reading is due. The screen reader says "reading due".
+- **Hidden** when the keyboard is open and on inner screens such as the calculator.
+- Tapping the selected tab scrolls to the top.
+
+### Block watch
+
+A horizontal bar on the electricity calculator and bill details, split at the real block limits for the billing days entered. A marker shows the current units. The sentence above it does the work:
+
+> **8 units left** before your bill jumps by about Rs. 630
+
+Within the last 10% before a limit, the strip turns amber tint with amber ink and adds a warning icon. After the limit it states the fact without blame: "You passed 60 units. Lower rates no longer apply."
+
+The figures come from the tariff engine, never from fixed text.
+
+### Reading input
+
+64 px tall, Geist Mono 28 px, numeric keypad. The previous reading is filled in. Errors appear below the field as soon as it loses focus: "Current reading is lower than the previous one (12,460)."
+
+### Buttons
+
+- **Primary:** graphite, white text, 56 px, full width. One per screen.
+- **Secondary:** white with a field border.
+- **Pressed:** scales to 0.98. **Disabled:** canvas fill, secondary text, with the reason shown nearby.
+- **Focus:** 3 px Main Blue outline with a 2 px gap. On blue and graphite, the outline is white. On amber, it is graphite.
+
+### Bottom sheet
+
+For choosing a month, switching home and confirming a replacement. Closes by button, backdrop, swipe or Android Back.
+
+## Motion
+
+Motion shows where something came from or went. It never decorates and never makes anyone wait.
+
+### Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--t-press` | 100 ms | Press, toggles |
+| `--t-fast` | 160 ms | Tabs, fades |
+| `--t-move` | 240 ms | Screens, sheets |
+| `--t-icon` | 320 ms | Bottom bar icons, once per selection |
+| `--t-open` | 420 ms | App opening only |
+| `--ease` | `cubic-bezier(0.2, 0, 0, 1)` | Everything entering |
+| `--ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Everything leaving |
+
+No bounce, parallax, particles or looping. Only the bottom bar icons may turn, and only once.
+
+### App opening: the splash becomes the bill card
+
+1. **System splash.** Graphite background, white bolt in the centre. No text, tagline or spinner.
+2. **Handover, 0 ms.** The app's first frame is the same graphite screen with the bolt in the same place and size, so the switch is invisible.
+3. **Close to card, 0–420 ms.** The graphite screen contracts into the total card on Home. The bolt fades in the first 120 ms.
+4. **Number in, 240–400 ms.** The amount fades in on the card. It does not count up.
+5. **Cards in, 280–480 ms.** Amber, then blue 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
+6. **Bar in, 280–480 ms.** The bottom bar rises 16 px and fades in.
+
+The whole sequence ends within 480 ms of the app being ready.
+
+Rules:
+
+- No minimum splash time. The splash leaves as soon as fonts and saved data are loaded.
+- Home accepts taps from the handover. A tap jumps to the finished state.
+- It plays on a cold start only, not when returning to the app.
+- Opening from a reminder goes straight to the calculator with a 160 ms fade.
+- If loading fails, the splash still leaves and Home shows the error. It must never get stuck.
+
+Android notes:
+
+- On Android 12 and newer the system always shows its own splash. Style it with a graphite background and the bolt icon, and do not add a second one. The bolt must fit the centre circle, two thirds of the icon's width.
+- In `@capacitor/splash-screen`, set `launchAutoHide: false` and call `hide()` after the matching web frame has painted.
+- Set the WebView and window background to graphite so no white frame flashes.
+- Android 12 may skip the splash icon from some launchers. The graphite background still makes the handover clean.
+
+### Between screens
+
+| Change | Motion |
+|---|---|
+| Open a screen | New screen fades in and moves 24 px from the right, 240 ms |
+| Go back | The reverse, 160 ms |
+| Switch tab | The page cross-fades, 160 ms. In the bar, the white block slides to the new tab in 240 ms while the icon fills and plays its motion once. |
+| Open an inner screen | The bottom bar slides down and fades, 160 ms. It returns on the way back. |
+| Open a sheet | Rises from the bottom 240 ms, leaves in 160 ms |
+| Utility card to calculator | The card's colour expands into the calculator header, 240 ms |
+| Estimate changes while typing | Instant. Digits never roll. |
+| Block watch marker | Slides to its new position, 160 ms |
+| Reading saved | The button shows a check for 600 ms, then returns to Home |
+
+### Reduced motion
+
+When the phone asks for less motion, every movement becomes a 120 ms fade, including the app opening. Bar icons change state without moving.
+
+### Building it
+
+Use CSS and the browser's View Transitions. No animation library. Where View Transitions are missing, screens change instantly. Animate only `transform`, `opacity` and the opening's `clip-path`. Draw the four bar icons as inline SVG so their parts can move. Give each a CSS animation, with no Lottie files.
+
+## Do's and Don'ts
+
+### Do
+
+- **Do** let one number own each screen.
+- **Do** put graphite text on amber and white text on blue.
+- **Do** write "estimate" next to every calculated amount, and show the tariff date within one tap.
+- **Do** keep touch targets at 48 px or larger.
+- **Do** test every screen in Sinhala at 320 px wide and 200% text size.
+
+### Don't
+
+- **Don't** use gradients, glass, glow or blur.
+- **Don't** put white text on amber. It is 2.4:1.
+- **Don't** use red for a high bill.
+- **Don't** hold the splash to show the brand.
+- **Don't** count numbers up or roll digits. People read them as live values.
+- **Don't** add a fifth tab or a raised centre button. The amber and blue cards already start a reading.
+- **Don't** use any utility or government logo, seal or colour scheme.
