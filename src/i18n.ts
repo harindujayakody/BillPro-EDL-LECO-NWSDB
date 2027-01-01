@@ -85,6 +85,8 @@ const en = {
   about: 'About BillPro',
   privacy: 'Privacy',
   terms: 'Terms',
+  contact: 'Contact',
+  publishedBy: 'BillPro is published by {name}. For help or privacy questions, write to:',
   version: 'Version {n}',
   updated: 'Last updated {date}',
   disclosure:
@@ -182,6 +184,8 @@ const si: Record<Key, string> = {
   about: 'BillPro ගැන',
   privacy: 'පෞද්ගලිකත්වය',
   terms: 'නියම',
+  contact: 'සම්බන්ධ වන්න',
+  publishedBy: 'BillPro ප්‍රකාශයට පත් කරන්නේ {name} විසිනි. උදව් හෝ පෞද්ගලිකත්ව ප්‍රශ්න සඳහා ලියන්න:',
   version: 'අනුවාදය {n}',
   updated: 'අවසන් වරට යාවත්කාලීන කළේ {date}',
   disclosure:
@@ -277,6 +281,8 @@ const ta: Record<Key, string> = {
   about: 'BillPro பற்றி',
   privacy: 'தனியுரிமை',
   terms: 'விதிமுறைகள்',
+  contact: 'தொடர்பு',
+  publishedBy: 'BillPro ஐ வெளியிடுவது {name}. உதவி அல்லது தனியுரிமை கேள்விகளுக்கு எழுதுங்கள்:',
   version: 'பதிப்பு {n}',
   updated: 'கடைசியாகப் புதுப்பித்தது {date}',
   disclosure:

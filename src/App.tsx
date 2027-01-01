@@ -3,7 +3,7 @@ import { AppContext } from './context'
 import { phoneLanguage, translator } from './i18n'
 import type { Data } from './model'
 import { Drawer } from './drawer'
-import { listenForAndroidBack, scrollToStart, useRoute, useSheet } from './nav'
+import { listenForAndroidBack, listenForLinks, scrollToStart, useRoute, useSheet } from './nav'
 import { fontsReady, playOpening } from './opening'
 import { TabBar } from './parts'
 import { setReports, track } from './reports'
@@ -34,8 +34,8 @@ export function App() {
 
   useEffect(() => {
     load()
-    const listener = listenForAndroidBack()
-    return () => void listener.then((l) => l.remove())
+    const listeners = [listenForAndroidBack(), listenForLinks()]
+    return () => listeners.forEach((listener) => listener.then((l) => l.remove()))
   }, [])
 
   const language = (typeof data === 'object' && data.language) || phoneLanguage()

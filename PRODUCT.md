@@ -105,7 +105,6 @@ Both calculators stay free.
 - Whether taxes appear on domestic bills beyond PUCSL's formula. Check against real bills.
 - Whether LECO bills match PUCSL's formula exactly. Check against real LECO bills.
 - How NWSDB adjusts blocks and the service charge for other than 30 days. Its [bill calculator](https://ebis.waterboard.lk/DirectPay/#/BillCalculator) would show it, but was not working on 1 January 2027.
-- Support email and privacy policy address.
 
 ## Brand Commitments
 

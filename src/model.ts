@@ -79,3 +79,10 @@ export function lastSixMonths(bills: Bill[]): { month: string; total: number | u
 
 /** Where a released drawer goes. `at` is 0 shut to 1 open, `speed` is px per ms, positive to the right. */
 export const opens = (at: number, speed: number) => (Math.abs(speed) > 0.4 ? speed > 0 : at > 0.5)
+
+/** The screen a web link opens. Anything else opens Home, and the rest of the link is ignored. */
+export function linkPath(url: string): string {
+  // URL.parse and URL.canParse are missing from older web views.
+  const path = /^https:\/\/[^/?#]+\/([^?#]*?)\/?([?#]|$)/.exec(url)?.[1] ?? ''
+  return /^(calc\/(electricity|water)|history|settings|about|privacy|terms)$/.test(path) ? path : ''
+}
