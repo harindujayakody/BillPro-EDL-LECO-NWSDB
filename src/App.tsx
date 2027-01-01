@@ -1,22 +1,114 @@
-// M0 shell: proves the tokens and all four fonts on a real phone. M2 replaces it with Home.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { AppContext } from './context'
+import { phoneLanguage, translator } from './i18n'
+import type { Data } from './model'
+import { listenForAndroidBack, useRoute } from './nav'
+import { TabBar } from './parts'
+import { BillDetails } from './screens/BillDetails'
+import { Calculator } from './screens/Calculator'
+import { Home } from './screens/Home'
+import { ChooseLanguage, HistoryScreen, Settings } from './screens/Other'
+import { emptyData, loadData, saveData, setDamagedDataAside } from './storage'
+
 export function App() {
+  const [data, setData] = useState<Data | 'loading' | 'failed'>('loading')
+  const [saveFailed, setSaveFailed] = useState(false)
+  // The newest data, so two quick saves never overwrite each other.
+  const latest = useRef<Data>(emptyData)
+  const queue = useRef<Promise<unknown>>(Promise.resolve())
+  const [screen, month] = useRoute().split('/')
+
+  const load = () =>
+    loadData().then(
+      (loaded) => {
+        latest.current = loaded
+        setData(loaded)
+      },
+      () => setData('failed'),
+    )
+
+  useEffect(() => {
+    load()
+    const listener = listenForAndroidBack()
+    return () => void listener.then((l) => l.remove())
+  }, [])
+
+  const language = (typeof data === 'object' && data.language) || phoneLanguage()
+  useLayoutEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
+  useLayoutEffect(() => {
+    // Newer browsers return a promise here, so it must not be the effect's return value.
+    scrollTo(0, 0)
+  }, [screen, month])
+
+  const update = (change: (data: Data) => Data): Promise<boolean> => {
+    const save = async () => {
+      const next = change(latest.current)
+      try {
+        await saveData(next)
+      } catch {
+        setSaveFailed(true)
+        return false
+      }
+      latest.current = next
+      setSaveFailed(false)
+      setData(next)
+      return true
+    }
+    const result = queue.current.then(save)
+    queue.current = result
+    return result
+  }
+
+  if (data === 'loading') return null
+  const t = translator(language)
+
+  if (data === 'failed') {
+    return (
+      <main className="page">
+        <h1>{t('loadFailed')}</h1>
+        <p>{t('loadFailedBody')}</p>
+        <div className="stack">
+          <button type="button" className="primary" onClick={load}>
+            {t('tryAgain')}
+          </button>
+          <button type="button" className="secondary" onClick={() => setDamagedDataAside().then(load, () => {})}>
+            {t('startAgain')}
+          </button>
+        </div>
+      </main>
+    )
+  }
+
+  const alert = saveFailed && (
+    <p className="alert" role="alert">
+      {t('saveFailed')}
+    </p>
+  )
+
+  if (!data.language) {
+    return (
+      <>
+        {alert}
+        <ChooseLanguage onDone={(picked) => update((d) => ({ ...d, language: picked }))} />
+      </>
+    )
+  }
+
+  const bill = data.bills.find((b) => b.month === month)
+  const inner =
+    screen === 'calc' ? <Calculator key={month} bill={bill} /> : screen === 'bill' && bill ? <BillDetails bill={bill} /> : null
+
   return (
-    <main className="page">
-      <h1>BillPro</h1>
-      <section className="total" aria-label="Estimated total">
-        <p>Estimated total</p>
-        <p className="amount num">
-          <span className="rs">Rs.</span>0
-        </p>
-        <p className="hint">
-          No readings yet: <span className="num">0 kWh, 0 m³</span>
-        </p>
-      </section>
-      <ul className="taglines">
-        <li>Know your bill before it arrives</li>
-        <li lang="si">බිල එන්න කලින් දැනගන්න</li>
-        <li lang="ta">கட்டணத்தை முன்பே அறியுங்கள்</li>
-      </ul>
-    </main>
+    <AppContext value={{ data, update, language, t }}>
+      {alert}
+      {inner ?? (
+        <>
+          {screen === 'history' ? <HistoryScreen /> : screen === 'settings' ? <Settings /> : <Home />}
+          <TabBar />
+        </>
+      )}
+    </AppContext>
   )
 }

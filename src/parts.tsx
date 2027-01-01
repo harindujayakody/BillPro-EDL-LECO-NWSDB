@@ -1,0 +1,298 @@
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  History,
+  House,
+  SlidersHorizontal,
+  TriangleAlert,
+  X,
+} from 'lucide-react'
+import { type ComponentProps, type ReactNode, useEffect, useId, useRef } from 'react'
+import { useApp } from './context'
+import { dateName } from './i18n'
+import { type Bill, digits, money, units as unitText } from './model'
+import { back, go, type SheetState, swap, useRoute, useSheet } from './nav'
+import { blockLimits, electricityTariffs, type Estimate, nextJump, type Tariff } from './tariff'
+
+export function Amount({ value }: { value: number | undefined }) {
+  const text = value === undefined ? '–' : digits(value)
+  const size = text.length <= 6 ? '' : text.length <= 8 ? ' amount-long' : ' amount-longest'
+  return (
+    <span className={`amount num${size}`}>
+      <span className="rs">Rs.</span>
+      {text}
+    </span>
+  )
+}
+
+export function TopBar({ title }: { title: string }) {
+  const { t } = useApp()
+  return (
+    <header className="topbar">
+      <button type="button" className="icon-button" aria-label={t('back')} onClick={back}>
+        <ArrowLeft aria-hidden />
+      </button>
+      <h1>{title}</h1>
+    </header>
+  )
+}
+
+export function Sheet({ sheet, title, children }: { sheet: SheetState; title: string; children: ReactNode }) {
+  const { t } = useApp()
+  const ref = useRef<HTMLDialogElement>(null)
+  const dragFrom = useRef<number>(undefined)
+  const id = useId()
+  useEffect(() => {
+    ref.current?.showModal()
+  }, [])
+  return (
+    <dialog
+      ref={ref}
+      className="sheet"
+      aria-labelledby={id}
+      onCancel={(e) => {
+        e.preventDefault()
+        sheet.hide()
+      }}
+      onClick={(e) => e.target === ref.current && sheet.hide()}
+    >
+      <div className="sheet-body">
+        <div
+          className="sheet-head"
+          onTouchStart={(e) => {
+            dragFrom.current = e.touches[0].clientY
+          }}
+          onTouchEnd={(e) => {
+            if (e.changedTouches[0].clientY - (dragFrom.current ?? Infinity) > 60) sheet.hide()
+          }}
+        >
+          <h2 id={id}>{title}</h2>
+          <button type="button" className="icon-button" aria-label={t('close')} onClick={() => sheet.hide()}>
+            <X aria-hidden />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+
+type Option<V extends string> = { value: V; label: string; lang?: string }
+
+export function Options<V extends string>(props: { options: Option<V>[]; value: V; onPick: (value: V) => void }) {
+  return (
+    <ul className="options">
+      {props.options.map((o) => (
+        <li key={o.value}>
+          <button type="button" lang={o.lang} aria-pressed={o.value === props.value} onClick={() => props.onPick(o.value)}>
+            {o.label}
+            {o.value === props.value && <Check aria-hidden />}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** The only selector in the app. Native select and date popups are not used. */
+export function Selector<V extends string>(props: {
+  label: string
+  options: Option<V>[]
+  value: V
+  onPick: (value: V) => void
+}) {
+  const sheet = useSheet()
+  const id = useId()
+  const picked = props.options.find((o) => o.value === props.value)
+  return (
+    <div className="field">
+      <span className="label" id={`${id}-label`}>
+        {props.label}
+      </span>
+      <button
+        type="button"
+        className="box selector"
+        id={id}
+        aria-haspopup="dialog"
+        aria-labelledby={`${id}-label ${id}`}
+        onClick={sheet.show}
+      >
+        <span lang={picked?.lang}>{picked?.label}</span>
+        <ChevronDown aria-hidden />
+      </button>
+      {sheet.open && (
+        <Sheet sheet={sheet} title={props.label}>
+          <Options
+            options={props.options}
+            value={props.value}
+            onPick={(value) => sheet.hide(() => props.onPick(value))}
+          />
+        </Sheet>
+      )}
+    </div>
+  )
+}
+
+export function NumberField({
+  label,
+  error,
+  hint,
+  ...input
+}: { label: string; error?: string; hint?: string } & ComponentProps<'input'>) {
+  const id = useId()
+  const note = error ?? hint
+  return (
+    <div className="field">
+      <label className="label" htmlFor={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        className="box num"
+        inputMode="decimal"
+        autoComplete="off"
+        maxLength={10}
+        aria-invalid={error !== undefined}
+        aria-describedby={note ? `${id}-note` : undefined}
+        {...input}
+      />
+      {note && (
+        <p id={`${id}-note`} className={error ? 'note error' : 'note'}>
+          {note}
+        </p>
+      )}
+    </div>
+  )
+}
+
+export function BlockWatch({ units, days, tariff }: { units: number; days: number; tariff: Tariff }) {
+  const { t } = useApp()
+  const limits = blockLimits(days, tariff)
+  const last = limits[limits.length - 1]
+  const end = last * 1.2
+  const jump = nextJump(units, days, tariff)
+  const near = jump !== undefined && jump.unitsLeft <= jump.limit * 0.1
+
+  const [head, detail] = !jump
+    ? [t('passed', { n: unitText(last) }), t('passedDetail')]
+    : jump.unitsLeft === 0
+      ? [t('atLimit'), t('nextAdds', { cost: money(jump.cost) })]
+      : [
+          jump.unitsLeft === 1 ? t('unitLeft') : t('unitsLeft', { n: unitText(jump.unitsLeft) }),
+          t('beforeJump', { cost: money(jump.cost) }),
+        ]
+
+  return (
+    <section className={near ? 'watch near' : 'watch'} aria-label={t('watch')}>
+      <p>
+        {near && <TriangleAlert aria-hidden />}
+        <span>
+          <strong>{head}</strong> {detail}
+        </span>
+      </p>
+      <div className="track" aria-hidden>
+        {[...limits, end].map((limit, i) => {
+          const start = limits[i - 1] ?? 0
+          return <span key={limit} className={units > start ? 'on' : ''} style={{ flexGrow: limit - start }} />
+        })}
+        <i style={{ left: `${Math.min(units / end, 1) * 100}%` }} />
+      </div>
+      <div className="track-labels num" aria-hidden>
+        {limits.map((limit) => (
+          <span key={limit} style={{ left: `${(limit / end) * 100}%` }}>
+            {limit}
+          </span>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Charges({ estimate }: { estimate: Estimate }) {
+  const { t, language } = useApp()
+  const tariff = electricityTariffs.find((x) => x.id === estimate.tariffId)
+  return (
+    <section>
+      <h2>{t('charges')}</h2>
+      <dl className="charges">
+        {estimate.lines.map((line) => (
+          <div key={line.rate}>
+            <dt className="num">
+              {unitText(line.units)} kWh × {digits(line.rate)}
+            </dt>
+            <dd className="num">{money(line.amount)}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>{t('fixedCharge')}</dt>
+          <dd className="num">{money(estimate.fixedCharge)}</dd>
+        </div>
+        <div className="sum">
+          <dt>{t('estimate')}</dt>
+          <dd className="num">{money(estimate.total)}</dd>
+        </div>
+      </dl>
+      {tariff && (
+        <p className="note">
+          <a href={tariff.source} target="_blank" rel="noreferrer">
+            {t('ratesFrom', { date: dateName(tariff.effectiveFrom, language) })}
+          </a>
+        </p>
+      )}
+    </section>
+  )
+}
+
+export function BillRows({ bills }: { bills: Bill[] }) {
+  const { t, language } = useApp()
+  return (
+    <ul className="rows">
+      {bills.map((b) => (
+        <li key={b.month}>
+          <button type="button" onClick={() => go(`bill/${b.month}`)}>
+            <span>
+              <strong>{dateName(b.month, language)}</strong>
+              <small className="num">{unitText(b.units)} kWh</small>
+            </span>
+            <span className="end">
+              <strong className="num">{money(b.estimate.total)}</strong>
+              <small>{b.actual === undefined ? t('estimate') : t('actualShort', { amount: money(b.actual) })}</small>
+            </span>
+            <ChevronRight aria-hidden />
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const tabs = [
+  { path: '', key: 'home', Icon: House },
+  { path: 'history', key: 'history', Icon: History },
+  { path: 'settings', key: 'settings', Icon: SlidersHorizontal },
+] as const
+
+// Reminders joins in M4. The sliding marker and icon motion come in M3.
+export function TabBar() {
+  const { t } = useApp()
+  const route = useRoute()
+  return (
+    <nav className="tabbar">
+      {tabs.map(({ path, key, Icon }) => (
+        <button
+          key={path}
+          type="button"
+          aria-current={route === path ? 'page' : undefined}
+          onClick={() => (route === path ? scrollTo({ top: 0 }) : swap(path))}
+        >
+          <span className="tab-icon">
+            <Icon aria-hidden />
+          </span>
+          {t(key)}
+        </button>
+      ))}
+    </nav>
+  )
+}
