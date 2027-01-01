@@ -5,7 +5,7 @@ import { useApp } from '../context'
 import { dateName } from '../i18n'
 import { type Bill, money, monthOf, monthsBetween, parseNumber, putBill, readingBefore, unitOf, units as unitText, type Utility } from '../model'
 import { back, useSheet } from '../nav'
-import { Amount, BlockWatch, Charges, NumberField, Selector, Sheet, TopBar } from '../parts'
+import { Amount, BlockWatch, Charges, Field, Selector, Sheet, TopBar, useHomeName } from '../parts'
 import { track } from '../reports'
 import { estimate, tariffOn, tariffsFor } from '../tariff'
 
@@ -31,6 +31,7 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
     return () => clearTimeout(timer)
   }, [saving])
   const replaceSheet = useSheet()
+  const home = useHomeName()
 
   const previous = typedPrevious ?? text(readingBefore(data.bills, utility, month))
   const from = parseNumber(previous)
@@ -96,7 +97,7 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
 
   return (
     <main className="page">
-      <TopBar title={bill ? t('correct') : t(utility)} />
+      <TopBar title={[bill ? t('correct') : t(utility), home].filter(Boolean).join(', ')} />
       <form onSubmit={submit} noValidate>
         <output className={`hero ${utility}`}>
           <span>{t('estimate')}</span>
@@ -117,14 +118,14 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
 
         {mode === 'readings' ? (
           <>
-            <NumberField
+            <Field
               label={t('previous')}
               value={previous}
               onChange={(e) => setPrevious(e.target.value)}
               onBlur={check('previous')}
               error={numberError('previous', from)}
             />
-            <NumberField
+            <Field
               label={t('current')}
               value={current}
               onChange={(e) => setCurrent(e.target.value)}
@@ -133,7 +134,7 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
             />
           </>
         ) : (
-          <NumberField
+          <Field
             label={t('unitsUsed')}
             value={typedUnits}
             onChange={(e) => setUnits(e.target.value)}
@@ -152,7 +153,7 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
             onPick={setMonth}
           />
         )}
-        <NumberField
+        <Field
           label={t('billingDays')}
           inputMode="numeric"
           maxLength={3}

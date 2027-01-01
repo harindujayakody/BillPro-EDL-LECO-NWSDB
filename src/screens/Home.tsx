@@ -5,7 +5,7 @@ import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
 import { type Bill, lastSixMonths, money, unitOf, units, type Utility } from '../model'
 import { go, swap } from '../nav'
-import { Amount, BillRows, MainTitle } from '../parts'
+import { Amount, BillRows, HomePicker, MainTitle } from '../parts'
 
 /** One bar a month from zero. Tap a bar to see its amount. */
 function Months({ bills }: { bills: Bill[] }) {
@@ -115,6 +115,7 @@ export function Home() {
           BillPro
         </span>
       </MainTitle>
+      <HomePicker />
       <div className="total">
         <button type="button" className="total-open" onClick={open}>
           <span>{latest ? t('estimatedTotal', { month: dateName(latest.month, language) }) : t('noReadings')}</span>
@@ -122,7 +123,7 @@ export function Home() {
           <span className="hint">{!latest ? t('addFirst') : newest.length > 1 ? t('bothUtilities') : t(latest.utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>
           {latest && <Change bills={data.bills} />}
         </button>
-        {latest && <Months bills={data.bills} />}
+        {latest && <Months key={data.home?.id} bills={data.bills} />}
       </div>
       <div className="utilities">
         <UtilityCard utility="electricity" />

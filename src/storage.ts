@@ -10,7 +10,7 @@ export function parseData(text: string | null): Data {
   if (text === null) return emptyData
   const data = JSON.parse(text)
   // Migrate older versions here when version 2 exists.
-  if (data?.version !== 1 || !Array.isArray(data.bills)) throw new Error('Unknown saved data')
+  if (data?.version !== 1 || !Array.isArray(data.bills) || !Array.isArray(data.otherHomes ?? [])) throw new Error('Unknown saved data')
   return data
 }
 

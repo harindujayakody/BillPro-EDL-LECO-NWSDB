@@ -8,7 +8,7 @@ import { contact, legalUpdated, privacy, terms } from '../legal'
 import { type Bill, type Data, type Language, money, monthOf, reminderDates, unitOf, units } from '../model'
 import { go } from '../nav'
 import { askForNotifications, notificationsAllowed } from '../news'
-import { BillRows, MainTitle, Options, Selector, Switch, TopBar } from '../parts'
+import { BillRows, HomePicker, MainTitle, Options, Selector, Switch, TopBar, useHomeName } from '../parts'
 import { setReports, track } from '../reports'
 import { electricityTariffs, waterTariffs } from '../tariff'
 
@@ -42,10 +42,11 @@ const today = () => `${monthOf(new Date())}-${String(new Date().getDate()).padSt
 /** What the PDF shows. Hidden on the screen. Android prints the page, so Sinhala and Tamil letters keep their shape. */
 function Report({ bills }: { bills: Bill[] }) {
   const { t, language } = useApp()
+  const home = useHomeName()
   return (
     <section className="report">
       <h1>{t('pdfTitle')}</h1>
-      <p>BillPro · {dateName(today(), language)}</p>
+      <p>{['BillPro', home, dateName(today(), language)].filter(Boolean).join(' · ')}</p>
       <table>
         <thead>
           <tr>
@@ -88,6 +89,7 @@ export function HistoryScreen() {
   return (
     <main className="page">
       <MainTitle>{t('history')}</MainTitle>
+      <HomePicker />
       {data.bills.length > 0 ? (
         <>
           <BillRows bills={data.bills} />
@@ -163,7 +165,7 @@ export function Reminders() {
     update((d) => ({ ...d, reminder: { on: false, day: 1, ...d.reminder, ...change } }))
   const permission = usePermission()
   const active = on && permission.allowed
-  const [next] = reminderDates(day, data.bills, new Date())
+  const [next] = reminderDates(day, data, new Date())
   return (
     <main className="page">
       <MainTitle>{t('reminders')}</MainTitle>
@@ -209,7 +211,7 @@ export function Settings() {
       />
       <Switch title={t('reports')} note={t('reportsNote')} on={reports} onChange={turnReports} />
       <ul className="rows">
-        {(['about', 'privacy', 'terms'] as const).map((page) => (
+        {(['homes', 'about', 'privacy', 'terms'] as const).map((page) => (
           <li key={page}>
             <button type="button" onClick={() => go(page)}>
               <strong>{t(page)}</strong>

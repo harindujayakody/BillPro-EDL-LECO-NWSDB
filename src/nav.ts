@@ -16,7 +16,7 @@ const show = () => {
 }
 
 /** Tabs are level 0. Correcting a bill opens from that bill, so it is the deepest. */
-const depth = (path: string) => (/^calc\/\w+\//.test(path) ? 2 : /^(calc|bill|about|privacy|terms)/.test(path) ? 1 : 0)
+const depth = (path: string) => (/^calc\/\w+\//.test(path) ? 2 : /^(calc|bill|homes|about|privacy|terms)/.test(path) ? 1 : 0)
 
 if (depth(route) === 0) tab = route
 
