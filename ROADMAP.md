@@ -55,6 +55,8 @@ Also test 28, 31 and 60 days, and compare each with PUCSL's calculator.
 
 ## M2: Core app
 
+- [ ] Language choice on first launch, changeable in Settings, with every text stored as a translation ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
+- [ ] One themed selector for language, home, month, dates and reminder day, with no default system popups ([#6](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/6))
 - [ ] Home, calculator, charge breakdown, bill details and history
 - [ ] Block watch
 - [ ] Save, correct and replace a month; enter the actual bill
@@ -74,15 +76,18 @@ Also test 28, 31 and 60 days, and compare each with PUCSL's calculator.
 
 **Exit:** on a low-cost Android phone there is no white flash, no stuck splash and no visible stutter. Record the opening in slow motion to check.
 
-## M4: Languages, reminders and access
+## M4: Languages, Firebase, reminders and access
 
-- [ ] All text in English, Sinhala and Tamil, including errors and notifications
-- [ ] Monthly reminder, days 1 to 28, asking for permission only when turned on
+- [ ] All text in English, Sinhala and Tamil, including errors and notifications ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
+- [ ] Firebase Analytics, without readings, amounts or home names ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
+- [ ] Firebase Crashlytics, for both Android and JavaScript errors ([#3](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/3))
+- [ ] Firebase push notifications for news such as tariff changes ([#4](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/4))
+- [ ] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on
 - [ ] Reminder survives a restart and a time change
 - [ ] Screen reader, 200% text and 320 px width pass
 - [ ] Rates and sources, About and privacy screens
 
-**Exit:** both native speakers approve every screen on a phone.
+**Exit:** both native speakers approve every screen on a phone. A test event, a test crash and a test push all arrive, and the app still works offline.
 
 ## M5: Pro
 
@@ -97,7 +102,7 @@ PDF risk: common JavaScript PDF libraries often break Sinhala and Tamil letter s
 ## M6: Release
 
 - [ ] Real screenshots for [billpro-listing.md](billpro-listing.md), and remove anything the build does not do
-- [ ] Privacy policy, support email, Data safety form and government-app declaration
+- [ ] Privacy policy, support email, Data safety form and government-app declaration. The policy and form must cover Firebase.
 - [ ] Check that Android backup of saved readings matches what the privacy policy says
 - [ ] Closed test, then a staged release
 
@@ -119,6 +124,8 @@ Do these only if the evidence supports them.
 
 - Estimate against actual bill, from testers who agree to share
 - Monthly return, installs and uninstalls, from Play Console
+- Screens and features used, from Firebase Analytics
+- Crash-free users, from Crashlytics
 - Share of installs that buy Pro
 - Weekly rank for "Sri Lanka electricity bill calculator" and "water bill calculator"
 
@@ -140,4 +147,4 @@ Every bug or fix follows the same path:
 
 Wrong estimates come before every other bug.
 
-Never put a real bill, account number, address or signing key in an issue or in this repo. It is public.
+Never put a real bill, account number, address, signing key or Firebase file (`google-services.json`, service account keys) in an issue or in this repo. It is public.

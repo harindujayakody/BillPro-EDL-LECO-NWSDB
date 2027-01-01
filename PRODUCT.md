@@ -56,8 +56,9 @@ A mid-month reading can warn someone in time to act. We call this feature **Bloc
 4. Block watch for electricity
 5. Saved readings, monthly history, and actual bill against estimate
 6. Monthly reminder to read the meter
-7. English, Sinhala and Tamil
+7. English, Sinhala and Tamil, chosen on first launch and changeable in Settings
 8. Works offline, with no sign-up
+9. Push notifications for news such as tariff changes
 
 ### Version 1.0, Pro (one-time purchase)
 
@@ -69,7 +70,7 @@ Both calculators stay free.
 ### Not in version 1.0
 
 - Bill payment, utility login or fetching official bills
-- Accounts, cloud sync or a server
+- Accounts, cloud sync or our own server
 - Business, industrial, hotel or time-of-use tariffs
 - Ads
 - iOS
@@ -81,7 +82,7 @@ Both calculators stay free.
 - Correcting a reading keeps the actual bill amount already entered.
 - Reject blanks, negative use and non-numeric input. Zero use is valid.
 - Every saved estimate keeps the tariff version that produced it, so old records do not change when rates do.
-- All data stays on the phone.
+- Readings, bills and home names stay on the phone. Firebase receives only usage events, crash reports and the token needed for push notifications.
 
 ### Terminology
 
@@ -103,6 +104,7 @@ Both calculators stay free.
 - Whether LECO bills match PUCSL's formula exactly. Check against real LECO bills.
 - Android package ID. It cannot change after the first upload.
 - Support email and privacy policy address.
+- Whether analytics is on by default with a switch in Settings, or off until the user agrees.
 
 ## Brand Commitments
 
@@ -126,7 +128,7 @@ Required disclosure, in About and in the store listing:
 ## Product Principles
 
 1. **Right before beautiful.** An estimate that misses the real bill ends the relationship.
-2. **First estimate before any setup.** No account, home name or permission prompt comes first.
+2. **First estimate before any setup.** Only the language choice comes first: no account, home name or permission prompt.
 3. **Warn while it still helps.** A number before the limit beats a chart after it.
 4. **Show the working.** Every total opens into the rates, the effective date and the source.
 5. **Private by absence.** Do not collect what the app does not need.

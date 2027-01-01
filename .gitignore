@@ -3,6 +3,12 @@ dist
 *.log
 .env
 .env.*
+# Firebase config and service account keys
+google-services*.json
+GoogleService-Info*.plist
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
 *.keystore
 *.jks
 .claude/settings.local.json

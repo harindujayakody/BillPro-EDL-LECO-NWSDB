@@ -223,7 +223,7 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 | Reminders | Day of the month | Turn on |
 | Settings | None | Language, homes, rates and sources, Pro, about |
 
-**First run:** Home opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language follows the phone and can be changed in Settings.
+**First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
 
 ## Elevation & Depth
 
@@ -289,9 +289,13 @@ The figures come from the tariff engine, never from fixed text.
 - **Pressed:** scales to 0.98. **Disabled:** canvas fill, secondary text, with the reason shown nearby.
 - **Focus:** 3 px Main Blue outline with a 2 px gap. On blue and graphite, the outline is white. On amber, it is graphite.
 
+### Selectors
+
+Every selector (language, home, month, dates, reminder day) is a themed field that opens the bottom sheet. Never use the default Android or browser popup. Options are at least 48 px tall. The selected one has a check mark and weight 700. Long Sinhala and Tamil options wrap.
+
 ### Bottom sheet
 
-For choosing a month, switching home and confirming a replacement. Closes by button, backdrop, swipe or Android Back.
+For selectors and confirming a replacement. Closes by button, backdrop, swipe or Android Back.
 
 ## Motion
 
