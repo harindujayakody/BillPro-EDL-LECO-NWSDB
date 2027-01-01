@@ -1,6 +1,7 @@
 import { App } from '@capacitor/app'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
+import { linkPath } from './model'
 
 const read = () => location.hash.slice(2)
 
@@ -117,6 +118,22 @@ export const listenForAndroidBack = () =>
     else App.minimizeApp()
   })
 
+/** Opens a web link, also when the app was closed. Everything above the tab leaves the history, so Back goes Home. */
+export const listenForLinks = () =>
+  App.addListener('appUrlOpen', ({ url }) => {
+    const path = linkPath(url)
+    const open = () => {
+      if (depth(path) === 0) return openTab(path)
+      if (read() !== '') history.replaceState(null, '', '#/')
+      go(path)
+    }
+    const steps = depth(read()) + (history.state?.sheet ? 1 : 0)
+    if (steps === 0 || history.length <= steps) return open()
+    // Waits for the hash change that follows, so the two moves stay in order.
+    addEventListener('popstate', () => setTimeout(open), { once: true })
+    history.go(-steps)
+  })
+
 /** A sheet is a history step, so Android Back closes it. */
 export function useSheet() {
   const [state, setState] = useState<'open' | 'closing' | 'closed'>('closed')
@@ -142,7 +159,7 @@ export function useSheet() {
     open: state !== 'closed',
     closing: state === 'closing',
     show: () => {
-      history.pushState(null, '')
+      history.pushState({ sheet: true }, '')
       setState('open')
     },
     /** `then` runs once the sheet has left the history. */

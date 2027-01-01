@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
-import { legalUpdated, privacy, terms } from '../legal'
+import { contact, legalUpdated, privacy, terms } from '../legal'
 import type { Language } from '../model'
 import { go } from '../nav'
 import { BillRows, MainTitle, Options, Selector, TopBar } from '../parts'
@@ -93,6 +93,20 @@ export function Settings() {
   )
 }
 
+function Contact() {
+  const { t } = useApp()
+  return (
+    <section>
+      <h2>{t('contact')}</h2>
+      <p>
+        {t('publishedBy', { name: contact.publisher })}
+        <br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+    </section>
+  )
+}
+
 export function About() {
   const { t, language } = useApp()
   const [version, setVersion] = useState<string>()
@@ -122,6 +136,7 @@ export function About() {
         ))}
         <p>{t('waterScope')}</p>
       </section>
+      <Contact />
       {version && <p className="note">{t('version', { n: version })}</p>}
     </main>
   )
@@ -140,6 +155,7 @@ export function Legal({ page }: { page: 'privacy' | 'terms' }) {
           ))}
         </section>
       ))}
+      {page === 'privacy' && <Contact />}
       <p className="note">{t('updated', { date: dateName(legalUpdated, language) })}</p>
     </main>
   )

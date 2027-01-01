@@ -35,3 +35,9 @@ BillPro is an independent app. It is not affiliated with, endorsed by or represe
 Usage and crash reports go to the Firebase project `billprolk`. The app builds and runs without it. To include it, save the Android config as `android/app/google-services.json`. Git ignores that file: never commit it.
 
 `src/reports.ts` lists every event. Readings, units, amounts and months are never sent.
+
+## Website and links
+
+https://billprolk.web.app holds the public Privacy, Terms and About pages, built from the app's own texts. Build it with `npm run web`. Publish it with `firebase deploy --only hosting` after any change to those texts.
+
+Links to its pages open the matching screen in the app: `/`, `/calc/electricity`, `/calc/water`, `/history`, `/settings`, `/about`, `/privacy` and `/terms`. Android asks the website for permission in `web/static/.well-known/assetlinks.json`. It lists the test build's fingerprint. Add the Play signing fingerprint before release.

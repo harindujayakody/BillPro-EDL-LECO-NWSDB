@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { dateName, texts } from './i18n'
 import { privacy, terms } from './legal'
-import { type Bill, lastSixMonths, money, monthsBetween, opens, parseNumber, putBill, readingBefore } from './model'
+import { type Bill, lastSixMonths, linkPath, money, monthsBetween, opens, parseNumber, putBill, readingBefore } from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate, waterTariffs } from './tariff'
 
@@ -84,4 +84,11 @@ test('electricity and water in one month stay separate and add up in the chart',
   expect(readingBefore(bills, 'water', '2027-01')).toBeUndefined()
   expect([readingBefore(bills, 'water', '2027-02'), readingBefore(bills, 'electricity', '2027-02')]).toEqual([77, 900])
   expect(lastSixMonths(bills).at(-1)!.total).toBe(630 + 2301)
+})
+
+test('web links open only known screens', () => {
+  const at = (path: string) => linkPath(`https://billprolk.web.app${path}`)
+  expect(['/calc/water', '/privacy/', '/about?utm=x#si', '/'].map(at)).toEqual(['calc/water', 'privacy', 'about', ''])
+  expect(['/bill/water/2027-01', '/calc/water/2027-01', '/calc/gas', '/x/privacy', '/__proto__'].map(at)).toEqual(Array(5).fill(''))
+  expect(linkPath('not a link')).toBe('')
 })

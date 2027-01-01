@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "public": "web/dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "predeploy": "npm run web",
+    "rewrites": [
+      {
+        "source": "/calc/@(electricity|water)",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/@(history|settings)",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

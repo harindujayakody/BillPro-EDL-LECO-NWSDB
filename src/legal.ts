@@ -1,8 +1,10 @@
 import type { Language } from './model'
 
-// The one source for Privacy and Terms. The public web pages must be built from this file too.
+// The one source for Privacy and Terms. web/build.ts makes the public pages from this file, so publish them again after a change.
 // It describes what this version does. Change it, and the date, in the same PR as any analytics, push or purchase.
-export const legalUpdated = '2027-01-01'
+export const legalUpdated = '2027-01-02'
+
+export const contact = { publisher: 'Infiax', email: 'apps@infiax.com' }
 
 type Section = { heading: string; text: string[] }
 

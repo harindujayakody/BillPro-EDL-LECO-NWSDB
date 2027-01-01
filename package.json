@@ -11,7 +11,8 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "vite build",
-    "android": "npm run build && cap sync android"
+    "android": "npm run build && cap sync android",
+    "web": "node web/build.ts"
   },
   "dependencies": {
     "@capacitor-firebase/analytics": "^9.0.0",

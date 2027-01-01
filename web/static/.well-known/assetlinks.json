@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "lk.infiax.billpro",
+      "sha256_cert_fingerprints": [
+        "78:DA:89:BA:E9:B0:6F:5E:13:4E:99:7F:DF:04:88:40:2D:38:0A:7B:FE:AA:D7:E3:0D:03:6E:29:20:24:96:53"
+      ]
+    }
+  }
+]
