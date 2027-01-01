@@ -186,7 +186,7 @@ Use real app screens.
 - Ads: declare "Yes" only if the build shows ads
 - Target audience: 18 and over
 - Government apps declaration: not developed by or on behalf of a government
-- Data safety: complete it from the final build. Ad or analytics SDKs collect data, so "nothing collected" is true only without them.
+- Data safety: complete it from the final build. Firebase Analytics, Crashlytics and push notifications collect data, so do not declare "nothing collected".
 - Privacy policy URL and support email: you need to supply both
 
 ## Keywords to track weekly
