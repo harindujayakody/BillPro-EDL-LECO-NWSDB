@@ -14,7 +14,7 @@ android
 
 Capacitor 9 and React 19 (owner's choice), with TypeScript and Vite. Capacitor 9 needs Node 24 or newer and Android Studio 2026.1.4 or newer.
 
-An earlier Expo prototype, described in `brand-kits/README.md`, is kept for reference. None of its code is used.
+An earlier Expo prototype, `brand-kits/BillPro-Graphite.html`, is kept for reference. None of its code is used.
 
 ## Users
 

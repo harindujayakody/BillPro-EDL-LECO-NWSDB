@@ -80,4 +80,3 @@ Link to the official tariff publishers as sources.
 | [`src/icon.png`](../src/icon.png) | The mark used in the app |
 | [`src/splash.webp`](../src/splash.webp) | The mark on the opening screen |
 | [`BillPro-Graphite.html`](BillPro-Graphite.html) | The first interactive prototype. Its rates and history are samples. |
-| [`README.md`](README.md), [`DESIGN(1).md`](DESIGN%281%29.md) | Notes for that prototype |
