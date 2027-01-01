@@ -10,6 +10,7 @@ colors:
   field-border: "#858A94"
   secondary: "#666B74"
   on-graphite-secondary: "#A9AEB7"
+  chart-quiet: "#737982"
   amber: "#E1991B"
   amber-tint: "#FFF0CC"
   amber-ink: "#8F5200"
@@ -239,13 +240,15 @@ Flat. Depth comes from solid colour against near-white. Only three things float,
 - 18 px cards, 12 px buttons and inputs, 24 px on the bottom bar and the top of sheets
 - No pills, except the switch control
 - Lucide icons, 2 px stroke, 24 px, always with a text label. The Back arrow is the only icon that may stand alone.
-- Icons are outlined. Only the selected tab icon is filled.
+- Icons are always outlined, including the selected tab. Filling a Lucide icon spoils its shape.
 
 ## Components
 
 ### Total card
 
-Graphite. Month label, the amount at 56 px, then the change from last month in words. A six-month mint line sits below it. If one utility is missing for the month, show "Electricity only" or "Water only" in place of the change.
+Graphite. Month label, the amount at 56 px, then the change from the month before in words: mint with ▼ for a decrease, peach with ▲ for an increase. If one utility is missing for the month, also show "Electricity only" or "Water only".
+
+**Six months:** one bar a month up to the newest bill, always from zero, 24 px wide with 4 px top corners. The newest is white, the others `#737982`. Short month names sit below. Tapping a bar turns it white and shows its amount in a row above the bars, over the chosen one. A month with no bill is a gap with its name. Tapping anywhere else opens the newest bill. Bars grow from the base in 320 ms, 30 ms apart, each time Home opens. Screen readers hear each month and amount.
 
 ### Utility cards
 
@@ -257,12 +260,12 @@ A solid graphite bar floating above the page: 72 px tall, 12 px from the sides a
 
 | Tab | Lucide icon | When selected |
 |---|---|---|
-| Home | `house` | The roof lifts 2 px and settles |
+| Home | `house` | The house lifts 2 px and settles |
 | History | `history` | The clock hands make one sweep |
 | Reminders | `bell` | The bell swings once, 12° each way |
-| Settings | `sliders-horizontal` | The two sliders swap sides |
+| Settings | `sliders-horizontal` | The sliders move 3 px and return |
 
-- **Selected:** a white 56 × 32 px block behind the icon, a graphite filled icon, and a white label in weight 700.
+- **Selected:** a white 56 × 32 px block behind the icon, a graphite outlined icon, and a white label in weight 700.
 - **Not selected:** outlined icon and label in `#A9AEB7`.
 - **Labels** always show, at 12 px or larger. At large text sizes they wrap and the bar grows. Ask translators for the shortest natural word.
 - **Touch area:** the full quarter of the bar, 72 px tall.
@@ -330,7 +333,7 @@ No bounce, parallax, particles or looping. Only the bottom bar icons may turn, a
 1. **System splash.** `#0D0F12` background with the receipt mark from the brand kit in the centre. No text, tagline or spinner.
 2. **Handover, 0 ms.** The app's first frame is the same dark screen with the mark in the same place and size, so the switch is invisible.
 3. **Close to card, 0–420 ms.** The graphite screen contracts into the total card on Home. The mark fades in the first 120 ms.
-4. **Number in, 240–400 ms.** The amount fades in on the card. It does not count up.
+4. **Number in, 240–480 ms.** The amount fades in on the card and rises 8 px. It does not count up. The bars grow from 240 ms and may finish after the opening.
 5. **Cards in, 280–480 ms.** Amber, then blue 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
 6. **Bar in, 280–480 ms.** The bottom bar rises 16 px and fades in.
 
@@ -363,6 +366,7 @@ Android notes:
 | Utility card to calculator | The card's colour expands into the calculator header, 240 ms |
 | Estimate changes while typing | Instant. Digits never roll. |
 | Block watch marker | Slides to its new position, 160 ms |
+| Amount first seen | Home's total arrives with the opening. On bill details the amount fades in and rises 8 px, 240 ms, once per bill until the app restarts. |
 | Reading saved | The button shows a check for 600 ms, then returns to Home |
 
 ### Reduced motion
@@ -371,7 +375,7 @@ When the phone asks for less motion, every movement becomes a 120 ms fade, inclu
 
 ### Building it
 
-Use CSS and the browser's View Transitions. No animation library. Where View Transitions are missing, screens change instantly. Animate only `transform`, `opacity` and the opening's `clip-path`. Draw the four bar icons as inline SVG so their parts can move. Give each a CSS animation, with no Lottie files.
+Use CSS and the browser's View Transitions. No animation library. Where View Transitions are missing, screens change instantly. Animate only `transform`, `opacity` and the opening's `clip-path`. Use the standard Lucide icons in the bar and move them or their parts with CSS, with no Lottie files.
 
 ## Do's and Don'ts
 

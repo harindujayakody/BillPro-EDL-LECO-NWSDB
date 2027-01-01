@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { dateName, texts } from './i18n'
-import { type Bill, money, monthsBetween, parseNumber, putBill, readingBefore } from './model'
+import { type Bill, lastSixMonths, money, monthsBetween, parseNumber, putBill, readingBefore } from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate } from './tariff'
 
@@ -52,4 +52,10 @@ test('every translation is filled in and keeps its placeholders', () => {
       expect(text?.trim(), `${language}.${key}`).toBeTruthy()
       expect(slots(text), `${language}.${key}`).toEqual(slots(english))
     }
+})
+
+test('the Home chart spans six months across a new year and keeps missing months', () => {
+  const months = lastSixMonths([bill('2027-01', 55), bill('2026-11', 70), bill('2026-07', 40)])
+  expect(months.map((m) => m.month)).toEqual(['2026-08', '2026-09', '2026-10', '2026-11', '2026-12', '2027-01'])
+  expect(months.map((m) => m.total !== undefined)).toEqual([false, false, false, true, false, true])
 })

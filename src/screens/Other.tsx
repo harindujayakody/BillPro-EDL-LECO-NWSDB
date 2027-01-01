@@ -31,7 +31,7 @@ export function ChooseLanguage({ onDone }: { onDone: (language: Language) => voi
 export function HistoryScreen() {
   const { data, t } = useApp()
   return (
-    <main className="page with-tabs">
+    <main className="page">
       <h1>{t('history')}</h1>
       {data.bills.length > 0 ? (
         <BillRows bills={data.bills} />
@@ -51,7 +51,7 @@ export function Settings() {
   const { update, t, language } = useApp()
   const tariff = electricityTariffs[electricityTariffs.length - 1]
   return (
-    <main className="page with-tabs">
+    <main className="page">
       <h1>{t('settings')}</h1>
       <Selector
         label={t('language')}

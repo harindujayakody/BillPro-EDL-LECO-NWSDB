@@ -18,6 +18,9 @@ const en = {
   addFirst: 'Add your first reading',
   addReading: 'Add reading',
   electricityOnly: 'Electricity only',
+  changeMore: '{amount} more than the month before',
+  changeLess: '{amount} less than the month before',
+  changeNone: 'Same as the month before',
   recent: 'Recent bills',
   seeAll: 'See all',
   estimate: 'Estimate',
@@ -94,6 +97,9 @@ const si: Record<Key, string> = {
   addFirst: 'ඔබේ පළමු කියවීම එක් කරන්න',
   addReading: 'කියවීමක් එක් කරන්න',
   electricityOnly: 'විදුලිය පමණි',
+  changeMore: 'පෙර මාසයට වඩා {amount}ක් වැඩියි',
+  changeLess: 'පෙර මාසයට වඩා {amount}ක් අඩුයි',
+  changeNone: 'පෙර මාසයට සමානයි',
   recent: 'මෑත බිල්පත්',
   seeAll: 'සියල්ල බලන්න',
   estimate: 'ඇස්තමේන්තුව',
@@ -168,6 +174,9 @@ const ta: Record<Key, string> = {
   addFirst: 'உங்கள் முதல் அளவீட்டைச் சேருங்கள்',
   addReading: 'அளவீட்டைச் சேர்',
   electricityOnly: 'மின்சாரம் மட்டும்',
+  changeMore: 'முந்தைய மாதத்தை விட {amount} அதிகம்',
+  changeLess: 'முந்தைய மாதத்தை விட {amount} குறைவு',
+  changeNone: 'முந்தைய மாதத்திற்குச் சமம்',
   recent: 'சமீபத்திய கட்டணங்கள்',
   seeAll: 'அனைத்தையும் காண்க',
   estimate: 'மதிப்பீடு',
@@ -238,6 +247,15 @@ export const translator =
 
 // Chrome has no Sinhala month names and would show English ones.
 const sinhalaMonths = 'ජනවාරි පෙබරවාරි මාර්තු අප්‍රේල් මැයි ජූනි ජූලි අගෝස්තු සැප්තැම්බර් ඔක්තෝබර් නොවැම්බර් දෙසැම්බර්'.split(' ')
+
+const shortSinhalaMonths = 'ජන පෙබ මාර් අප්‍රේ මැයි ජූනි ජූලි අගෝ සැප් ඔක් නොවැ දෙසැ'.split(' ')
+
+/** The month alone, for the Home chart. `date` is YYYY-MM. */
+export function shortMonth(date: string, language: Language): string {
+  const month = Number(date.slice(5, 7)) - 1
+  if (language === 'si') return shortSinhalaMonths[month]
+  return new Date(2026, month).toLocaleDateString(language === 'ta' ? 'ta-LK' : 'en-US', { month: 'short' })
+}
 
 /** `date` is YYYY-MM or YYYY-MM-DD. */
 export function dateName(date: string, language: Language): string {

@@ -6,28 +6,63 @@ const read = () => location.hash.slice(2)
 
 // The route on screen. It changes inside the transition, after the old screen is captured.
 let route = read()
+let tab = ''
 const listeners = new Set<() => void>()
 const show = () => {
   route = read()
+  if (depth(route) === 0) tab = route
   for (const notify of listeners) notify()
 }
 
 /** Tabs are level 0. Correcting a bill opens from that bill, so it is the deepest. */
 const depth = (path: string) => (path.startsWith('calc/') ? 2 : /^(calc|bill)/.test(path) ? 1 : 0)
 
-// App scrolls each new screen to the top. The browser would do it too early, on the old screen.
+if (depth(route) === 0) tab = route
+
+// App sets the scroll position. The browser would do it too early, on the old screen.
 history.scrollRestoration = 'manual'
+
+// Where each screen was scrolled to, for coming back to it.
+const scrolled = new Map<string, number>()
+let top = 0
+export const scrollToStart = () => scrollTo(0, top)
+
+// The tab to show once the inner screens above it have left the history.
+let nextTab: string | undefined
+
+let moving: ViewTransition | undefined
 
 addEventListener('hashchange', () => {
   const change = depth(read()) - depth(route)
+  const chosen = nextTab
+  nextTab = undefined
+  if (chosen !== undefined) history.replaceState(null, '', `#/${chosen}`)
+  const toOtherTab = change === 0 || (chosen !== undefined && chosen !== tab)
+  if (change > 0) scrolled.set(route, scrollY)
+  top = change < 0 && !toOtherTab ? (scrolled.get(read()) ?? 0) : 0
   // The styles choose the motion from this.
-  document.documentElement.dataset.nav = change > 0 ? 'forward' : change < 0 ? 'back' : 'tab'
-  if (change === 0 || !document.startViewTransition) show()
+  document.documentElement.dataset.nav = toOtherTab ? 'tab' : change > 0 ? 'forward' : 'back'
+  if (toOtherTab || !document.startViewTransition) show()
   else {
     const transition = document.startViewTransition(() => flushSync(show))
     // Rejects when a newer transition replaces this one. The screen still changes.
     transition.ready.catch(() => {})
+    moving = transition
+    transition.finished.finally(() => {
+      if (moving === transition) moving = undefined
+    })
   }
+})
+
+// Moving screens are pictures on top of the page. A tap on them ends the motion and goes to what is below.
+addEventListener('click', async ({ target, clientX, clientY }) => {
+  if (!moving || target !== document.documentElement) return
+  const { finished } = moving
+  moving.skipTransition()
+  await finished
+  const tapped = document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>('button, a, input, label')
+  tapped?.focus()
+  tapped?.click()
 })
 
 const subscribe = (notify: () => void) => {
@@ -37,14 +72,32 @@ const subscribe = (notify: () => void) => {
 
 export const useRoute = () => useSyncExternalStore(subscribe, () => route)
 
+/** The selected tab. Inner screens keep the one they were opened from. */
+export const useTab = () => useSyncExternalStore(subscribe, () => tab)
+
 export const go = (path: string) => {
   location.hash = `/${path}`
 }
 
-/** Changes screen without adding a Back step. Used by the tabs. */
+/** Changes screen without adding a Back step. */
 export const swap = (path: string) => {
   history.replaceState(null, '', `#/${path}`)
   dispatchEvent(new Event('hashchange'))
+}
+
+/** Leaves any inner screens first, so Android Back never returns to them. */
+export const openTab = (path: string) => {
+  const inner = depth(read())
+  if (inner === 0) {
+    if (path === read()) scrollTo({ top: 0 })
+    else swap(path)
+  } else if (nextTab !== undefined) nextTab = path
+  // Opened straight on an inner screen, so there is nothing to go back to.
+  else if (history.length <= inner) swap(path)
+  else {
+    nextTab = path
+    history.go(-inner)
+  }
 }
 
 export const back = () => history.back()

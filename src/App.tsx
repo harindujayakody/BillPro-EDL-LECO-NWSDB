@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AppContext } from './context'
 import { phoneLanguage, translator } from './i18n'
 import type { Data } from './model'
-import { listenForAndroidBack, useRoute } from './nav'
+import { listenForAndroidBack, scrollToStart, useRoute } from './nav'
 import { fontsReady, playOpening } from './opening'
 import { TabBar } from './parts'
 import { BillDetails } from './screens/BillDetails'
@@ -40,7 +40,7 @@ export function App() {
   }, [language])
   useLayoutEffect(() => {
     // Newer browsers return a promise here, so it must not be the effect's return value.
-    scrollTo(0, 0)
+    scrollToStart()
   }, [screen, month])
 
   const ready = data !== 'loading'
@@ -109,12 +109,8 @@ export function App() {
   return (
     <AppContext value={{ data, update, language, t }}>
       {alert}
-      {inner ?? (
-        <>
-          {screen === 'history' ? <HistoryScreen /> : screen === 'settings' ? <Settings /> : <Home />}
-          <TabBar />
-        </>
-      )}
+      {inner ?? (screen === 'history' ? <HistoryScreen /> : screen === 'settings' ? <Settings /> : <Home />)}
+      <TabBar />
     </AppContext>
   )
 }
