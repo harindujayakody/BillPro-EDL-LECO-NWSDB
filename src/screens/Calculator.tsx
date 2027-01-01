@@ -6,6 +6,7 @@ import { dateName } from '../i18n'
 import { type Bill, money, monthOf, monthsBetween, parseNumber, putBill, readingBefore, unitOf, units as unitText, type Utility } from '../model'
 import { back, useSheet } from '../nav'
 import { Amount, BlockWatch, Charges, NumberField, Selector, Sheet, TopBar } from '../parts'
+import { track } from '../reports'
 import { estimate, tariffOn, tariffsFor } from '../tariff'
 
 const text = (n: number | undefined) => (n === undefined ? '' : String(n))
@@ -48,6 +49,10 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
   const tariffs = tariffsFor[utility]
   const tariff = tariffOn(`${month}-31`, tariffs)!
   const result = used !== undefined && daysOk ? estimate(used, days, tariff) : undefined
+  const made = result !== undefined
+  useEffect(() => {
+    if (made) track('estimate_made', { utility })
+  }, [made, utility])
   const months = monthsBetween(tariffs[0].effectiveFrom.slice(0, 7), thisMonth)
   const saved = bill ? undefined : data.bills.find((b) => b.utility === utility && b.month === month)
 
@@ -67,7 +72,9 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
       ...readings,
       estimate: result,
     }
-    setSaving((await update((d) => ({ ...d, bills: putBill(d.bills, next) }))) ? 'saved' : false)
+    const done = await update((d) => ({ ...d, bills: putBill(d.bills, next) }))
+    if (done) track('reading_saved', { utility })
+    setSaving(done ? 'saved' : false)
   }
 
   function submit(e: FormEvent<HTMLFormElement>) {

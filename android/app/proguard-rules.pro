@@ -20,6 +20,9 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
+# Readable line numbers in crash reports.
+-keepattributes SourceFile,LineNumberTable
+
 # opening.ts calls this method by name.
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;

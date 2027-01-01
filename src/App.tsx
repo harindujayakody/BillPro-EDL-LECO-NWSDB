@@ -6,6 +6,7 @@ import { Drawer } from './drawer'
 import { listenForAndroidBack, scrollToStart, useRoute, useSheet } from './nav'
 import { fontsReady, playOpening } from './opening'
 import { TabBar } from './parts'
+import { setReports, track } from './reports'
 import { BillDetails } from './screens/BillDetails'
 import { Calculator } from './screens/Calculator'
 import { Home } from './screens/Home'
@@ -25,6 +26,7 @@ export function App() {
     Promise.all([loadData(), fontsReady()]).then(
       ([loaded]) => {
         latest.current = loaded
+        setReports(loaded.reports !== false)
         setData(loaded)
       },
       () => setData('failed'),
@@ -49,6 +51,11 @@ export function App() {
   useLayoutEffect(() => {
     if (ready) playOpening()
   }, [ready])
+
+  const screenName = typeof data === 'object' && (data.language ? [screen || 'home', of].filter(Boolean).join('_') : 'language')
+  useEffect(() => {
+    if (screenName) track('screen_view', { screen_name: screenName })
+  }, [screenName])
 
   const update = (change: (data: Data) => Data): Promise<boolean> => {
     const save = async () => {
@@ -99,7 +106,12 @@ export function App() {
     return (
       <>
         {alert}
-        <ChooseLanguage onDone={(picked) => update((d) => ({ ...d, language: picked }))} />
+        <ChooseLanguage
+          onDone={(picked) => {
+            track('language_chosen', { language: picked })
+            update((d) => ({ ...d, language: picked }))
+          }}
+        />
       </>
     )
   }

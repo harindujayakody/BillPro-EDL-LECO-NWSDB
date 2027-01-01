@@ -7,6 +7,7 @@ import { legalUpdated, privacy, terms } from '../legal'
 import type { Language } from '../model'
 import { go } from '../nav'
 import { BillRows, MainTitle, Options, Selector, TopBar } from '../parts'
+import { setReports, track } from '../reports'
 import { electricityTariffs, waterTariffs } from '../tariff'
 
 const languages = (Object.keys(languageNames) as Language[]).map((value) => ({
@@ -51,7 +52,14 @@ export function HistoryScreen() {
 }
 
 export function Settings() {
-  const { update, t, language } = useApp()
+  const { data, update, t, language } = useApp()
+  const reports = data.reports !== false
+  const turnReports = async () => {
+    // Off at once, even if the phone cannot save the choice.
+    if (reports) setReports(false)
+    const saved = await update((d) => ({ ...d, reports: !reports }))
+    if (saved && !reports) setReports(true)
+  }
   return (
     <main className="page">
       <MainTitle>{t('settings')}</MainTitle>
@@ -59,8 +67,18 @@ export function Settings() {
         label={t('language')}
         options={languages}
         value={language}
-        onPick={(value) => update((d) => ({ ...d, language: value }))}
+        onPick={(value) => {
+          track('language_chosen', { language: value })
+          update((d) => ({ ...d, language: value }))
+        }}
       />
+      <label className="switch">
+        <span>
+          <strong>{t('reports')}</strong>
+          <small id="reports-note">{t('reportsNote')}</small>
+        </span>
+        <input type="checkbox" role="switch" aria-describedby="reports-note" checked={reports} onChange={turnReports} />
+      </label>
       <ul className="rows">
         {(['about', 'privacy', 'terms'] as const).map((page) => (
           <li key={page}>

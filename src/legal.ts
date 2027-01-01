@@ -22,8 +22,11 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'What we collect',
       text: [
-        'Nothing. This version has no account, advertising, analytics or crash reports.',
-        'If a later version adds any of these, this page will change first and say what is sent and how to turn it off.',
+        'BillPro has no account and no advertising. It sends usage and crash reports to Google Firebase, which keeps them for us.',
+        'Usage reports say which screens were opened, that an estimate was made or a reading was saved and for which utility, and the language you chose. Crash reports say what went wrong in the app and where in its code.',
+        'Firebase adds a random number for this installation, the phone model, Android version, app version and approximate location, such as the country. We do not collect the advertising ID.',
+        'Your readings, units, amounts and bill months are never sent.',
+        'To stop, open Settings and turn off Send usage and crash reports. It stops at once.',
       ],
     },
     {
@@ -34,7 +37,7 @@ export const privacy: Record<Language, Section[]> = {
     },
     {
       heading: 'Links',
-      text: ['The link to the PUCSL website opens in your browser. That website has its own privacy policy.'],
+      text: ['Links to the PUCSL and NWSDB websites open in your browser. Those websites have their own privacy policies.'],
     },
     {
       heading: 'Delete your data',
@@ -59,8 +62,11 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'අප රැස් කරන දේ',
       text: [
-        'කිසිවක් නැත. මෙම අනුවාදයේ ගිණුම්, දැන්වීම්, භාවිත විශ්ලේෂණ හෝ බිඳවැටීම් වාර්තා නැත.',
-        'පසු අනුවාදයකට මේවායින් එකක් එක් කළහොත්, පළමුව මෙම පිටුව වෙනස් කර, යවන දේ සහ එය නවත්වන ආකාරය සඳහන් කරමු.',
+        'BillPro හි ගිණුම් හෝ දැන්වීම් නැත. එය භාවිත සහ බිඳවැටීම් වාර්තා Google Firebase වෙත යවයි. Firebase ඒවා අප වෙනුවෙන් තබා ගනී.',
+        'භාවිත වාර්තාවල ඇත්තේ විවෘත කළ තිර, ඇස්තමේන්තුවක් සෑදූ බව හෝ කියවීමක් සුරැකි බව සහ එය කුමන සේවාවටද යන්න, සහ ඔබ තෝරාගත් භාෂාවයි. බිඳවැටීම් වාර්තාවල ඇත්තේ යෙදුමේ සිදු වූ දෝෂය සහ එහි කේතයේ ස්ථානයයි.',
+        'Firebase මෙම ස්ථාපනයට අහඹු අංකයක්, දුරකථන මාදිලිය, Android අනුවාදය, යෙදුම් අනුවාදය සහ රට වැනි ආසන්න ස්ථානය එක් කරයි. අපි දැන්වීම් හැඳුනුම් අංකය රැස් නොකරමු.',
+        'ඔබේ කියවීම්, ඒකක, මුදල් සහ බිල්පත් මාස කිසි විටෙක යවන්නේ නැත.',
+        'නැවැත්වීමට, සැකසුම් විවෘත කර භාවිත සහ බිඳවැටීම් වාර්තා යැවීම අක්‍රිය කරන්න. එය වහාම නවතී.',
       ],
     },
     {
@@ -71,7 +77,7 @@ export const privacy: Record<Language, Section[]> = {
     },
     {
       heading: 'සබැඳි',
-      text: ['PUCSL වෙබ් අඩවියට යන සබැඳිය ඔබේ බ්‍රව්සරයේ විවෘත වේ. එම වෙබ් අඩවියට වෙනම පෞද්ගලිකත්ව ප්‍රතිපත්තියක් ඇත.'],
+      text: ['PUCSL සහ NWSDB වෙබ් අඩවිවලට යන සබැඳි ඔබේ බ්‍රව්සරයේ විවෘත වේ. එම වෙබ් අඩවිවලට වෙනම පෞද්ගලිකත්ව ප්‍රතිපත්ති ඇත.'],
     },
     {
       heading: 'ඔබේ දත්ත මකන්න',
@@ -96,8 +102,11 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'நாங்கள் சேகரிப்பவை',
       text: [
-        'எதுவும் இல்லை. இந்தப் பதிப்பில் கணக்கு, விளம்பரம், பயன்பாட்டுப் பகுப்பாய்வு, செயலிழப்பு அறிக்கைகள் எதுவும் இல்லை.',
-        'பின்னர் இவற்றில் ஒன்று சேர்க்கப்பட்டால், முதலில் இந்தப் பக்கம் மாறும். என்ன அனுப்பப்படுகிறது, எப்படி நிறுத்துவது என்பதும் இங்கே இருக்கும்.',
+        'BillPro இல் கணக்கும் விளம்பரமும் இல்லை. இது பயன்பாடு மற்றும் செயலிழப்பு அறிக்கைகளை Google Firebase க்கு அனுப்புகிறது. Firebase அவற்றை எங்களுக்காக வைத்திருக்கும்.',
+        'பயன்பாட்டு அறிக்கைகளில் திறந்த திரைகள், மதிப்பீடு செய்யப்பட்டது அல்லது அளவீடு சேமிக்கப்பட்டது என்பதும் அது எந்தச் சேவைக்கு என்பதும், நீங்கள் தேர்ந்தெடுத்த மொழியும் இருக்கும். செயலிழப்பு அறிக்கைகளில் செயலியில் ஏற்பட்ட பிழையும் அதன் குறியீட்டில் உள்ள இடமும் இருக்கும்.',
+        'Firebase இந்த நிறுவலுக்கான ஒரு சீரற்ற எண், தொலைபேசி மாதிரி, Android பதிப்பு, செயலிப் பதிப்பு, நாடு போன்ற தோராயமான இருப்பிடம் ஆகியவற்றைச் சேர்க்கும். விளம்பர அடையாள எண்ணை நாங்கள் சேகரிப்பதில்லை.',
+        'உங்கள் அளவீடுகள், அலகுகள், தொகைகள், கட்டண மாதங்கள் ஒருபோதும் அனுப்பப்படாது.',
+        'நிறுத்த, அமைப்புகளைத் திறந்து பயன்பாடு மற்றும் செயலிழப்பு அறிக்கைகளை அனுப்புவதை முடக்கவும். உடனே நின்றுவிடும்.',
       ],
     },
     {
@@ -108,7 +117,7 @@ export const privacy: Record<Language, Section[]> = {
     },
     {
       heading: 'இணைப்புகள்',
-      text: ['PUCSL இணையதள இணைப்பு உங்கள் உலாவியில் திறக்கும். அந்த இணையதளத்திற்குத் தனி தனியுரிமைக் கொள்கை உள்ளது.'],
+      text: ['PUCSL மற்றும் NWSDB இணையதள இணைப்புகள் உங்கள் உலாவியில் திறக்கும். அந்த இணையதளங்களுக்குத் தனி தனியுரிமைக் கொள்கைகள் உள்ளன.'],
     },
     {
       heading: 'உங்கள் தரவை நீக்குதல்',
