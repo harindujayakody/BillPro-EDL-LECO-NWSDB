@@ -8,7 +8,16 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   /* Keeps a focused field clear of the fixed button and bottom bar. */
-  scroll-padding-bottom: 110px;
+  scroll-padding-bottom: calc(var(--bar, 0px) + 100px);
+}
+
+/* The bar leaves while the keyboard is open. */
+html[data-typing] {
+  --bar: 0px !important;
+}
+
+[data-typing] .tabbar {
+  display: none;
 }
 
 body {
@@ -122,11 +131,7 @@ svg {
   min-height: 100dvh;
   margin-inline: auto;
   padding: calc(var(--space-lg) + env(safe-area-inset-top)) var(--space-lg)
-    calc(var(--space-lg) + env(safe-area-inset-bottom));
-}
-
-.with-tabs {
-  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+    calc(var(--space-lg) + var(--bar, env(safe-area-inset-bottom)));
 }
 
 .page form,
@@ -233,16 +238,120 @@ svg {
   color: var(--on-graphite-secondary);
 }
 
-.trend {
-  width: 100%;
-  height: 64px;
-  margin-top: var(--space-sm);
-  overflow: visible;
-  fill: none;
-  stroke: var(--mint);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.total {
+  position: relative;
+}
+
+/* The button covers the card, and the bars sit above it. */
+.total-open {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 0;
+  text-align: left;
+}
+
+.total-open::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  content: '';
+}
+
+.total-open:focus-visible {
+  outline: 0;
+}
+
+.total-open:focus-visible::after {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+}
+
+/* Scaling the button itself would shrink the area it covers during the tap. */
+.total .total-open:active {
+  transform: none;
+}
+
+.total {
+  transition: transform var(--t-press) var(--ease);
+}
+
+.total:has(.total-open:active) {
+  transform: scale(0.98);
+}
+
+.total .down {
+  color: var(--mint);
+}
+
+.total .up {
+  color: var(--peach);
+}
+
+/* Six months */
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: var(--space-md);
+}
+
+.picked {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 1.5em;
+  font-size: var(--text-label);
+  font-weight: 700;
+  animation: fade-in var(--t-fast) var(--ease);
+}
+
+.month {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  color: var(--on-graphite-secondary);
+  font-size: min(0.75rem, 4vw);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.month[aria-pressed='true'] {
+  color: var(--surface);
+}
+
+.month:focus-visible {
+  border-radius: 6px;
+  outline-color: var(--surface);
+}
+
+.column {
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  height: 88px;
+  border-bottom: 1px solid var(--chart-quiet);
+}
+
+.column i {
+  width: 24px;
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-quiet);
+  transform-origin: bottom;
+  transition: background-color var(--t-fast) var(--ease);
+  animation: grow var(--t-icon) var(--ease) backwards;
+}
+
+[aria-pressed='true'] .column i {
+  background: var(--surface);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 /* The cards stack when a long word or amount does not fit side by side. */
@@ -513,10 +622,15 @@ input.box {
 
 .action {
   position: sticky;
-  bottom: 0;
+  bottom: var(--bar, 0px);
   margin-inline: calc(var(--space-lg) * -1);
-  padding: var(--space-md) var(--space-lg) calc(var(--space-md) + env(safe-area-inset-bottom));
+  padding: var(--space-md) var(--space-lg)
+    calc(var(--space-md) + max(0px, env(safe-area-inset-bottom) - var(--bar, 0px)));
   background: var(--canvas);
+  /* Covers the page behind and around the bar. */
+  box-shadow:
+    0 calc(var(--bar, 0px) / 2) 0 var(--canvas),
+    0 var(--bar, 0px) 0 var(--canvas);
 }
 
 /* Block watch */
@@ -782,58 +896,28 @@ input.box {
 .tab-icon {
   height: 32px;
   overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.tab-icon * {
-  transition:
-    fill var(--t-fast) var(--ease),
-    stroke var(--t-fast) var(--ease);
-}
-
-.knob {
-  fill: var(--graphite);
 }
 
 [aria-current] .tab-icon {
-  stroke: var(--graphite);
-}
-
-[aria-current] .solid {
-  fill: var(--graphite);
-}
-
-[aria-current] .cut {
-  stroke: var(--surface);
+  color: var(--graphite);
 }
 
 /* Each icon moves once, and only when its tab is chosen. */
-[data-nav='tab'] [aria-current] :is(.roof, .hands, .knob) {
-  animation: var(--t-icon) var(--ease);
+[data-nav='tab'] [aria-current].tab-home .tab-icon {
+  animation: lift var(--t-icon) var(--ease);
 }
 
-[data-nav='tab'] [aria-current] .roof {
-  animation-name: roof;
-}
-
-[data-nav='tab'] [aria-current] .hands {
+[data-nav='tab'] [aria-current].tab-history path:last-child {
   transform-origin: 12px 12px;
-  animation-name: hands;
+  animation: hands var(--t-icon) var(--ease);
 }
 
-[data-nav='tab'] [aria-current] .knob-right {
-  animation-name: knob-right;
+/* The three short upright lines are the sliders. */
+[data-nav='tab'] [aria-current].tab-settings path[d$='v4'] {
+  animation: slide var(--t-icon) var(--ease);
 }
 
-[data-nav='tab'] [aria-current] .knob-left {
-  animation-name: knob-left;
-}
-
-@keyframes roof {
+@keyframes lift {
   50% {
     transform: translateY(-2px);
   }
@@ -845,15 +929,9 @@ input.box {
   }
 }
 
-@keyframes knob-right {
-  from {
-    transform: translateX(-8px);
-  }
-}
-
-@keyframes knob-left {
-  from {
-    transform: translateX(8px);
+@keyframes slide {
+  50% {
+    transform: translateX(3px);
   }
 }
 
@@ -895,17 +973,10 @@ input.box {
   }
 }
 
-@keyframes bar-down {
-  to {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes bar-up {
+@keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
 }
 
@@ -922,12 +993,16 @@ input.box {
 }
 
 /* A new tab fades in on the page alone, so the bar stays live and quick taps are not lost. */
-[data-nav='tab'] .with-tabs {
+[data-nav='tab'] .page {
   animation: fade-in var(--t-fast) var(--ease);
 }
 
 .tabbar {
   view-transition-name: tabbar;
+}
+
+.arrive {
+  animation: arrive var(--t-move) var(--ease) backwards;
 }
 
 /* The electricity card on Home grows into the calculator header. */
@@ -961,12 +1036,14 @@ output.hero {
   animation: fade-in var(--t-fast) var(--ease) both;
 }
 
-::view-transition-old(tabbar) {
-  animation: bar-down var(--t-fast) var(--ease-exit) both;
+/* The bar stays still while screens move behind it. */
+::view-transition-group(tabbar),
+::view-transition-new(tabbar) {
+  animation: none;
 }
 
-::view-transition-new(tabbar) {
-  animation: bar-up var(--t-fast) var(--ease) both;
+::view-transition-old(tabbar) {
+  display: none;
 }
 
 ::view-transition-group(electricity) {
@@ -1013,8 +1090,15 @@ output.hero {
     transition-duration: 1ms !important;
   }
 
+  .tab-icon,
   .tab-icon * {
     animation: none !important;
+  }
+
+  .arrive,
+  .column i,
+  [data-nav='tab'] .page {
+    animation: fade-in 120ms backwards !important;
   }
 
   button:active:not(:disabled) {

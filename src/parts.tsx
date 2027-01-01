@@ -3,21 +3,31 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  History,
+  House,
+  SlidersHorizontal,
   TriangleAlert,
   X,
 } from 'lucide-react'
-import { type ComponentProps, type ReactNode, useEffect, useId, useRef } from 'react'
+import { type ComponentProps, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
 import { type Bill, digits, money, units as unitText } from './model'
-import { back, go, type SheetState, swap, useRoute, useSheet } from './nav'
+import { back, go, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
 import { blockLimits, electricityTariffs, type Estimate, nextJump, type Tariff } from './tariff'
 
-export function Amount({ value }: { value: number | undefined }) {
+const arrived = new Set<string>()
+
+/** `arrive` names an amount that fades in the first time it is seen after the app opens. */
+export function Amount({ value, arrive }: { value: number | undefined; arrive?: string }) {
+  const [first] = useState(() => arrive !== undefined && !arrived.has(arrive))
+  useEffect(() => {
+    if (arrive) arrived.add(arrive)
+  }, [arrive])
   const text = value === undefined ? '–' : digits(value)
   const size = text.length <= 6 ? '' : text.length <= 8 ? ' amount-long' : ' amount-longest'
   return (
-    <span className={`amount num${size}`}>
+    <span className={`amount num${size}${first ? ' arrive' : ''}`}>
       <span className="rs">Rs.</span>
       {text}
     </span>
@@ -266,65 +276,57 @@ export function BillRows({ bills }: { bills: Bill[] }) {
 }
 
 const tabs = [
-  {
-    path: '',
-    key: 'home',
-    icon: (
-      <>
-        <path className="solid" d="M21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9" />
-        <path className="solid roof" d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10" />
-        <path className="cut" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-      </>
-    ),
-  },
-  {
-    path: 'history',
-    key: 'history',
-    icon: (
-      <>
-        <path className="solid" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-        <path d="M3 3v5h5" />
-        <path className="cut hands" d="M12 7v5l4 2" />
-      </>
-    ),
-  },
-  {
-    path: 'settings',
-    key: 'settings',
-    icon: (
-      <>
-        <path d="M3 7h18M3 17h18" />
-        <circle className="knob knob-right" cx="16" cy="7" r="3" />
-        <circle className="knob knob-left" cx="8" cy="17" r="3" />
-      </>
-    ),
-  },
+  { path: '', key: 'home', Icon: House },
+  { path: 'history', key: 'history', Icon: History },
+  { path: 'settings', key: 'settings', Icon: SlidersHorizontal },
 ] as const
 
-/** Lucide shapes, drawn here so their parts can move. Reminders joins in M4. */
+// Browsers do not report the keyboard, so a typing field on a much shorter window means it is open.
+let [width, height] = [innerWidth, innerHeight]
+addEventListener('resize', () => {
+  if (innerWidth !== width) [width, height] = [innerWidth, innerHeight]
+  height = Math.max(height, innerHeight)
+  const typing = document.activeElement?.matches('input:not([type="radio"])') && innerHeight < height - 150
+  document.documentElement.toggleAttribute('data-typing', !!typing)
+})
+
+/** Reminders joins in M4. */
 export function TabBar() {
   const { t } = useApp()
   const route = useRoute()
+  const selected = useTab()
+  const bar = useRef<HTMLElement>(null)
+  // Pages and the main button keep clear of the bar, which grows with the text size.
+  useLayoutEffect(() => {
+    const root = document.documentElement.style
+    const observer = new ResizeObserver(() =>
+      root.setProperty('--bar', `calc(${bar.current!.offsetHeight + 12}px + env(safe-area-inset-bottom))`),
+    )
+    observer.observe(bar.current!)
+    return () => {
+      observer.disconnect()
+      root.removeProperty('--bar')
+    }
+  }, [])
   return (
-    <nav className="tabbar">
+    <nav className="tabbar" ref={bar}>
       <span
         className="marker"
         aria-hidden
         style={{
           width: `${100 / tabs.length}%`,
-          transform: `translateX(${tabs.findIndex((tab) => tab.path === route) * 100}%)`,
+          transform: `translateX(${tabs.findIndex((tab) => tab.path === selected) * 100}%)`,
         }}
       />
-      {tabs.map(({ path, key, icon }) => (
+      {tabs.map(({ path, key, Icon }) => (
         <button
           key={path}
           type="button"
-          aria-current={route === path ? 'page' : undefined}
-          onClick={() => (route === path ? scrollTo({ top: 0 }) : swap(path))}
+          className={`tab-${key}`}
+          aria-current={route === path ? 'page' : selected === path ? 'true' : undefined}
+          onClick={() => openTab(path)}
         >
-          <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden>
-            {icon}
-          </svg>
+          <Icon className="tab-icon" aria-hidden />
           {t(key)}
         </button>
       ))}

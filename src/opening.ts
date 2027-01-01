@@ -37,6 +37,7 @@ export function playOpening() {
     play(splash.firstElementChild, fade, 120)
     // Uncovers the card's own text. The colours match closely, so only the text seems to arrive.
     play(splash, fade, 180, 240)
+    play(document.querySelector('.total .amount'), rise(8), 240, 240)
     play(document.querySelector('.utility.electricity'), rise(8), 160, 280)
     play(document.querySelector('.utility.water'), rise(8), 160, 320)
     play(document.querySelector('.tabbar'), rise(16), 200, 280)

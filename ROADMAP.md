@@ -69,13 +69,15 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M3: Splash and motion
 
-- [ ] App icon and Android splash from the brand kit
-- [ ] Invisible handover, then the splash contracts into the total card
-- [ ] Floating bottom bar on every page: sliding marker, filled icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
-- [ ] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
+- [x] App icon and Android splash from the brand kit
+- [x] Invisible handover, then the splash contracts into the total card
+- [x] Floating bottom bar on every page: sliding marker, standard Lucide icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
+- [x] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
 - [ ] Sidebar drawer that follows the finger, iOS style ([#14](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/14))
-- [ ] Reduced-motion version
-- [ ] Splash leaves even if loading fails
+- [x] Home chart with six monthly bars ([#19](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/19))
+- [x] Amounts arrive smoothly the first time ([#20](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/20))
+- [x] Reduced-motion version
+- [x] Splash leaves even if loading fails
 
 **Exit:** on a low-cost Android phone there is no white flash, no stuck splash and no visible stutter. Record the opening in slow motion to check.
 

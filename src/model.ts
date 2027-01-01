@@ -56,3 +56,16 @@ export function monthsBetween(first: string, last: string): string[] {
     if (--month === 0) [year, month] = [year - 1, 12]
   }
 }
+
+/** The six months up to the newest bill, oldest first. `total` is undefined for a month with no bill. */
+export function lastSixMonths(bills: Bill[]): { month: string; total: number | undefined }[] {
+  const last = bills[0].month
+  const [year, month] = last.split('-').map(Number)
+  return monthsBetween(monthOf(new Date(year, month - 6, 1)), last)
+    .map((m) => ({ month: m, saved: bills.filter((b) => b.month === m) }))
+    .map(({ month, saved }) => ({
+      month,
+      total: saved.length > 0 ? saved.reduce((sum, b) => sum + b.estimate.total, 0) : undefined,
+    }))
+    .reverse()
+}

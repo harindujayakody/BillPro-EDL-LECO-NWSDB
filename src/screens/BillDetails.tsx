@@ -58,7 +58,7 @@ export function BillDetails({ bill }: { bill: Bill }) {
       <TopBar title={name} />
       <div className="hero">
         <span>{t('estimate')}</span>
-        <Amount value={bill.estimate.total} />
+        <Amount value={bill.estimate.total} arrive={bill.month} />
         <span>
           <span className="num">{units(bill.units)} kWh</span> · {t('days', { n: String(bill.days) })}
         </span>
