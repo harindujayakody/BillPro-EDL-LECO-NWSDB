@@ -87,8 +87,8 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 - [x] Firebase Analytics, on by default with a switch in Settings, without readings, amounts or home names ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
 - [x] Firebase Crashlytics, for both Android and JavaScript errors ([#3](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/3))
 - [ ] Firebase push notifications for news such as tariff changes ([#4](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/4))
-- [ ] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on
-- [ ] Reminder survives a restart and a time change
+- [x] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on ([#34](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/34))
+- [x] Reminder survives a restart and a time change
 - [ ] Screen reader, 200% text and 320 px width pass
 - [ ] Separate About, Privacy and Terms pages, opened from the sidebar and Settings. Rates and sources go in About. ([#15](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/15))
 - [ ] Deep links on `billpro.web.app`, or `billprolk.web.app` if it is taken ([#16](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/16))

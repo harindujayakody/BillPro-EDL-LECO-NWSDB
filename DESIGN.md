@@ -221,7 +221,7 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 | Calculator | The estimate, updating as you type | Save reading |
 | Bill details | That bill's estimate | Enter actual bill |
 | History | Each month's total | Open a month |
-| Reminders | Day of the month | Turn on |
+| Reminders | Day of the month | The switch that turns it on |
 | Settings | None | Language, homes, analytics switch, Pro, then a list with About, Privacy, Terms |
 | About, Privacy, Terms | None | None |
 

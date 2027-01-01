@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
 import { contact, legalUpdated, privacy, terms } from '../legal'
-import type { Language } from '../model'
+import { type Data, type Language, monthOf, reminderDates } from '../model'
 import { go } from '../nav'
-import { askForNews, newsAllowed } from '../news'
+import { askForNotifications, notificationsAllowed } from '../news'
 import { BillRows, MainTitle, Options, Selector, Switch, TopBar } from '../parts'
 import { setReports, track } from '../reports'
 import { electricityTariffs, waterTariffs } from '../tariff'
@@ -52,36 +52,74 @@ export function HistoryScreen() {
   )
 }
 
-/** Android asks for permission only when this is turned on. The phone's settings can take it back later. */
-function NewsSwitch() {
-  const { data, update, t } = useApp()
+/** The phone's settings can take the permission back at any time. */
+function usePermission() {
   const [allowed, setAllowed] = useState(true)
   const [asked, setAsked] = useState(false)
   useEffect(() => {
-    const check = () => void newsAllowed().then(setAllowed)
+    const check = () => void notificationsAllowed().then(setAllowed)
     check()
     document.addEventListener('visibilitychange', check)
     return () => document.removeEventListener('visibilitychange', check)
   }, [])
-  const on = data.news === true && allowed
+  const ask = async () => {
+    const yes = await askForNotifications()
+    setAsked(true)
+    setAllowed(yes)
+    return yes
+  }
+  return { allowed, asked, ask }
+}
+
+/** Android asks for permission only when this is turned on. */
+function NotificationSwitch(props: {
+  title: string
+  note: string
+  wanted: boolean
+  permission: ReturnType<typeof usePermission>
+  onSave: (on: boolean) => Promise<unknown>
+}) {
+  const { t } = useApp()
+  const { allowed, asked, ask } = props.permission
+  const on = props.wanted && allowed
   const turn = async () => {
-    const yes = !on && (await askForNews())
-    if (!on) {
-      setAsked(true)
-      setAllowed(yes)
-      if (!yes) return
-    }
-    await update((d) => ({ ...d, news: yes }))
+    if (on) await props.onSave(false)
+    else if (await ask()) await props.onSave(true)
   }
   return (
-    <Switch title={t('news')} note={t('newsNote')} on={on} onChange={turn}>
-      {!allowed && (asked || data.news) && t('newsBlocked')}
+    <Switch title={props.title} note={props.note} on={on} onChange={turn}>
+      {!allowed && (asked || props.wanted) && t('notificationsBlocked')}
     </Switch>
+  )
+}
+
+const days = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))
+
+export function Reminders() {
+  const { data, update, t, language } = useApp()
+  const { on, day } = data.reminder ?? { on: false, day: 1 }
+  const save = (change: Partial<NonNullable<Data['reminder']>>) =>
+    update((d) => ({ ...d, reminder: { on: false, day: 1, ...d.reminder, ...change } }))
+  const permission = usePermission()
+  const active = on && permission.allowed
+  const [next] = reminderDates(day, data.bills, new Date())
+  return (
+    <main className="page">
+      <MainTitle>{t('reminders')}</MainTitle>
+      <div className="total">
+        <span>{t(active ? 'nextReminder' : 'reminderOff')}</span>
+        <span className="amount num">{day}</span>
+        <span className="hint">{active ? dateName(`${monthOf(next)}-${day}`, language) : t('reminderDay')}</span>
+      </div>
+      <Selector label={t('reminderDay')} options={days} value={String(day)} onPick={(value) => save({ day: Number(value) })} />
+      <NotificationSwitch title={t('remindMe')} note={t('remindNote')} wanted={on} permission={permission} onSave={(value) => save({ on: value })} />
+    </main>
   )
 }
 
 export function Settings() {
   const { data, update, t, language } = useApp()
+  const permission = usePermission()
   const reports = data.reports !== false
   const turnReports = async () => {
     // Off at once, even if the phone cannot save the choice.
@@ -101,7 +139,13 @@ export function Settings() {
           update((d) => ({ ...d, language: value }))
         }}
       />
-      <NewsSwitch />
+      <NotificationSwitch
+        title={t('news')}
+        note={t('newsNote')}
+        wanted={data.news === true}
+        permission={permission}
+        onSave={(news) => update((d) => ({ ...d, news }))}
+      />
       <Switch title={t('reports')} note={t('reportsNote')} on={reports} onChange={turnReports} />
       <ul className="rows">
         {(['about', 'privacy', 'terms'] as const).map((page) => (

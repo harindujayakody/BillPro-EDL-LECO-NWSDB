@@ -23,8 +23,9 @@ export type Bill = {
 /**
  * `reports` is usage and crash reports. They are on unless it is false.
  * `news` is push messages. They are off unless it is true.
+ * `reminder.day` is 1 to 28, so every month has it.
  */
-export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; bills: Bill[] }
+export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; reminder?: { on: boolean; day: number }; bills: Bill[] }
 
 /** Adds a bill, or replaces that utility's one for the month and keeps its actual amount. Newest first. */
 export function putBill(bills: Bill[], bill: Bill): Bill[] {
@@ -89,3 +90,20 @@ export function linkPath(url: string): string {
   const path = /^https:\/\/[^/?#]+\/([^?#]*?)\/?([?#]|$)/.exec(url)?.[1] ?? ''
   return /^(calc\/(electricity|water)|history|settings|about|privacy|terms)$/.test(path) ? path : ''
 }
+
+/** The utility with no bill for the month, among those the user saves. Undefined when all are done. */
+export function nextToRead(bills: Bill[], month: string): Utility | undefined {
+  const used = new Set(bills.map((b) => b.utility))
+  if (used.size === 0) return 'electricity'
+  return (['electricity', 'water'] as const).find((u) => used.has(u) && !bills.some((b) => b.utility === u && b.month === month))
+}
+
+/** The next 12 reminders, at 9 in the morning. A month with all its readings saved has none. */
+export const reminderDates = (day: number, bills: Bill[], now: Date): Date[] =>
+  Array.from({ length: 13 }, (_, i) => new Date(now.getFullYear(), now.getMonth() + i, day, 9))
+    .filter((at) => at > now && nextToRead(bills, monthOf(at)) !== undefined)
+    .slice(0, 12)
+
+/** The day has come and this month still needs a reading. */
+export const readingDue = ({ reminder, bills }: Data, now: Date) =>
+  reminder?.on === true && now.getDate() >= reminder.day && nextToRead(bills, monthOf(now)) !== undefined
