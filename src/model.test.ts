@@ -5,6 +5,7 @@ import {
   addHome,
   type Bill,
   curve,
+  editHome,
   type Data,
   homesOf,
   lastSixMonths,
@@ -21,7 +22,6 @@ import {
   readingDue,
   reminderDates,
   removeHome,
-  renameHome,
   switchHome,
   ticks,
 } from './model'
@@ -135,7 +135,7 @@ test('each home keeps its own bills', () => {
   const old: Data = { version: 1, language: 'si', bills: [bill('2026-12', 10)] }
   expect(homesOf(old)).toEqual([{ id: 1, name: '', bills: old.bills }])
 
-  const two = addHome(old, 'Kandy')
+  const two = addHome(old, { name: 'Kandy' })
   expect([two.home, two.bills]).toEqual([{ id: 2, name: 'Kandy' }, []])
   const saved = { ...two, bills: [bill('2026-11', 20)] }
   const back = switchHome(saved, 1)
@@ -143,7 +143,7 @@ test('each home keeps its own bills', () => {
   expect(switchHome(back, 2).bills).toEqual(saved.bills)
   expect(switchHome(back, 9)).toBe(back)
 
-  expect(homesOf(renameHome(renameHome(back, 1, 'Galle'), 2, 'Jaffna')).map((h) => h.name)).toEqual(['Galle', 'Jaffna'])
+  expect(homesOf(editHome(editHome(back, 1, { name: 'Galle' }), 2, { name: 'Jaffna' })).map((h) => h.name)).toEqual(['Galle', 'Jaffna'])
   // Deleting the home on the screen shows the other one.
   expect(homesOf(removeHome(back, 1))).toEqual([{ id: 2, name: 'Kandy', bills: saved.bills }])
   expect(removeHome(back, 1).bills).toEqual(saved.bills)
@@ -151,8 +151,16 @@ test('each home keeps its own bills', () => {
   expect(removeHome(old, 1)).toBe(old)
 })
 
+test('account details stay with their home', () => {
+  const details = { name: 'Kandy', numbers: { electricity: '123' }, holder: 'A Perera' }
+  const two = addHome({ version: 1, bills: [] }, details)
+  const edited = editHome(switchHome(two, 1), 1, { name: 'Galle', numbers: { water: '01/23' } })
+  expect(edited.home).toEqual({ id: 1, name: 'Galle', numbers: { water: '01/23' } })
+  expect(switchHome(edited, 2).home).toEqual({ id: 2, ...details })
+})
+
 test('the reminder waits for every home', () => {
-  const two = switchHome(addHome({ version: 1, bills: [bill('2026-12', 10)] }, 'Kandy'), 1)
+  const two = switchHome(addHome({ version: 1, bills: [bill('2026-12', 10)] }, { name: 'Kandy' }), 1)
   expect(nextReading(two, '2026-12')).toEqual({ home: 2, utility: 'electricity' })
   expect(nextReading(removeHome(two, 2), '2026-12')).toBeUndefined()
   expect(monthOf(reminderDates(6, two, new Date(2026, 11, 5))[0])).toBe('2026-12')
