@@ -17,7 +17,7 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'What is kept on your phone',
       text: [
-        'The meter readings, units, billing days, estimates and actual bills you enter, the names you give your homes, the account numbers and the name on the bill if you add them, the language you chose, and your reminder day.',
+        'The meter readings, units, billing days, estimates and actual bills you enter, the names you give your accounts, the account numbers and the name on the bill if you add them, the language you chose, and your reminder day.',
         'They are not copied to Google cloud backup. If you remove BillPro or lose your phone, they are gone.',
       ],
     },
@@ -58,7 +58,7 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'ඔබේ දුරකථනයේ තබා ගන්නා දේ',
       text: [
-        'ඔබ ඇතුළත් කරන මීටර කියවීම්, ඒකක, බිල් දින ගණන, ඇස්තමේන්තු සහ සත්‍ය බිල්පත්, ඔබේ නිවාසවලට දෙන නම්, ඔබ එක් කරන්නේ නම් ගිණුම් අංක සහ බිල්පතේ ඇති නම, ඔබ තෝරාගත් භාෂාව සහ මතක් කිරීමේ දිනය.',
+        'ඔබ ඇතුළත් කරන මීටර කියවීම්, ඒකක, බිල් දින ගණන, ඇස්තමේන්තු සහ සත්‍ය බිල්පත්, ඔබේ ගිණුම්වලට දෙන නම්, ඔබ එක් කරන්නේ නම් ගිණුම් අංක සහ බිල්පතේ ඇති නම, ඔබ තෝරාගත් භාෂාව සහ මතක් කිරීමේ දිනය.',
         'ඒවා Google cloud උපස්ථයට පිටපත් නොවේ. ඔබ BillPro ඉවත් කළහොත් හෝ දුරකථනය නැති වුවහොත්, ඒවා ද නැති වේ.',
       ],
     },
@@ -99,7 +99,7 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'உங்கள் தொலைபேசியில் சேமிக்கப்படுபவை',
       text: [
-        'நீங்கள் உள்ளிடும் மீட்டர் அளவீடுகள், அலகுகள், கட்டண நாட்கள், மதிப்பீடுகள், உண்மையான கட்டணங்கள், உங்கள் வீடுகளுக்கு நீங்கள் இடும் பெயர்கள், நீங்கள் சேர்த்தால் கணக்கு எண்களும் கட்டணத்தில் உள்ள பெயரும், நீங்கள் தேர்ந்தெடுத்த மொழி, நினைவூட்டல் நாள்.',
+        'நீங்கள் உள்ளிடும் மீட்டர் அளவீடுகள், அலகுகள், கட்டண நாட்கள், மதிப்பீடுகள், உண்மையான கட்டணங்கள், உங்கள் கணக்குகளுக்கு நீங்கள் இடும் பெயர்கள், நீங்கள் சேர்த்தால் கணக்கு எண்களும் கட்டணத்தில் உள்ள பெயரும், நீங்கள் தேர்ந்தெடுத்த மொழி, நினைவூட்டல் நாள்.',
         'அவை Google cloud காப்புப்பிரதிக்கு நகலெடுக்கப்படாது. BillPro ஐ நீக்கினாலோ தொலைபேசியை இழந்தாலோ அவையும் போய்விடும்.',
       ],
     },

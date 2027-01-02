@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
 import { contact, legalUpdated, privacy, terms } from '../legal'
-import { type Bill, type Data, type Language, money, monthOf, reminderDates, unitOf, units } from '../model'
+import { type Bill, type Data, type Language, money, monthOf, reminderDates, unitOf, units, utilitiesOf } from '../model'
 import { go } from '../nav'
 import { askForNotifications, notificationsAllowed } from '../news'
 import { BillRows, HomePicker, MainTitle, Options, Selector, Switch, TopBar, useHomeName } from '../parts'
@@ -107,7 +107,7 @@ export function HistoryScreen() {
       ) : (
         <div className="empty">
           <p>{t('historyEmpty')}</p>
-          <button type="button" className="primary" onClick={() => go('calc/electricity')}>
+          <button type="button" className="primary" onClick={() => go(`calc/${utilitiesOf(data.home)[0]}`)}>
             {t('addFirst')}
           </button>
         </div>

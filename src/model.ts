@@ -30,8 +30,11 @@ export type Bill = {
  */
 export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; reminder?: { on: boolean; day: number }; home?: HomeName; bills: Bill[]; otherHomes?: HomeRecord[] }
 
-/** An empty name shows as "My home" in the user's language. The account numbers and the name on the bill are optional. */
-type HomeName = { id: number; name: string; numbers?: Partial<Record<Utility, string>>; holder?: string }
+/** An empty name shows as "My home" in the user's language. The account numbers and the name on the bill are optional. `only` is set when the account has one utility. */
+type HomeName = { id: number; name: string; only?: Utility; numbers?: Partial<Record<Utility, string>>; holder?: string }
+
+/** The utilities this account takes readings for. */
+export const utilitiesOf = (home?: { only?: Utility }): readonly Utility[] => (home?.only ? [home.only] : utilities)
 
 /** What the user can change about a home. */
 export type HomeEdit = Omit<HomeName, 'id'>
@@ -129,9 +132,9 @@ export function linkPath(url: string): string {
 }
 
 /** The utility with no bill for the month, among those the user saves. Undefined when all are done. */
-export function nextToRead(bills: Bill[], month: string): Utility | undefined {
+export function nextToRead(bills: Bill[], month: string, only?: Utility): Utility | undefined {
   const used = new Set(bills.map((b) => b.utility))
-  if (used.size === 0) return 'electricity'
+  if (used.size === 0) return only ?? 'electricity'
   return (['electricity', 'water'] as const).find((u) => used.has(u) && !bills.some((b) => b.utility === u && b.month === month))
 }
 
@@ -169,8 +172,8 @@ export function removeHome(data: Data, id: number): Data {
 
 /** The first missing reading of the month. Looks at the home on the screen first. */
 export function nextReading(data: Data, month: string): { home: number; utility: Utility } | undefined {
-  for (const { id, bills } of [currentHome(data), ...(data.otherHomes ?? [])]) {
-    const utility = nextToRead(bills, month)
+  for (const { id, bills, only } of [currentHome(data), ...(data.otherHomes ?? [])]) {
+    const utility = nextToRead(bills, month, only)
     if (utility) return { home: id, utility }
   }
 }

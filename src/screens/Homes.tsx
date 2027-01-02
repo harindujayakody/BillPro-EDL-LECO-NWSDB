@@ -1,14 +1,16 @@
 import { ChevronRight } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { useApp } from '../context'
-import { addHome, editHome, type HomeRecord, homesOf, removeHome, utilities } from '../model'
+import { addHome, editHome, type HomeRecord, homesOf, removeHome, type Utility, utilitiesOf } from '../model'
 import { type SheetState, useSheet } from '../nav'
-import { Field, Sheet, TopBar } from '../parts'
+import { Field, HomeIcon, Segments, Sheet, TopBar } from '../parts'
 
-/** Edits a home, or adds one when `home` is missing. */
-function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
+/** Edits an account, or adds one when `home` is missing. */
+export function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
   const { data, update, t } = useApp()
   const [typed, setTyped] = useState(home ? home.name || t('myHome') : '')
+  const [kind, setKind] = useState<Utility | 'both'>(home ? (home.only ?? 'both') : 'electricity')
+  const only = kind === 'both' ? undefined : kind
   const [numbers, setNumbers] = useState(home?.numbers ?? {})
   const [holder, setHolder] = useState(home?.holder ?? '')
   const [checked, setChecked] = useState(false)
@@ -35,12 +37,25 @@ function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
     if (!name) return
     // Undefined removes a number or name that was cleared.
     const number = (text = '') => text.trim() || undefined
-    const edit = { name, holder: number(holder), numbers: { electricity: number(numbers.electricity), water: number(numbers.water) } }
+    const kept = Object.fromEntries(utilitiesOf({ only }).map((u) => [u, number(numbers[u])]))
+    const edit = { name, only, holder: number(holder), numbers: kept }
     sheet.hide(() => update((d) => (home ? editHome(d, home.id, edit) : addHome(d, edit))))
   }
   return (
     <Sheet sheet={sheet} title={t(home ? 'editHome' : 'addHome')}>
       <form className="stack" onSubmit={submit} noValidate>
+        {!home && (
+          <Segments
+            legend={t('accountFor')}
+            options={[
+              { value: 'electricity', label: t('electricity') },
+              { value: 'water', label: t('water') },
+              { value: 'both', label: t('bothUtilities') },
+            ]}
+            value={kind}
+            onPick={setKind}
+          />
+        )}
         <Field
           label={t('homeName')}
           className="box"
@@ -50,7 +65,7 @@ function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
           onChange={(e) => setTyped(e.target.value)}
           error={checked && !name ? t('errName') : undefined}
         />
-        {utilities.map((u) => (
+        {utilitiesOf({ only }).map((u) => (
           <Field
             key={u}
             label={t('accountNumber', { utility: t(u) })}
@@ -98,7 +113,13 @@ export function Homes() {
         {homesOf(data).map((home) => (
           <li key={home.id}>
             <button type="button" onClick={() => open(home)}>
-              <strong>{home.name || t('myHome')}</strong>
+              <b className={`badge ${home.only ?? 'electricity'}`}>
+                <HomeIcon only={home.only} />
+              </b>
+              <span>
+                <strong>{home.name || t('myHome')}</strong>
+                <small>{t(home.only ?? 'bothUtilities')}</small>
+              </span>
               <ChevronRight aria-hidden />
             </button>
           </li>

@@ -155,7 +155,8 @@ export function App() {
     )
   }
 
-  const utility = of === 'water' ? 'water' : 'electricity'
+  // shortcut: a web link to the other utility opens the one this account has. Look for an account that has it if people miss it.
+  const utility = data.home?.only ?? (of === 'water' ? 'water' : 'electricity')
   const bill = data.bills.find((b) => b.utility === utility && b.month === month)
   const inner =
     screen === 'calc' ? (

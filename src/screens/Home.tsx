@@ -1,11 +1,12 @@
-import { Bell, ChevronRight, Droplet, House, Plus, Zap } from 'lucide-react'
+import { Bell, ChevronRight, Droplet, Plus, Zap } from 'lucide-react'
 import { type PointerEvent, useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
-import { type Bill, curve, lastSixMonths, money, readingDue, ticks, unitOf, units, utilities, type Utility } from '../model'
-import { go, openTab, swap } from '../nav'
-import { Amount, BillRows, HomePicker, MainTitle } from '../parts'
+import { type Bill, curve, lastSixMonths, money, readingDue, ticks, unitOf, units, type Utility, utilitiesOf } from '../model'
+import { go, openTab, swap, useSheet } from '../nav'
+import { Amount, BillRows, HomeIcon, HomePicker, MainTitle } from '../parts'
+import { HomeSheet } from './Homes'
 
 const billOf = (bills: Bill[], utility: Utility, month: string) => bills.find((b) => b.utility === utility && b.month === month)
 
@@ -29,7 +30,8 @@ function Scene() {
 
 /** The units of one utility for each month. Tap a month or slide over the chart to choose it. */
 function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPick: (month: string) => void }) {
-  const { t, language } = useApp()
+  const { data, t, language } = useApp()
+  const shown = utilitiesOf(data.home)
   const [utility, setUtility] = useState<Utility>(() => (bills.some((b) => b.utility === 'electricity') ? 'electricity' : 'water'))
   // Long enough for the eye to reach the chart. On a cold start the splash also has to uncover it first.
   const [wait, setWait] = useState(() => (document.getElementById('splash') ? 600 : 300))
@@ -123,8 +125,8 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
         </div>
       </div>
       {known.length === 1 && <p className="note">{t('oneMonth')}</p>}
-      <div className="switcher">
-        {utilities.map((u) => {
+      {shown.length > 1 && <div className="switcher">
+        {shown.map((u) => {
           const Icon = u === 'water' ? Droplet : Zap
           return (
             <button key={u} type="button" className={`line-${u}`} aria-pressed={u === utility} onClick={() => choose(u)}>
@@ -138,7 +140,7 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
             </button>
           )
         })}
-      </div>
+      </div>}
     </section>
   )
 }
@@ -168,7 +170,7 @@ function HomeName() {
   if (data.otherHomes?.length) return <HomePicker />
   return (
     <button type="button" className="box selector picker" onClick={() => go('homes')}>
-      <House aria-hidden />
+      <HomeIcon only={data.home?.only} />
       <span>{data.home?.name || t('myHome')}</span>
       <ChevronRight aria-hidden />
     </button>
@@ -179,7 +181,7 @@ function HomeName() {
 function AccountDetails() {
   const { data, t } = useApp()
   const { holder, numbers = {} } = data.home ?? {}
-  const known = utilities.filter((u) => numbers[u])
+  const known = utilitiesOf(data.home).filter((u) => numbers[u])
   if (!holder && known.length === 0) return null
   return (
     <div className="account">
@@ -196,12 +198,14 @@ function AccountDetails() {
 function Overview() {
   const { data, t, language } = useApp()
   const { bills } = data
+  const shown = utilitiesOf(data.home)
+  const sheet = useSheet()
   const [picked, setPicked] = useState<string>()
   // A bill can be deleted or added while its month is chosen.
   const month = bills.some((b) => b.month === picked) ? picked : bills[0]?.month
   const chosen = bills.filter((b) => b.month === month)
   const open = () => {
-    if (!month) go('calc/electricity')
+    if (!month) go(`calc/${shown[0]}`)
     else if (chosen.length > 1) swap('history')
     else go(`bill/${chosen[0].utility}/${month}`)
   }
@@ -211,22 +215,28 @@ function Overview() {
         <Scene />
         <div className="total-top">
           <HomeName />
-          {month && (
-            <span className="details" aria-hidden>
-              {t('billDetails')}
-              <ChevronRight />
-            </span>
-          )}
+          <button type="button" className="add-account" onClick={sheet.show}>
+            {t('addHome')}
+            <Plus aria-hidden />
+          </button>
         </div>
         <AccountDetails />
         <button type="button" className="total-open" onClick={open}>
-          <span className="hint">{month ? t('estimatedTotal', { month: dateName(month, language) }) : t('noReadings')}</span>
+          <span className="total-head">
+            <span className="hint">{month ? t('estimatedTotal', { month: dateName(month, language) }) : t('noReadings')}</span>
+            {month && (
+              <span className="details" aria-hidden>
+                {t('billDetails')}
+                <ChevronRight />
+              </span>
+            )}
+          </span>
           <Amount value={month ? lastSixMonths(bills).find((m) => m.month === month)?.total : 0} />
-          {chosen.length < 2 && <span>{t(!month ? 'addFirst' : chosen[0].utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>}
+          {(!month || (chosen.length < 2 && shown.length > 1)) && <span>{t(!month ? 'addFirst' : chosen[0].utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>}
           {month && <Change bills={bills} month={month} />}
         </button>
         <div className="utilities" role="group" aria-label={t('addReading')}>
-          {utilities.map((utility) => (
+          {shown.map((utility) => (
             <button
               key={utility}
               type="button"
@@ -241,6 +251,7 @@ function Overview() {
         </div>
       </div>
       {month && <Usage bills={bills} picked={month} onPick={setPicked} />}
+      {sheet.open && <HomeSheet sheet={sheet} />}
     </>
   )
 }

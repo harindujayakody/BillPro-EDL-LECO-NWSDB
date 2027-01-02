@@ -5,7 +5,7 @@ import { useApp } from '../context'
 import { dateName } from '../i18n'
 import { type Bill, money, monthOf, monthsBetween, parseNumber, putBill, readingBefore, unitOf, units as unitText, type Utility } from '../model'
 import { back, useSheet } from '../nav'
-import { Amount, BlockWatch, Charges, Field, Selector, Sheet, TopBar, useHomeName } from '../parts'
+import { Amount, BlockWatch, Charges, Field, HomePicker, Segments, Selector, Sheet, TopBar, useHomeName } from '../parts'
 import { track } from '../reports'
 import { estimate, tariffOn, tariffsFor } from '../tariff'
 
@@ -104,17 +104,16 @@ export function Calculator({ utility, bill }: { utility: Utility; bill?: Bill })
           <Amount value={result?.total} />
           <span>{result ? <span className="num">{unitText(result.units)} {unitOf[utility]}</span> : t('enterReading')}</span>
         </output>
-        <fieldset className="segments">
-          <legend className="label">{t('enterBy')}</legend>
-          <div>
-            {(['readings', 'units'] as const).map((m) => (
-              <label key={m}>
-                <input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m)} />
-                <span>{t(m === 'readings' ? 'readings' : 'unitsMode')}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        {!bill && <HomePicker utility={utility} />}
+        <Segments
+          legend={t('enterBy')}
+          options={[
+            { value: 'readings', label: t('readings') },
+            { value: 'units', label: t('unitsMode') },
+          ]}
+          value={mode}
+          onPick={setMode}
+        />
 
         {mode === 'readings' ? (
           <>
