@@ -33,8 +33,8 @@ function Scene() {
 function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPick: (month: string) => void }) {
   const { t, language } = useApp()
   const [utility, setUtility] = useState<Utility>(() => (bills.some((b) => b.utility === 'electricity') ? 'electricity' : 'water'))
-  // On a cold start the line waits until the splash has uncovered it.
-  const [wait] = useState(() => (document.getElementById('splash') ? 240 : 0))
+  // Long enough for the eye to reach the chart. On a cold start the splash also has to uncover it first.
+  const [wait, setWait] = useState(() => (document.getElementById('splash') ? 600 : 300))
   const months = lastSixMonths(bills)
   const at = months.findIndex((m) => m.month === picked)
   const values = months.map((m) => billOf(bills, utility, m.month)?.units)
@@ -49,6 +49,10 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
     const { left, width } = e.currentTarget.getBoundingClientRect()
     const under = months[Math.floor(((e.clientX - left) / width) * months.length)]
     if (under?.total !== undefined && under.month !== picked) onPick(under.month)
+  }
+  const choose = (next: Utility) => {
+    setUtility(next)
+    setWait(100)
   }
   const used = (value: number | undefined) => `${value === undefined ? '–' : units(value)} ${unitOf[utility]}`
   return (
@@ -77,24 +81,27 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
               <hr key={month} className="upright" style={{ left: `${((i + 0.5) / months.length) * 100}%` }} />
             ))}
             {known.length === 0 && <p>{t('noReadings')}</p>}
-            <svg key={utility} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ animationDelay: `${wait}ms` }}>
-              <linearGradient id="under" x2="0" y2="1">
-                <stop stopColor="currentColor" stopOpacity="0.28" />
-                <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-              </linearGradient>
-              <path d={area} fill="url(#under)" />
-              <path d={line} className="line" />
-            </svg>
-            {values.map(
-              (value, i) =>
-                value !== undefined && (
-                  <i
-                    key={months[i].month}
-                    className={i === at ? 'dot picked' : 'dot'}
-                    style={{ left: `${((i + 0.5) / months.length) * 100}%`, top: top(value) }}
-                  />
-                ),
-            )}
+            {/* The key draws it again when the utility changes. */}
+            <div key={utility} className="drawing" style={{ animationDelay: `${wait}ms` }}>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <linearGradient id="under" x2="0" y2="1">
+                  <stop stopColor="currentColor" stopOpacity="0.28" />
+                  <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+                </linearGradient>
+                <path d={area} fill="url(#under)" />
+                <path d={line} className="line" />
+              </svg>
+              {values.map(
+                (value, i) =>
+                  value !== undefined && (
+                    <i
+                      key={months[i].month}
+                      className={i === at ? 'dot picked' : 'dot'}
+                      style={{ left: `${((i + 0.5) / months.length) * 100}%`, top: top(value) }}
+                    />
+                  ),
+              )}
+            </div>
           </div>
           {months.map(({ month, total }, i) => {
             const name = shortMonth(month, language)
@@ -122,7 +129,7 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
         {utilities.map((u) => {
           const Icon = u === 'water' ? Droplet : Zap
           return (
-            <button key={u} type="button" className={`line-${u}`} aria-pressed={u === utility} onClick={() => setUtility(u)}>
+            <button key={u} type="button" className={`line-${u}`} aria-pressed={u === utility} onClick={() => choose(u)}>
               <b className={`badge ${u}`}>
                 <Icon aria-hidden />
               </b>
