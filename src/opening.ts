@@ -31,7 +31,7 @@ export function playOpening() {
     const edges = [card.top, innerWidth - card.right, innerHeight - card.bottom, card.left].map((v) => `${v}px`)
     play(
       splash,
-      [{ clipPath: 'inset(0 round 0)' }, { clipPath: `inset(${edges.join(' ')} round 18px)` }],
+      [{ clipPath: 'inset(0 round 0)' }, { clipPath: `inset(${edges.join(' ')} round 22px)` }],
       420,
     )
     play(splash.firstElementChild, fade, 120)

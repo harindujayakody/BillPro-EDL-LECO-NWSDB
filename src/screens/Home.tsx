@@ -1,5 +1,5 @@
-import { Droplet, Plus, Zap } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronRight, Droplet, Plus, Zap } from 'lucide-react'
+import { type CSSProperties, useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
@@ -7,7 +7,7 @@ import { type Bill, lastSixMonths, money, unitOf, units, type Utility } from '..
 import { go, swap } from '../nav'
 import { Amount, BillRows, HomePicker, MainTitle } from '../parts'
 
-/** One bar a month from zero. Tap a bar to see its amount. */
+/** One bar a month from zero. Tap a bar to see its amount, and its electricity and water in their colours. */
 function Months({ bills }: { bills: Bill[] }) {
   const { t, language } = useApp()
   const [picked, setPicked] = useState(bills[0].month)
@@ -34,6 +34,12 @@ function Months({ bills }: { bills: Bill[] }) {
             </span>
           )
         }
+        const electricity = bills.find((b) => b.month === month && b.utility === 'electricity')?.estimate.total ?? 0
+        const bar = {
+          height: `${(total / highest) * 100}%`,
+          animationDelay: `${wait + i * 30}ms`,
+          '--electricity': `${(electricity / total) * 100}%`,
+        } as CSSProperties
         return (
           <button
             key={month}
@@ -44,7 +50,7 @@ function Months({ bills }: { bills: Bill[] }) {
             onClick={() => setPicked(month)}
           >
             <span className="column">
-              <i style={{ height: `${(total / highest) * 100}%`, animationDelay: `${wait + i * 30}ms` }} />
+              <i style={bar} />
             </span>
             {name}
           </button>
@@ -82,17 +88,19 @@ function UtilityCard({ utility }: { utility: Utility }) {
         <Icon aria-hidden />
         {t(utility)}
       </span>
-      {latest && (
+      {latest ? (
         <>
-          <span className="amount-md num">{money(latest.estimate.total)}</span>
+          <Amount value={latest.estimate.total} small />
           <span className="num">
             {units(latest.units)} {unitOf[utility]}
           </span>
         </>
+      ) : (
+        <span>{t('noReadings')}</span>
       )}
       <span className="add">
         <Plus aria-hidden />
-        {t('addReading')}
+        <span>{t('addReading')}</span>
       </span>
     </button>
   )
@@ -135,6 +143,7 @@ export function Home() {
             <h2>{t('recent')}</h2>
             <button type="button" className="text-button" onClick={() => swap('history')}>
               {t('seeAll')}
+              <ChevronRight aria-hidden />
             </button>
           </div>
           <BillRows bills={data.bills.slice(0, 3)} />

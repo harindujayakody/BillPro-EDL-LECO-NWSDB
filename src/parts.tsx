@@ -13,7 +13,7 @@ import {
   X,
   Zap,
 } from 'lucide-react'
-import { type ComponentProps, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { type ComponentProps, Fragment, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
 import { type Bill, digits, homesOf, money, readingDue, switchHome, unitOf, units as unitText, type Utility } from './model'
@@ -24,17 +24,23 @@ import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from '.
 const arrived = new Set<string>()
 
 /** `arrive` names an amount that fades in the first time it is seen after the app opens. */
-export function Amount({ value, arrive }: { value: number | undefined; arrive?: string }) {
+export function Amount({ value, arrive, small }: { value: number | undefined; arrive?: string; small?: boolean }) {
   const [first] = useState(() => arrive !== undefined && !arrived.has(arrive))
   useEffect(() => {
     if (arrive) arrived.add(arrive)
   }, [arrive])
   const text = value === undefined ? '–' : digits(value)
-  const size = text.length <= 6 ? '' : text.length <= 8 ? ' amount-long' : ' amount-longest'
+  const size = small ? 'amount-md' : text.length <= 6 ? 'amount' : text.length <= 8 ? 'amount amount-long' : 'amount amount-longest'
   return (
-    <span className={`amount num${size}${first ? ' arrive' : ''}`}>
+    <span className={`num ${size}${first ? ' arrive' : ''}`}>
       <span className="rs">Rs.</span>
-      {text}
+      {/* A comma in Geist Mono is as wide as a digit, which splits a large number in two. */}
+      {text.split(',').map((part, i) => (
+        <Fragment key={i}>
+          {i > 0 && <span className="comma">,</span>}
+          {part}
+        </Fragment>
+      ))}
     </span>
   )
 }
@@ -124,9 +130,10 @@ export function Options<V extends string>(props: { options: Option<V>[]; value: 
   )
 }
 
-/** The only selector in the app. Native select and date popups are not used. */
+/** The only selector in the app. Native select and date popups are not used. An icon replaces the label on the screen. */
 export function Selector<V extends string>(props: {
   label: string
+  icon?: ReactNode
   options: Option<V>[]
   value: V
   onPick: (value: V) => void
@@ -136,17 +143,18 @@ export function Selector<V extends string>(props: {
   const picked = props.options.find((o) => o.value === props.value)
   return (
     <div className="field">
-      <span className="label" id={`${id}-label`}>
+      <span className={props.icon ? 'unseen' : 'label'} id={`${id}-label`}>
         {props.label}
       </span>
       <button
         type="button"
-        className="box selector"
+        className={props.icon ? 'box selector picker' : 'box selector'}
         id={id}
         aria-haspopup="dialog"
         aria-labelledby={`${id}-label ${id}`}
         onClick={sheet.show}
       >
+        {props.icon}
         <span lang={picked?.lang}>{picked?.label}</span>
         <ChevronDown aria-hidden />
       </button>
@@ -171,6 +179,7 @@ export function HomePicker() {
   return (
     <Selector
       label={t('house')}
+      icon={<House aria-hidden />}
       options={homes.map((h) => ({ value: String(h.id), label: h.name || t('myHome') }))}
       value={String(data.home?.id)}
       onPick={(id) => update((d) => switchHome(d, Number(id)))}

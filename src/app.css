@@ -215,6 +215,10 @@ svg {
   white-space: nowrap;
 }
 
+.comma {
+  margin-inline: -0.14em;
+}
+
 .amount-long {
   font-size: min(2.75rem, 13.5vw);
 }
@@ -230,12 +234,15 @@ svg {
 }
 
 .amount-md {
-  font-size: min(1.5rem, 6.2vw);
+  font-size: min(1.5rem, 13vw);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.05em;
-  word-spacing: -0.25em;
+  letter-spacing: -0.04em;
   white-space: nowrap;
+}
+
+.amount-md .rs {
+  font-size: 0.6em;
 }
 
 /* Home */
@@ -251,7 +258,8 @@ svg {
 }
 
 .total {
-  background: var(--graphite);
+  background: var(--graphite) var(--shade);
+  box-shadow: var(--float);
   color: var(--surface);
 }
 
@@ -355,18 +363,29 @@ svg {
   border-bottom: 1px solid var(--chart-quiet);
 }
 
+.column i,
+.column::before {
+  grid-area: 1 / 1;
+  width: 28px;
+  border-radius: 6px 6px 0 0;
+}
+
+/* The full height of the chart, so a month without a bill still has its place. */
+.column::before {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  content: '';
+}
+
 .column i {
-  width: 24px;
   min-height: 3px;
-  border-radius: 4px 4px 0 0;
   background: var(--chart-quiet);
   transform-origin: bottom;
-  transition: background-color var(--t-fast) var(--ease);
   animation: grow var(--t-icon) var(--ease) backwards;
 }
 
 [aria-pressed='true'] .column i {
-  background: var(--surface);
+  background: linear-gradient(to top, var(--amber) var(--electricity), var(--water) 0);
 }
 
 @keyframes grow {
@@ -384,15 +403,26 @@ svg {
 }
 
 .page .utility {
-  display: grid;
+  display: flex;
   flex: 1 1 8.5rem;
+  flex-direction: column;
+  /* Android's web view does not stretch the parts of a button by itself. */
+  align-items: stretch;
   max-width: 100%;
-  align-content: space-between;
   gap: var(--space-xs);
-  min-height: 148px;
-  padding: var(--space-lg);
+  min-height: 176px;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
   border-radius: var(--radius-card);
+  box-shadow: var(--lift);
   text-align: left;
+}
+
+.utility > :not(.add) {
+  margin-inline: 6px;
+}
+
+.utility > :nth-last-child(2) {
+  margin-bottom: var(--space-sm);
 }
 
 .utility-name {
@@ -400,16 +430,30 @@ svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: auto;
   font-weight: 700;
 }
 
 .add {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-xs);
-  margin-top: var(--space-sm);
+  min-height: 44px;
+  margin-top: auto;
+  padding: var(--space-xs);
+  border-radius: var(--radius-control);
+  background: var(--graphite);
+  color: var(--surface);
   font-weight: 700;
+}
+
+.water .add {
+  background: var(--surface);
+  color: var(--water);
+}
+
+.add span {
+  min-width: 0;
 }
 
 .add svg {
@@ -418,7 +462,7 @@ svg {
 }
 
 .electricity {
-  background: var(--amber);
+  background: var(--amber) var(--shade);
   color: var(--graphite);
 }
 
@@ -427,7 +471,7 @@ svg {
 }
 
 .water {
-  background: var(--water);
+  background: var(--water) var(--shade);
   color: var(--surface);
 }
 
@@ -454,11 +498,24 @@ svg {
   text-underline-offset: 4px;
 }
 
+.section-head .text-button {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--secondary);
+  text-decoration: none;
+}
+
+.section-head svg {
+  width: 20px;
+  height: 20px;
+}
+
 .rows {
   overflow: hidden;
-  border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--lift);
 }
 
 .rows li + li {
@@ -466,14 +523,21 @@ svg {
 }
 
 .rows button {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xs) var(--space-sm);
   width: 100%;
-  min-height: 72px;
-  padding: var(--space-md) var(--space-sm) var(--space-md) var(--space-lg);
+  min-height: 76px;
+  padding: var(--space-md) 36px var(--space-md) 14px;
   text-align: left;
+}
+
+/* Outside the flow, so it never drops to a line of its own. */
+.rows button > svg {
+  position: absolute;
+  right: 10px;
 }
 
 .rows button:focus-visible {
@@ -500,9 +564,9 @@ svg {
 .badge {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
 }
 
 .badge.electricity {
@@ -580,6 +644,23 @@ input.box {
   font-size: var(--text-heading);
   font-weight: 700;
   text-align: left;
+}
+
+/* The home on the screen. Its icon stands for the label, which screen readers still say. */
+.picker {
+  min-height: 56px;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--lift);
+}
+
+.picker span {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker svg:last-child {
+  color: var(--secondary);
 }
 
 /* A home can have any name, also one long word. */
@@ -731,6 +812,7 @@ input.box {
   justify-content: center;
   gap: var(--space-sm);
   background: var(--graphite);
+  box-shadow: var(--lift);
   color: var(--surface);
 }
 
@@ -765,9 +847,10 @@ input.box {
 .page .watch {
   gap: var(--space-md);
   padding: var(--space-lg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--surface);
   border-radius: var(--radius-card);
   background: var(--surface);
+  box-shadow: var(--lift);
 }
 
 .page .watch.near {
@@ -1077,7 +1160,21 @@ input.box {
   margin-inline: auto;
   border-radius: var(--radius-sheet);
   background: var(--graphite);
-  box-shadow: 0 8px 24px rgba(21, 23, 25, 0.2);
+  box-shadow: var(--float);
+}
+
+/* The page fades out behind the bar. A page with a fixed button covers that area itself. */
+@media screen {
+  .page:not(:has(.action))::after {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: calc(var(--bar, 0px) + 12px);
+    background: linear-gradient(to top, var(--canvas) 40%, rgba(243, 244, 246, 0));
+    content: '';
+    pointer-events: none;
+  }
 }
 
 .tabbar button {
@@ -1227,7 +1324,7 @@ input.box {
   border-radius: var(--radius-card);
   background: var(--graphite);
   color: var(--surface);
-  box-shadow: 0 8px 24px rgba(21, 23, 25, 0.2);
+  box-shadow: var(--float);
   animation: arrive var(--t-move) var(--ease) backwards;
 }
 
