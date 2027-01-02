@@ -1,51 +1,79 @@
-import { Droplet, Plus, Zap } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronRight, Droplet, Plus, Zap } from 'lucide-react'
+import { type PointerEvent, useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
-import { type Bill, lastSixMonths, money, unitOf, units, type Utility } from '../model'
+import { type Bill, curve, lastSixMonths, money, unitOf, units, type Utility } from '../model'
 import { go, swap } from '../nav'
 import { Amount, BillRows, HomePicker, MainTitle } from '../parts'
 
-/** One bar a month from zero. Tap a bar to see its amount. */
-function Months({ bills }: { bills: Bill[] }) {
+const utilities = ['electricity', 'water'] as const
+
+const totalOf = (bills: Bill[], utility: Utility, month: string) =>
+  bills.find((b) => b.utility === utility && b.month === month)?.estimate.total
+
+/** One line for each utility, from zero. Tap a month or slide over the chart to choose it. */
+function Trend({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPick: (month: string) => void }) {
   const { t, language } = useApp()
-  const [picked, setPicked] = useState(bills[0].month)
-  // On a cold start the bars wait until the splash has uncovered the card.
+  // On a cold start the lines wait until the splash has uncovered them.
   const [wait] = useState(() => (document.getElementById('splash') ? 240 : 0))
   const months = lastSixMonths(bills)
-  const highest = Math.max(...months.map((m) => m.total ?? 0))
   const at = months.findIndex((m) => m.month === picked)
-  const amount = months[at]?.total
-  // Over its bar, but never past either edge of the chart.
-  const share = `${at * 20}%`
+  const lines = utilities.map((utility) => ({ utility, values: months.map((m) => totalOf(bills, utility, m.month)) }))
+  const highest = Math.max(...lines.flatMap((l) => l.values.map((v) => v ?? 0)), 1)
+  const slide = (e: PointerEvent<HTMLElement>) => {
+    if (!e.buttons) return
+    const { left, width } = e.currentTarget.getBoundingClientRect()
+    const under = months[Math.floor(((e.clientX - left) / width) * months.length)]
+    if (under?.total !== undefined && under.month !== picked) onPick(under.month)
+  }
   return (
-    <div className="months" role="group" aria-label={t('recent')}>
-      <p key={picked} className="picked num" aria-hidden style={{ left: share, transform: `translateX(-${share})` }}>
-        {amount !== undefined && money(amount)}
-      </p>
-      {months.map(({ month, total }, i) => {
-        const name = shortMonth(month, language)
-        if (total === undefined) {
+    <div className="trend" role="group" aria-label={t('recent')} onPointerDown={slide} onPointerMove={slide}>
+      <span className="beam" aria-hidden style={{ transform: `translateX(${at * 100}%)` }} />
+      <div className="plot" aria-hidden>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ animationDelay: `${wait}ms` }}>
+          {lines.map(({ utility, values }) => {
+            const { line, area } = curve(values, highest)
+            return (
+              <g key={utility} className={`line-${utility}`}>
+                <linearGradient id={`under-${utility}`} x2="0" y2="1">
+                  <stop stopColor="currentColor" stopOpacity="0.3" />
+                  <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+                </linearGradient>
+                <path d={area} fill={`url(#under-${utility})`} />
+                <path d={line} className="line" />
+              </g>
+            )
+          })}
+        </svg>
+        {lines.map(({ utility, values }) => {
+          const value = values[at]
           return (
-            <span key={month} className="month" aria-hidden>
-              <span className="column" />
-              {name}
-            </span>
+            value !== undefined && (
+              <i
+                key={utility}
+                className={`dot line-${utility}`}
+                style={{ left: `${((at + 0.5) / months.length) * 100}%`, top: `${100 - (value / highest) * 100}%` }}
+              />
+            )
           )
-        }
-        return (
+        })}
+      </div>
+      {months.map(({ month, total }) => {
+        const name = shortMonth(month, language)
+        return total === undefined ? (
+          <span key={month} className="month" aria-hidden>
+            {name}
+          </span>
+        ) : (
           <button
             key={month}
             type="button"
             className="month"
             aria-pressed={month === picked}
             aria-label={`${dateName(month, language)}, ${money(total)}`}
-            onClick={() => setPicked(month)}
+            onClick={() => onPick(month)}
           >
-            <span className="column">
-              <i style={{ height: `${(total / highest) * 100}%`, animationDelay: `${wait + i * 30}ms` }} />
-            </span>
             {name}
           </button>
         )
@@ -55,11 +83,13 @@ function Months({ bills }: { bills: Bill[] }) {
 }
 
 /** Against the month just before, in words. Nothing unless both months have bills for the same utilities. */
-function Change({ bills }: { bills: Bill[] }) {
+function Change({ bills, month }: { bills: Bill[]; month: string }) {
   const { t } = useApp()
-  const [before, now] = lastSixMonths(bills).slice(-2)
-  const utilities = (month: string) => bills.filter((b) => b.month === month).map((b) => b.utility).join()
-  if (before.total === undefined || now.total === undefined || utilities(before.month) !== utilities(now.month)) return null
+  const months = lastSixMonths(bills)
+  const at = months.findIndex((m) => m.month === month)
+  const [before, now] = [months[at - 1], months[at]]
+  const saved = (month: string) => bills.filter((b) => b.month === month).map((b) => b.utility).join()
+  if (before?.total === undefined || now.total === undefined || saved(before.month) !== saved(now.month)) return null
   const change = Math.round((now.total - before.total) * 100) / 100
   if (change === 0) return <span className="hint">{t('changeNone')}</span>
   const amount = money(Math.abs(change))
@@ -71,10 +101,11 @@ function Change({ bills }: { bills: Bill[] }) {
   )
 }
 
-/** The newest bill of one utility. The whole card opens its calculator. */
-function UtilityCard({ utility }: { utility: Utility }) {
+/** One utility in the chosen month. The whole card opens its calculator. */
+function UtilityCard({ utility, month }: { utility: Utility; month?: string }) {
   const { data, t } = useApp()
-  const latest = data.bills.find((b) => b.utility === utility)
+  const saved = data.bills.filter((b) => b.utility === utility)
+  const bill = saved.find((b) => b.month === month)
   const Icon = utility === 'water' ? Droplet : Zap
   return (
     <button type="button" className={`utility ${utility}`} onClick={() => go(`calc/${utility}`)}>
@@ -82,59 +113,74 @@ function UtilityCard({ utility }: { utility: Utility }) {
         <Icon aria-hidden />
         {t(utility)}
       </span>
-      {latest && (
+      {saved.length > 0 ? (
         <>
-          <span className="amount-md num">{money(latest.estimate.total)}</span>
+          <Amount value={bill?.estimate.total} small />
           <span className="num">
-            {units(latest.units)} {unitOf[utility]}
+            {bill ? units(bill.units) : '–'} {unitOf[utility]}
           </span>
         </>
+      ) : (
+        <span>{t('noReadings')}</span>
       )}
       <span className="add">
         <Plus aria-hidden />
-        {t('addReading')}
+        <span>{t('addReading')}</span>
       </span>
     </button>
   )
 }
 
-export function Home() {
+function Overview() {
   const { data, t, language } = useApp()
-  const latest = data.bills[0]
-  const newest = data.bills.filter((b) => b.month === latest.month)
+  const { bills } = data
+  const [picked, setPicked] = useState<string>()
+  // A bill can be deleted or added while its month is chosen.
+  const month = bills.some((b) => b.month === picked) ? picked : bills[0]?.month
+  const chosen = bills.filter((b) => b.month === month)
   const open = () => {
-    if (!latest) go('calc/electricity')
-    else if (newest.length > 1) swap('history')
-    else go(`bill/${latest.utility}/${latest.month}`)
+    if (!month) go('calc/electricity')
+    else if (chosen.length > 1) swap('history')
+    else go(`bill/${chosen[0].utility}/${month}`)
   }
   return (
+    <>
+      <div className="total tall">
+        <button type="button" className="total-open" onClick={open}>
+          <span className="hint">{month ? t('estimatedTotal', { month: dateName(month, language) }) : t('noReadings')}</span>
+          <Amount value={month ? lastSixMonths(bills).find((m) => m.month === month)?.total : 0} />
+          {chosen.length < 2 && <span>{t(!month ? 'addFirst' : chosen[0].utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>}
+          {month && <Change bills={bills} month={month} />}
+        </button>
+        {month && <Trend bills={bills} picked={month} onPick={setPicked} />}
+      </div>
+      <div className="utilities">
+        {utilities.map((utility) => (
+          <UtilityCard key={utility} utility={utility} month={month} />
+        ))}
+      </div>
+    </>
+  )
+}
+
+export function Home() {
+  const { data, t } = useApp()
+  return (
     <main className="page">
-      <MainTitle>
+      <MainTitle end={<HomePicker />}>
         <span className="brand">
           <img src={icon} alt="" />
           BillPro
         </span>
       </MainTitle>
-      <HomePicker />
-      <div className="total">
-        <button type="button" className="total-open" onClick={open}>
-          <span>{latest ? t('estimatedTotal', { month: dateName(latest.month, language) }) : t('noReadings')}</span>
-          <Amount value={latest ? lastSixMonths(data.bills).at(-1)!.total : 0} />
-          <span className="hint">{!latest ? t('addFirst') : newest.length > 1 ? t('bothUtilities') : t(latest.utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>
-          {latest && <Change bills={data.bills} />}
-        </button>
-        {latest && <Months key={data.home?.id} bills={data.bills} />}
-      </div>
-      <div className="utilities">
-        <UtilityCard utility="electricity" />
-        <UtilityCard utility="water" />
-      </div>
-      {latest && (
+      <Overview key={data.home?.id} />
+      {data.bills.length > 0 && (
         <section>
           <div className="section-head">
             <h2>{t('recent')}</h2>
             <button type="button" className="text-button" onClick={() => swap('history')}>
               {t('seeAll')}
+              <ChevronRight aria-hidden />
             </button>
           </div>
           <BillRows bills={data.bills.slice(0, 3)} />

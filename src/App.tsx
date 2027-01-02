@@ -119,7 +119,9 @@ export function App() {
   if (data === 'failed') {
     return (
       <main className="page">
-        <h1>{t('loadFailed')}</h1>
+        <header className="topbar plain">
+          <h1>{t('loadFailed')}</h1>
+        </header>
         <p>{t('loadFailedBody')}</p>
         <div className="stack">
           <button type="button" className="primary" onClick={load}>

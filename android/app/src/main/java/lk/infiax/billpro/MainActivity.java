@@ -1,16 +1,20 @@
 package lk.infiax.billpro;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.splashscreen.SplashScreenViewProvider;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
 
@@ -20,6 +24,7 @@ public class MainActivity extends BridgeActivity {
     private static final long SPLASH_LIMIT_MS = 4000;
 
     private boolean pagePainted = false;
+    private boolean splashClosed = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +53,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PrintPagePlugin.class);
         super.onCreate(savedInstanceState);
         getBridge().getWebView().addJavascriptInterface(this, "AndroidSplash");
-        // The app is always light, so the bar icons stay dark when the phone uses a dark theme.
+        // Dark bar icons until main.tsx makes the ones in the status bar light, for the dark header.
         SystemBarStyle light = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
         EdgeToEdge.enable(this, light, light);
     }
@@ -60,9 +65,37 @@ public class MainActivity extends BridgeActivity {
     @JavascriptInterface
     public void closing() {
         runOnUiThread(() -> {
-            if (getWindow().getDecorView().getBackground() instanceof ColorDrawable background) {
-                background.setColor(getColor(R.color.canvas));
-            }
+            splashClosed = true;
+            lightenWindow();
+            paintStatusBar();
         });
+    }
+
+    private void lightenWindow() {
+        if (getWindow().getDecorView().getBackground() instanceof ColorDrawable background) {
+            background.setColor(getColor(R.color.canvas));
+        }
+    }
+
+    /** Capacitor puts the splash colour back after a theme change or rotation. This runs after it. */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (splashClosed) getWindow().getDecorView().post(this::lightenWindow);
+    }
+
+    /** The colour of the page's header, also where the page does not reach behind the status bar. */
+    private void paintStatusBar() {
+        View decor = getWindow().getDecorView();
+        ColorDrawable strip = new ColorDrawable(getColor(R.color.graphite));
+        Runnable fit = () -> {
+            WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(decor);
+            if (insets == null) return;
+            strip.setBounds(0, 0, decor.getWidth(), insets.getInsets(WindowInsetsCompat.Type.statusBars()).top);
+            decor.invalidate();
+        };
+        decor.getOverlay().add(strip);
+        decor.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> fit.run());
+        fit.run();
     }
 }

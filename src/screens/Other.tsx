@@ -23,7 +23,9 @@ export function ChooseLanguage({ onDone }: { onDone: (language: Language) => voi
   const t = translator(language)
   return (
     <main className="page choose" lang={language}>
-      <h1>{t('chooseLanguage')}</h1>
+      <header className="topbar plain">
+        <h1>{t('chooseLanguage')}</h1>
+      </header>
       <Options options={languages} value={language} onPick={setLanguage} />
       <div className="action">
         <button type="button" className="primary" onClick={() => onDone(language)}>
@@ -88,8 +90,7 @@ export function HistoryScreen() {
   }
   return (
     <main className="page">
-      <MainTitle>{t('history')}</MainTitle>
-      <HomePicker />
+      <MainTitle end={<HomePicker />}>{t('history')}</MainTitle>
       {data.bills.length > 0 ? (
         <>
           <BillRows bills={data.bills} />

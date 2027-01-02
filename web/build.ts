@@ -71,7 +71,7 @@ const page = (title: string, body: (l: Language) => string) => `<!doctype html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${escape(own.en.promise)}">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#f3f4f6">
 <title>${escape(title)}</title>
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/style.css">

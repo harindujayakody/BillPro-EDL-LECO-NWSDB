@@ -1,10 +1,11 @@
 ---
 name: BillPro
-description: Graphite, bold edition. Big numbers, solid colour, quiet motion.
+description: Graphite, bold edition. Big numbers, deep colour, quiet motion.
 colors:
   graphite: "#151719"
+  graphite-soft: "#22262B"
   ink: "#17181B"
-  canvas: "#FAFAFA"
+  canvas: "#F3F4F6"
   surface: "#FFFFFF"
   border: "#E3E4E8"
   field-border: "#858A94"
@@ -15,6 +16,7 @@ colors:
   amber-tint: "#FFF0CC"
   amber-ink: "#8F5200"
   water: "#2464CF"
+  water-bright: "#6BA4FF"
   water-tint: "#E3EFFF"
   mint: "#5CE3AD"
   peach: "#FFBD97"
@@ -29,10 +31,10 @@ typography:
     letterSpacing: "-0.04em"
   amount-md:
     fontFamily: "Geist Mono Variable, ui-monospace, monospace"
-    fontSize: "1.75rem"
+    fontSize: "1.5rem"
     fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.03em"
+    lineHeight: 1.2
+    letterSpacing: "-0.04em"
   number:
     fontFamily: "Geist Mono Variable, ui-monospace, monospace"
     fontSize: "1rem"
@@ -40,8 +42,8 @@ typography:
     lineHeight: 1.4
   title:
     fontFamily: "Geist Variable, Noto Serif Sinhala Variable, Noto Serif Tamil Variable, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 800
+    fontSize: "1.25rem"
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   heading:
@@ -61,7 +63,7 @@ typography:
     lineHeight: 1.4
 rounded:
   control: "12px"
-  card: "18px"
+  card: "22px"
   sheet: "24px"
 spacing:
   xs: "4px"
@@ -76,11 +78,11 @@ components:
     typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "56px"
-  summary-card:
+  header:
     backgroundColor: "{colors.graphite}"
     textColor: "{colors.surface}"
-    rounded: "{rounded.card}"
-    padding: "18px"
+    typography: "{typography.title}"
+    height: "64px"
   utility-electricity:
     backgroundColor: "{colors.amber}"
     textColor: "{colors.graphite}"
@@ -122,13 +124,13 @@ The [brand guide](brand-kits/BRAND.md) covers the name, mark, voice and number f
 
 You can read a meter from a metre away because it shows one number. BillPro works the same way: each screen has one large number in Geist Mono, and everything around it stays plain.
 
-The bold look comes from size, weight and solid colour, without gradients, glass, glow or decoration.
+The bold look comes from size, weight and deep colour. Cards have weak shading and soft shadows, so they look like objects. There is no glass, glow or decoration.
 
 **Key characteristics**
 
 - One dominant number per screen
-- Three solid blocks on Home: graphite total, amber electricity, blue water
-- Everything below them is plain white and flat
+- One dark header on every page. On Home it runs straight into the total.
+- Amber and blue cards over its lower edge, then plain white on a light grey page
 - Motion explains where things went, then stops
 
 **What changed from the first brand kit**
@@ -138,10 +140,12 @@ The bold look comes from size, weight and solid colour, without gradients, glass
 | Inter | Geist, Geist Mono, Noto Serif Sinhala | Owner's choice |
 | 32–33 px total | 56 px total | Bold direction |
 | White utility cards with sparklines | Solid amber and blue cards with the amount | Bold direction |
-| Hamburger drawer with blur | Drawer without blur, dragged by finger | Owner asked for a drawer. Blur is slow in a WebView. |
+| Hamburger drawer with blur | Drawer without blur, on every page, dragged by finger | Owner asked for it. Blur is slow in a WebView. |
+| Total card with six bars | Line chart in the dark header | Owner asked for a line chart that takes less space |
 | Amber text `#B66A00` | `#8F5200` | The old pair was 3.7:1, below the 4.5:1 minimum |
 | Input outline `#E3E4E8` | `#858A94` | The old outline was 1.3:1, hard to see in sunlight |
 | Plain white tab bar | Floating graphite bar with a sliding marker and animated icons | Owner asked for a richer bar |
+| Flat cards | Weak shading and soft shadows | Owner asked for a richer, sleeker look |
 | 49 px buttons | 56 px | One-handed use at the meter |
 
 ## Colors
@@ -150,12 +154,12 @@ Near-black and near-white carry the app. Colour names a utility or a direction o
 
 ### Primary
 
-- **Graphite** (#151719): splash, total card, primary buttons, active tab.
+- **Graphite** (#151719): splash, header, total, primary buttons, active tab. The total fades to **Graphite soft** (#22262B) at the bottom.
 
 ### Secondary
 
 - **Meter Amber** (#E1991B): electricity. Always with graphite text, never white.
-- **Main Blue** (#2464CF): water. Always with white text.
+- **Main Blue** (#2464CF): water. Always with white text. On graphite the chart line is **Bright blue** (#6BA4FF), which is easier to see.
 
 ### Tertiary
 
@@ -166,7 +170,7 @@ Near-black and near-white carry the app. Colour names a utility or a direction o
 
 ### Neutral
 
-- **Canvas** (#FAFAFA), **Surface** (#FFFFFF), **Ink** (#17181B), **Secondary** (#666B74)
+- **Canvas** (#F3F4F6), **Surface** (#FFFFFF), **Ink** (#17181B), **Secondary** (#666B74)
 - **Border** (#E3E4E8): dividers and card outlines. **Field border** (#858A94): inputs.
 - **Amber tint / ink** and **Water tint** with Main Blue: small utility badges in lists.
 
@@ -185,9 +189,9 @@ All four are open source (OFL 1.1) and bundled, so the app never loads a font fr
 ### Hierarchy
 
 - **Amount** (Geist Mono 700, 56 px): the screen's main number
-- **Amount medium** (Geist Mono 700, 28 px): utility cards, reading inputs
+- **Amount medium** (Geist Mono 700, 24 px): utility cards. Reading inputs use 28 px.
 - **Number** (Geist Mono 600, 16 px): rows, tables, dates
-- **Title** (Geist 800, 24 px): screen titles
+- **Title** (Geist 700, 20 px): in the header. On a small screen it stops growing at 8% of the width, because the header stays in view.
 - **Heading** (Geist 700, 18 px): sections
 - **Body** (Geist 500, 16 px): text and buttons
 - **Label** (Geist 600, 14 px): field labels, hints, tabs. Nothing goes smaller than 12 px.
@@ -196,7 +200,9 @@ All four are open source (OFL 1.1) and bundled, so the app never loads a font fr
 
 **The Mono Number Rule.** Every digit the user reads as data is Geist Mono: money, units, days, months, readings. Digits inside a sentence stay in the sentence's font.
 
-**The Small Rs. Rule.** In large amounts, "Rs." is Geist 600 at 20 px on the same baseline. The digits stand out.
+**The Small Rs. Rule.** In large amounts, "Rs." is Geist 600 at 20 px on the same baseline, and smaller on the utility cards. The digits stand out.
+
+**The Tight Comma Rule.** In large amounts the comma is pulled in, because in Geist Mono it is as wide as a digit and splits the number in two.
 
 **The Sinhala Room Rule.** Sinhala and Tamil use line height 1.6 and zero letter spacing. Titles drop to weight 700 and may wrap to two lines. Never cut text off with "…".
 
@@ -210,7 +216,7 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 - 18 px side padding, 12 px between cards, 28 px between sections.
 - Draw edge to edge, and pad for the status bar, gesture bar and keyboard.
 - The main action sits at the bottom, within thumb reach, above the bottom bar, or above the keyboard when it is open.
-- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. With more than one home, the home selector is at the top of Home and History. A menu button opens the sidebar.
+- Four tabs in a floating bottom bar: **Home, History, Reminders, Settings**. With more than one home, the home selector is in the header of Home and History. Every page has a menu button for the sidebar: on the left of a main page, and on the right of an inner page, where Back is on the left.
 - Scrolling content ends 24 px above the bar, so the bar never covers the last row.
 
 ### Screens
@@ -226,34 +232,44 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 | Homes | None | Add a home. Tap one to rename or delete it. |
 | About, Privacy, Terms | None | None |
 
-**First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the graphite card reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
+**First run:** One screen asks for the language: English, සිංහල or தமிழ், each in its own script, with the phone's language preselected if it is one of the three. Home then opens with the total reading "Rs. 0" and "Add your first reading". There are no welcome slides. The language can be changed in Settings.
 
 ## Elevation & Depth
 
-Flat. Depth comes from solid colour against near-white. Only three things float, and only they have a shadow:
+White cards on a light grey page, with soft shadows in three strengths:
 
-- **Bottom bar:** `0 8px 24px rgba(21, 23, 25, 0.20)`
-- **Bottom sheet:** `0 -8px 32px rgba(21, 23, 25, 0.16)`, over a 40% graphite backdrop
-- **Sidebar:** `8px 0 32px rgba(21, 23, 25, 0.16)`, over the same backdrop
+- **Lift** (`--lift`): white cards, rows, the home selector, utility cards, primary buttons
+- **Float** (`--float`): the bottom bar and notices
+- **Over the page:** the bottom sheet `0 -8px 32px rgba(21, 23, 25, 0.16)` and the sidebar `8px 0 32px rgba(21, 23, 25, 0.16)`, over a 40% graphite backdrop
+
+**The Weak Shade Rule.** Amber and blue cards get 8% white at the top left and 7% black at the bottom right (`--shade`). Text sits on it, so it must stay weak. Buttons, the bar and white cards stay one colour.
+
+The page fades out behind the bottom bar, so rows do not show around it.
 
 ## Shapes
 
-- 18 px cards, 12 px buttons and inputs, 24 px on the bottom bar and the top of sheets
+- 22 px cards, 28 px under the total, 12 px buttons and inputs, 24 px on the bottom bar and the top of sheets
 - No pills, except the switch control
 - Lucide icons, 2 px stroke, 24 px, always with a text label. Only the menu, Back and close buttons may stand alone, and each has a name for screen readers.
 - Icons are always outlined, including the selected tab. Filling a Lucide icon spoils its shape.
 
 ## Components
 
-### Total card
+### Header
 
-Graphite. Month label, the amount at 56 px, then the change from the month before in words: mint with ▼ for a decrease, peach with ▲ for an increase. If one utility is missing for the month, also show "Electricity only" or "Water only".
+Graphite on every page, 64 px tall, up behind the status bar, with light status icons. It stays at the top while the page scrolls. It holds the menu or Back button, the title, and the home selector or menu button.
 
-**Six months:** one bar a month up to the newest bill, always from zero, 24 px wide with 4 px top corners. The newest is white, the others `#737982`. Short month names sit below. Tapping a bar turns it white and shows its amount in a row above the bars, over the chosen one. A month with no bill is a gap with its name. Tapping anywhere else opens the newest bill, or History when that month has both utilities. The change is left out when the two months do not have the same utilities. Bars grow from the base in 320 ms, 30 ms apart, each time Home opens. Screen readers hear each month and amount.
+### Total
+
+Grows out of the header on Home, with 28 px lower corners. Month label, the amount at 56 px, then the change from the month before in words: mint with ▼ for a decrease, peach with ▲ for an increase. If one utility is missing for the month, it says "Electricity only" or "Water only". The change is left out when the two months do not have the same utilities. Reminders uses the same shape for the day.
+
+**Six months:** a line chart, 104 px tall, always from zero, for the six months up to the newest bill. Electricity is amber and water is bright blue, each 3 px with a weak fill below it. The lines are smooth but never go past a point. A month with no bill has no point, and the line continues to the next one. With one bill there is only a dot.
+
+Tapping a month or sliding along the chart chooses it. A light column moves there, and the month label, total, change and both utility cards all show that month. Tapping the total opens that bill, or History when the month has both utilities. The lines draw from the left in 700 ms each time Home opens. Screen readers hear each month and amount.
 
 ### Utility cards
 
-Two equal columns. Each card grows into its calculator header in the same colour. Each has an icon and name at the top, the amount at 28 px, then the units. The whole card is the button. Empty state: "Add reading".
+Two equal columns over the lower edge of the total, showing the chosen month. Each card grows into its calculator header in the same colour. Each has an icon and name at the top, the amount at 24 px, then the units, and "Add reading" in a graphite or white block at the bottom. The whole card is the button. Empty state: "No readings yet". The cards stack when a word or amount does not fit.
 
 ### Bottom bar
 
@@ -282,7 +298,7 @@ When it cannot be turned on, one line in the error colour below says why and wha
 
 ### Notice
 
-For a push message that arrives while the app is open. A graphite card at the top, 18 px corners, with the title, text, a close button, and Open when the message has a link. It stays until closed.
+For a push message that arrives while the app is open. A graphite card at the top, 22 px corners, with the title, text, a close button, and Open when the message has a link. It stays until closed.
 
 ### Block watch
 
@@ -308,11 +324,13 @@ The figures come from the tariff engine, never from fixed text.
 
 ### Selectors
 
-Every selector (language, home, month, dates, reminder day) is a themed field that opens the bottom sheet. Never use the default Android or browser popup. Options are at least 48 px tall. The selected one has a check mark and weight 700. Long Sinhala and Tamil options wrap.
+Every selector (language, home, month, dates, reminder day) is a themed field that opens the bottom sheet. Never use the default Android or browser popup. Options are at least 48 px tall. The selected one has a check mark and weight 700. The home selector is a small field in the header with a house icon in place of its label, which screen readers still say. Long Sinhala and Tamil options wrap.
 
 ### Sidebar
 
-Opens from the left by the menu button or a drag that starts just inside the screen edge, because Android uses the edge itself for Back. It follows the finger, can be reversed mid-way, and settles open or closed by distance and speed: a flick decides, otherwise the nearer side. The drag starts within 72 px of the left side of a main page. Holds Settings, About, Privacy and Terms. Closes by drag, backdrop, button or Android Back.
+On every page. Its graphite top is the same size as the header, with the logo in the same place as on Home, so the two line up as it slides in. Below are Home, History, Reminders and Settings, then Homes, About, Privacy and Terms. The page on screen is marked. From an inner page, a link takes that page's place, so Back leads to the tab.
+
+Opens by the menu button or a drag that starts just inside the left edge, because Android uses the edge itself for Back. It follows the finger, can be reversed mid-way, and settles open or closed by distance and speed: a flick decides, otherwise the nearer side. The drag starts within 72 px of the left side, except on the chart, which has its own. Closes by drag, backdrop, button or Android Back.
 
 ### Share card
 
@@ -346,12 +364,12 @@ Motion shows where something came from or went. It is never decoration, and nobo
 
 No bounce, parallax, particles or looping. Only the bottom bar icons may turn, and only once.
 
-### App opening: the splash becomes the bill card
+### App opening: the splash becomes the total
 
 1. **System splash.** `#0D0F12` background with the receipt mark from the brand kit in the centre. No text, tagline or spinner.
 2. **Handover, 0 ms.** The app's first frame is the same dark screen with the mark in the same place and size, so the switch is invisible.
-3. **Close to card, 0–420 ms.** The graphite screen contracts into the total card on Home. The mark fades in the first 120 ms.
-4. **Number in, 240–480 ms.** The amount fades in on the card and rises 8 px. It does not count up. The bars grow from 240 ms and may finish after the opening.
+3. **Close to card, 0–420 ms.** The graphite screen closes up from the bottom into the header and total on Home. The mark fades in the first 120 ms.
+4. **Number in, 240–480 ms.** The amount fades in and rises 8 px. It does not count up. The chart lines draw from 240 ms and finish after the opening.
 5. **Cards in, 280–480 ms.** Amber, then blue 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
 6. **Bar in, 280–480 ms.** The bottom bar rises 16 px and fades in.
 
@@ -378,7 +396,8 @@ Android notes:
 | Open a screen | New screen fades in and moves 24 px from the right, 240 ms |
 | Go back | The reverse, 160 ms |
 | Switch tab | The new page fades in, 160 ms. In the bar, the white block slides to the new tab in 240 ms while the icon plays its motion once. |
-| Open an inner screen | The bottom bar stays still |
+| Open an inner screen | The header and bottom bar stay still |
+| Choose a month | The light column and points move there, 160 ms. The amounts change at once. |
 | Open the sidebar | Follows the finger. By button, slides in 240 ms and out 160 ms. |
 | Open a sheet | Rises from the bottom 240 ms, leaves in 160 ms |
 | Utility card to calculator | The card's colour expands into the calculator header, 240 ms |
@@ -393,7 +412,7 @@ When the phone asks for less motion, every movement becomes a 120 ms fade, inclu
 
 ### Building it
 
-Use CSS and the browser's View Transitions. No animation library. Where View Transitions are missing, screens change instantly. Animate only `transform`, `opacity` and the opening's `clip-path`. Use the standard Lucide icons in the bar and move them or their parts with CSS, with no Lottie files.
+Use CSS and the browser's View Transitions. No animation library. Where View Transitions are missing, screens change instantly. Animate `transform` and `opacity`, plus `clip-path` for the opening and the chart lines, and the place of small marks such as chart points. Use the standard Lucide icons in the bar and move them or their parts with CSS, with no Lottie files.
 
 ## Do's and Don'ts
 
@@ -407,7 +426,7 @@ Use CSS and the browser's View Transitions. No animation library. Where View Tra
 
 ### Don't
 
-- **Don't** use gradients, glass, glow or blur.
+- **Don't** use glass, glow, blur or any gradient except the weak shading of the cards, total and chart, and the fade behind the bar.
 - **Don't** put white text on amber. It is 2.4:1.
 - **Don't** use red for a high bill.
 - **Don't** hold the splash to show the brand.
