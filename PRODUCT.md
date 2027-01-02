@@ -19,11 +19,11 @@ An earlier Expo prototype, `brand-kits/BillPro-Graphite.html`, is kept for refer
 ## Users
 
 - **Primary:** someone in a Sri Lankan household who wants to know the electricity or water bill before it arrives. They are often at the meter with a phone in one hand.
-- **Secondary (assumed):** landlords and owners of more than one home or meter. They are the likeliest buyers of Pro.
+- **Secondary (assumed):** landlords and people who look after more than one home, meter or account. They are the likeliest buyers of Pro.
 
 ## Product Purpose
 
-Turn a meter reading into a clear cost estimate, show how the charge is made up, and keep a monthly history.
+Turn a meter reading into a clear cost estimate, show how the charge is made up, and keep a monthly history of usage and payments.
 
 Success means people come back every month to enter the next reading, and their estimates match the real bill.
 
@@ -56,19 +56,21 @@ A reading in the middle of the month can warn someone in time to act. This featu
 2. Water estimate from readings or units
 3. Charge breakdown: each block, plus the fixed or service charge
 4. Block watch for electricity
-5. Saved readings, monthly history, and actual bill against estimate
+5. Saved readings, a chart of six months of usage, monthly history, and actual bill against estimate
 6. Monthly reminder to read the meter
 7. English, Sinhala and Tamil, chosen on first launch and changeable in Settings
 8. Works offline, with no sign-up
 9. Push notifications for news such as tariff changes
 10. Share a bill as a picture card, by WhatsApp or any other app
 11. About, Privacy and Terms pages, and links that open the app
+12. Payment record: the amount paid for each bill, and what is left for the month and for the whole account
+13. Optional account numbers and the name on the bill
 
 ### Version 1.0, Pro (one-time purchase)
 
 Both are built and open to everyone until the purchase exists.
 
-- More than one home
+- More than one account, for electricity, water or both
 - PDF export of history and estimates
 
 Both calculators stay free.
@@ -76,23 +78,26 @@ Both calculators stay free.
 ### Not in version 1.0
 
 - Bill payment, utility login or fetching official bills
-- Accounts, cloud sync or our own server
+- Sign-in, cloud sync or our own server
 - Business, industrial, hotel or time-of-use tariffs
 - Ads
 - iOS
-- **Utility account numbers.** The prototype stores them, but nothing in the app uses them. Leaving them out avoids holding private identifiers.
 
 ### Data rules
 
-- One record per home, utility and bill month. Saving over an existing month asks first.
-- Correcting a reading keeps the actual bill amount already entered.
+- An account takes electricity, water or both. An electricity account never gets a water reading, or the other way round.
+- One record per account, utility and bill month. Saving over an existing month asks first.
+- Correcting a reading keeps the actual bill and payment already entered.
+- What is left to pay is the actual bill, or the estimate when there is none, less the amount paid. It is never below zero, and paying too much for one bill does not lower another.
 - Reject blanks, negative use and non-numeric input. Zero use is valid.
 - Every saved estimate keeps the tariff version that produced it, so old records do not change when rates do.
-- Readings, bills and home names stay on the phone, unless the user shares a bill card. Firebase receives only usage events, crash reports and the token needed for push notifications. Analytics is on by default, with a switch in Settings to turn it off.
+- Readings, bills, payments, account names, account numbers and the name on the bill stay on the phone. A shared bill picture never has the account number or a name. The PDF has the account's own name when there is more than one, and no account number. Firebase receives only usage events, crash reports and the token needed for push notifications. Analytics is on by default, with a switch in Settings to turn it off.
 
 ### Terminology
 
 - "Estimate", never "your bill" for a calculated amount
+- "Account" means one utility account or home in the app. There is no sign-in.
+- "Left to pay" is always the user's own record
 - Currency: `Rs. 4,850` or `Rs. 950.50`
 - Units: `120 kWh` and `15 m³`
 
@@ -116,7 +121,7 @@ Both calculators stay free.
 - Identity: the Maroon edition, with the receipt, bolt and water drop mark. See the [brand guide](brand-kits/BRAND.md).
 - Fonts (owner's choice): Geist for English, Geist Mono for numbers, Noto Serif Sinhala for Sinhala.
 - Direction (owner's choice): modern and bold, with restrained motion.
-- Voice: short and direct. Never imply a debt, a payment or a guaranteed saving.
+- Voice: short and direct. Never imply a debt to BillPro, a payment through it, or a guaranteed saving.
 - Never use the logos, seals or emblems of EDL, CEB, LECO, NWSDB, PUCSL or the state.
 
 Required disclosure, in About and in the store listing:
@@ -132,7 +137,7 @@ Required disclosure, in About and in the store listing:
 ## Product Principles
 
 1. **Right before beautiful.** People stop trusting BillPro if an estimate misses the real bill.
-2. **First estimate before any setup.** Only the language choice comes first: no account, home name or permission prompt.
+2. **First estimate before any setup.** Only the language choice comes first: no sign-in, account name or permission prompt.
 3. **Warn while it still helps.** Tell people before they cross a limit, not after.
 4. **Show the working.** Every total opens into the rates, the effective date and the source.
 5. **Collect only what is needed.** Data the app never had cannot leak.

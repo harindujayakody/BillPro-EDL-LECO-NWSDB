@@ -3,7 +3,7 @@ import { registerPlugin } from '@capacitor/core'
 import { ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useApp } from '../context'
-import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
+import { aboutLines, dateName, languageNames, phoneLanguage, translator } from '../i18n'
 import { contact, legalUpdated, privacy, terms } from '../legal'
 import { type Bill, type Data, type Language, leftToPay, money, monthOf, reminderDates, unitOf, units, utilitiesOf } from '../model'
 import { go } from '../nav'
@@ -257,6 +257,12 @@ export function About() {
   return (
     <main className="page">
       <TopBar title={t('about')} />
+      <section>
+        <h2>{t('aboutWhat')}</h2>
+        {aboutLines.map((line) => (
+          <p key={line}>{t(line)}</p>
+        ))}
+      </section>
       <p>{t('disclosure')}</p>
       <section>
         <h2>{t('rates')}</h2>

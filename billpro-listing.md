@@ -4,7 +4,6 @@ Text and settings for the first release. Before publishing:
 
 - Remove the **BILLPRO PRO** section if the purchase is not in that build.
 - Have native speakers review the Sinhala and Tamil. Both are drafts.
-- Add the block warning and picture sharing to the Sinhala and Tamil. Only the English has them.
 
 ## English (default, en-GB)
 
@@ -39,18 +38,19 @@ TRACK YOUR USAGE
 • Save meter readings every month
 • Compare this month with earlier months
 • Enter your actual bill and compare it with the estimate
+• Note what you paid and see how much is left to pay
 • Set a reminder to read your meter
 • Share a bill as a picture
 
 PRIVATE AND SIMPLE
 • Works offline
-• No account or sign-up
-• No utility account number needed
+• No sign-up
+• Account number and name are optional
 • Your readings stay on your phone
 • English, Sinhala and Tamil
 
 BILLPRO PRO (one-time purchase)
-• Track more than one home or meter
+• Add more accounts, for electricity, water or both
 • Export your history and estimates as a PDF
 The bill calculators are free.
 
@@ -85,6 +85,7 @@ BillPro යනු ශ්‍රී ලංකාවේ නිවාස සඳහ�
 • මීටර කියවීම් හෝ ඒකක ගණන ඇතුළත් කරන්න
 • බිල්පත් කාලයේ දින ගණන තෝරන්න
 • ඒකක ගාස්තුව සහ ස්ථාවර ගාස්තුව වෙන වෙනම බලන්න
+• බිල ඉහළ යාමට පෙර ඉතිරි ඒකක ගණන දැනගන්න
 
 වතුර බිල
 • ඒකක ගණන අනුව ගෘහස්ථ වතුර බිල ඇස්තමේන්තු කරන්න
@@ -94,15 +95,17 @@ BillPro යනු ශ්‍රී ලංකාවේ නිවාස සඳහ�
 • සෑම මසකම මීටර කියවීම් සුරකින්න
 • පෙර මාස සමඟ සසඳන්න
 • සැබෑ බිල ඇස්තමේන්තුව සමඟ සසඳන්න
+• ගෙවූ මුදල සටහන් කර, තව ගෙවිය යුතු මුදල බලන්න
 • මීටරය කියවීමට මතක් කිරීමක් සකසන්න
+• බිල පින්තූරයක් ලෙස බෙදාගන්න
 
 සරලයි, පෞද්ගලිකයි
 • අන්තර්ජාලය නැතිව ක්‍රියා කරයි
-• ගිණුමක් අවශ්‍ය නැත
+• ලියාපදිංචි වීම අවශ්‍ය නැත
 • ඔබේ දත්ත ඔබේ දුරකථනයේම පවතී
 
 BILLPRO PRO (එක් වරක් පමණක් ගෙවීම)
-• නිවාස හෝ මීටර කිහිපයක් එකතු කරන්න
+• විදුලිය, ජලය හෝ දෙකම සඳහා තවත් ගිණුම් එක් කරන්න
 • ඉතිහාසය සහ ඇස්තමේන්තු PDF ලෙස ලබාගන්න
 බිල් ගණක නොමිලේ භාවිත කළ හැක.
 
@@ -136,6 +139,7 @@ BillPro இலங்கை வீடுகளுக்கான கட்டண�
 • மீட்டர் அளவீடுகள் அல்லது அலகுகளை உள்ளிடுங்கள்
 • கட்டணக் காலத்தின் நாட்களைத் தேர்ந்தெடுங்கள்
 • அலகுக் கட்டணம் மற்றும் நிலையான கட்டணத்தைத் தனித்தனியாகப் பாருங்கள்
+• கட்டணம் உயரும் முன் மீதமுள்ள அலகுகளை அறியுங்கள்
 
 நீர் கட்டணம்
 • அலகுகளின்படி வீட்டு நீர் கட்டணத்தை மதிப்பிடுங்கள்
@@ -145,15 +149,17 @@ BillPro இலங்கை வீடுகளுக்கான கட்டண�
 • ஒவ்வொரு மாதமும் மீட்டர் அளவீடுகளைச் சேமியுங்கள்
 • முந்தைய மாதங்களுடன் ஒப்பிடுங்கள்
 • உண்மையான கட்டணத்தை மதிப்பீட்டுடன் ஒப்பிடுங்கள்
+• செலுத்தியதைக் குறித்து, மீதித் தொகையைப் பாருங்கள்
 • மீட்டரைப் படிக்க நினைவூட்டல் அமைக்கவும்
+• கட்டணத்தைப் படமாகப் பகிருங்கள்
 
 எளிமையானது, தனிப்பட்டது
 • இணையம் இல்லாமல் செயல்படும்
-• கணக்கு தேவையில்லை
+• பதிவு தேவையில்லை
 • உங்கள் தரவு உங்கள் தொலைபேசியிலேயே இருக்கும்
 
 BILLPRO PRO (ஒருமுறை கட்டணம்)
-• பல வீடுகள் அல்லது மீட்டர்களைச் சேர்க்கவும்
+• மின்சாரம், நீர் அல்லது இரண்டுக்கும் மேலும் கணக்குகளைச் சேர்க்கவும்
 • வரலாறு மற்றும் மதிப்பீடுகளை PDF ஆகப் பெறுங்கள்
 கட்டணக் கணிப்பான்கள் இலவசம்.
 
@@ -173,14 +179,14 @@ BillPro ஒரு சுயாதீன செயலி. இது இலங்�
 | 2 | Previous and current reading entry | Just enter your meter readings | මීටර කියවීම් ඇතුළත් කරන්න | மீட்டர் அளவீடுகளை உள்ளிடுங்கள் |
 | 3 | Charge breakdown | See how it is calculated | ගණනය වූ ආකාරය බලන්න | கணக்கிட்ட விதத்தைப் பாருங்கள் |
 | 4 | Water result | Water bills too | වතුර බිලත් මෙතනම | நீர் கட்டணமும் இங்கே |
-| 5 | Monthly history chart | Compare every month | සෑම මාසයක්ම සසඳන්න | மாதந்தோறும் ஒப்பிடுங்கள் |
+| 5 | Monthly usage chart on Home | Compare every month | සෑම මාසයක්ම සසඳන්න | மாதந்தோறும் ஒப்பிடுங்கள் |
 | 6 | Tariff date and source screen | See the rate date and source | ගාස්තු දිනය සහ මූලාශ්‍රය | கட்டண தேதியும் ஆதாரமும் |
 
 Use real app screens.
 
 ## Graphics
 
-- Icon (512 x 512): `billpro-play-store-512.png` from the brand kit, a white receipt with a bolt and a water drop on graphite. No text, and no EDL, CEB, LECO, NWSDB or state emblem.
+- Icon (512 x 512): `billpro-play-store-512.png` from the brand kit, a white receipt with a bolt and a water drop on a dark tile. No text, and no EDL, CEB, LECO, NWSDB or state emblem.
 - Feature graphic (1024 x 500): phone showing screenshot 1, with the words "Know your bill before it arrives".
 
 ## Play Console settings
@@ -205,5 +211,5 @@ Google Play has no keyword field. Do not paste this list into the description.
 
 ## Version 1.0 release notes
 ```
-First release. Estimate electricity and water bills, save meter readings and compare your monthly use.
+First release. Estimate electricity and water bills, save meter readings, compare your monthly use and note what you paid.
 ```
