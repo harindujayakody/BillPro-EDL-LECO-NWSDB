@@ -1,84 +1,142 @@
-import { ChevronRight, Droplet, Plus, Zap } from 'lucide-react'
+import { Bell, ChevronRight, Droplet, House, Plus, Zap } from 'lucide-react'
 import { type PointerEvent, useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
-import { type Bill, curve, lastSixMonths, money, unitOf, units, type Utility } from '../model'
-import { go, swap } from '../nav'
+import { type Bill, curve, lastSixMonths, money, readingDue, ticks, unitOf, units, type Utility } from '../model'
+import { go, openTab, swap } from '../nav'
 import { Amount, BillRows, HomePicker, MainTitle } from '../parts'
 
 const utilities = ['electricity', 'water'] as const
 
-const totalOf = (bills: Bill[], utility: Utility, month: string) =>
-  bills.find((b) => b.utility === utility && b.month === month)?.estimate.total
+const billOf = (bills: Bill[], utility: Utility, month: string) => bills.find((b) => b.utility === utility && b.month === month)
 
-/** One line for each utility, from zero. Tap a month or slide over the chart to choose it. */
-function Trend({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPick: (month: string) => void }) {
+/** A pylon, its wires and water, drawn for BillPro. It must stay unlike any utility's logo or artwork. */
+function Scene() {
+  return (
+    <svg className="scene" viewBox="0 0 360 240" preserveAspectRatio="xMaxYMid slice" aria-hidden>
+      <g className="wires">
+        <path d="M-10 34Q150 104 282 76Q330 70 380 30M-10 62Q150 134 276 104Q330 96 380 62M-10 88Q160 148 340 104L380 92" />
+      </g>
+      <g className="pylon" transform="translate(38 0)">
+        <path d="M270 34L258 120 238 216M270 34L282 120 302 216M240 68H300M234 96H306M262 68L282 96M278 68L258 96M259 96L285 128M281 96L255 128M255 128H285M255 128L294 172M285 128L246 172M246 172H294M246 172L302 216M294 172L238 216M240 68L270 46 300 68M234 96L264 78M306 96L276 78" />
+        <path className="insulators" d="M244 68V76M296 68V76M238 96V104M302 96V104" />
+      </g>
+      <g className="waves">
+        <path d="M-10 206Q35 190 80 206T170 206T260 206T350 206T440 206M-10 222Q35 206 80 222T170 222T260 222T350 222T440 222M-10 238Q35 222 80 238T170 238T260 238T350 238T440 238" />
+      </g>
+      <g className="sparks">
+        <circle cx="214" cy="84" r="2.5" />
+        <circle cx="240" cy="110" r="2" />
+        <circle cx="352" cy="52" r="2.5" />
+        <circle cx="346" cy="88" r="2" />
+      </g>
+    </svg>
+  )
+}
+
+/** The units of one utility for each month. Tap a month or slide over the chart to choose it. */
+function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPick: (month: string) => void }) {
   const { t, language } = useApp()
-  // On a cold start the lines wait until the splash has uncovered them.
+  const [utility, setUtility] = useState<Utility>(() => (bills.some((b) => b.utility === 'electricity') ? 'electricity' : 'water'))
+  // On a cold start the line waits until the splash has uncovered it.
   const [wait] = useState(() => (document.getElementById('splash') ? 240 : 0))
   const months = lastSixMonths(bills)
   const at = months.findIndex((m) => m.month === picked)
-  const lines = utilities.map((utility) => ({ utility, values: months.map((m) => totalOf(bills, utility, m.month)) }))
-  const highest = Math.max(...lines.flatMap((l) => l.values.map((v) => v ?? 0)), 1)
+  const values = months.map((m) => billOf(bills, utility, m.month)?.units)
+  const known = values.filter((v) => v !== undefined)
+  const scale = known.length > 0 ? ticks(known) : []
+  const low = scale[0] ?? 0
+  const height = (scale.at(-1) ?? 1) - low
+  const { line, area } = curve(values.map((v) => (v === undefined ? v : v - low)), height)
+  const top = (value: number) => `${100 - ((value - low) / height) * 100}%`
   const slide = (e: PointerEvent<HTMLElement>) => {
     if (!e.buttons) return
     const { left, width } = e.currentTarget.getBoundingClientRect()
     const under = months[Math.floor(((e.clientX - left) / width) * months.length)]
     if (under?.total !== undefined && under.month !== picked) onPick(under.month)
   }
+  const used = (value: number | undefined) => `${value === undefined ? '–' : units(value)} ${unitOf[utility]}`
   return (
-    <div className="trend" role="group" aria-label={t('recent')} onPointerDown={slide} onPointerMove={slide}>
-      <span className="beam" aria-hidden style={{ transform: `translateX(${at * 100}%)` }} />
-      <div className="plot" aria-hidden>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ animationDelay: `${wait}ms` }}>
-          {lines.map(({ utility, values }) => {
-            const { line, area } = curve(values, highest)
-            return (
-              <g key={utility} className={`line-${utility}`}>
-                <linearGradient id={`under-${utility}`} x2="0" y2="1">
-                  <stop stopColor="currentColor" stopOpacity="0.3" />
-                  <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-                </linearGradient>
-                <path d={area} fill={`url(#under-${utility})`} />
-                <path d={line} className="line" />
-              </g>
+    <section className={`usage line-${utility}`}>
+      <div className="section-head">
+        <h2>{t('usage')}</h2>
+        <p className="pill">
+          {shortMonth(picked, language)} <strong className="num">{used(values[at])}</strong>
+        </p>
+      </div>
+      <div className="chart">
+        <div className="scale num" aria-hidden>
+          {scale.map((value) => (
+            <span key={value} style={{ top: top(value) }}>
+              {units(value)}
+            </span>
+          ))}
+        </div>
+        <div className="trend" role="group" aria-label={t('usage')} onPointerDown={slide} onPointerMove={slide}>
+          <span className="beam" aria-hidden style={{ transform: `translateX(${at * 100}%)` }} />
+          <div className="plot" aria-hidden>
+            {scale.map((value) => (
+              <hr key={value} style={{ top: top(value) }} />
+            ))}
+            {known.length === 0 && <p>{t('noReadings')}</p>}
+            <svg key={utility} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ animationDelay: `${wait}ms` }}>
+              <linearGradient id="under" x2="0" y2="1">
+                <stop stopColor="currentColor" stopOpacity="0.28" />
+                <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+              </linearGradient>
+              <path d={area} fill="url(#under)" />
+              <path d={line} className="line" />
+            </svg>
+            {values.map(
+              (value, i) =>
+                value !== undefined && (
+                  <i
+                    key={months[i].month}
+                    className={i === at ? 'dot picked' : 'dot'}
+                    style={{ left: `${((i + 0.5) / months.length) * 100}%`, top: top(value) }}
+                  />
+                ),
+            )}
+          </div>
+          {months.map(({ month, total }, i) => {
+            const name = shortMonth(month, language)
+            return total === undefined ? (
+              <span key={month} className="month" aria-hidden>
+                {name}
+              </span>
+            ) : (
+              <button
+                key={month}
+                type="button"
+                className="month"
+                aria-pressed={month === picked}
+                aria-label={`${dateName(month, language)}, ${used(values[i])}`}
+                onClick={() => onPick(month)}
+              >
+                {name}
+              </button>
             )
           })}
-        </svg>
-        {lines.map(({ utility, values }) => {
-          const value = values[at]
+        </div>
+      </div>
+      <div className="switcher">
+        {utilities.map((u) => {
+          const Icon = u === 'water' ? Droplet : Zap
           return (
-            value !== undefined && (
-              <i
-                key={utility}
-                className={`dot line-${utility}`}
-                style={{ left: `${((at + 0.5) / months.length) * 100}%`, top: `${100 - (value / highest) * 100}%` }}
-              />
-            )
+            <button key={u} type="button" className={`line-${u}`} aria-pressed={u === utility} onClick={() => setUtility(u)}>
+              <b className={`badge ${u}`}>
+                <Icon aria-hidden />
+              </b>
+              <span>
+                {t(u)}
+                <Amount value={billOf(bills, u, picked)?.estimate.total} small />
+              </span>
+            </button>
           )
         })}
       </div>
-      {months.map(({ month, total }) => {
-        const name = shortMonth(month, language)
-        return total === undefined ? (
-          <span key={month} className="month" aria-hidden>
-            {name}
-          </span>
-        ) : (
-          <button
-            key={month}
-            type="button"
-            className="month"
-            aria-pressed={month === picked}
-            aria-label={`${dateName(month, language)}, ${money(total)}`}
-            onClick={() => onPick(month)}
-          >
-            {name}
-          </button>
-        )
-      })}
-    </div>
+    </section>
   )
 }
 
@@ -101,32 +159,15 @@ function Change({ bills, month }: { bills: Bill[]; month: string }) {
   )
 }
 
-/** One utility in the chosen month. The whole card opens its calculator. */
-function UtilityCard({ utility, month }: { utility: Utility; month?: string }) {
+/** With one home, this leads to where more can be added. */
+function HomeName() {
   const { data, t } = useApp()
-  const saved = data.bills.filter((b) => b.utility === utility)
-  const bill = saved.find((b) => b.month === month)
-  const Icon = utility === 'water' ? Droplet : Zap
+  if (data.otherHomes?.length) return <HomePicker />
   return (
-    <button type="button" className={`utility ${utility}`} onClick={() => go(`calc/${utility}`)}>
-      <span className="utility-name">
-        <Icon aria-hidden />
-        {t(utility)}
-      </span>
-      {saved.length > 0 ? (
-        <>
-          <Amount value={bill?.estimate.total} small />
-          <span className="num">
-            {bill ? units(bill.units) : '–'} {unitOf[utility]}
-          </span>
-        </>
-      ) : (
-        <span>{t('noReadings')}</span>
-      )}
-      <span className="add">
-        <Plus aria-hidden />
-        <span>{t('addReading')}</span>
-      </span>
+    <button type="button" className="box selector picker" onClick={() => go('homes')}>
+      <House aria-hidden />
+      <span>{data.home?.name || t('myHome')}</span>
+      <ChevronRight aria-hidden />
     </button>
   )
 }
@@ -145,32 +186,69 @@ function Overview() {
   }
   return (
     <>
-      <div className="total tall">
+      <div className="total scenic">
+        <Scene />
+        <div className="total-top">
+          <HomeName />
+          {month && (
+            <span className="details" aria-hidden>
+              {t('billDetails')}
+              <ChevronRight />
+            </span>
+          )}
+        </div>
         <button type="button" className="total-open" onClick={open}>
           <span className="hint">{month ? t('estimatedTotal', { month: dateName(month, language) }) : t('noReadings')}</span>
           <Amount value={month ? lastSixMonths(bills).find((m) => m.month === month)?.total : 0} />
           {chosen.length < 2 && <span>{t(!month ? 'addFirst' : chosen[0].utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>}
           {month && <Change bills={bills} month={month} />}
         </button>
-        {month && <Trend bills={bills} picked={month} onPick={setPicked} />}
+        <div className="utilities" role="group" aria-label={t('addReading')}>
+          {utilities.map((utility) => (
+            <button
+              key={utility}
+              type="button"
+              className={`utility ${utility}`}
+              aria-label={`${t('addReading')}, ${t(utility)}`}
+              onClick={() => go(`calc/${utility}`)}
+            >
+              <Plus aria-hidden />
+              <span>{t(utility)}</span>
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="utilities">
-        {utilities.map((utility) => (
-          <UtilityCard key={utility} utility={utility} month={month} />
-        ))}
-      </div>
+      {month && <Usage bills={bills} picked={month} onPick={setPicked} />}
     </>
   )
 }
 
+const greeting = (hour: number) => (hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening')
+
 export function Home() {
   const { data, t } = useApp()
+  const now = new Date()
+  const due = readingDue(data, now)
   return (
     <main className="page">
-      <MainTitle end={<HomePicker />}>
+      <MainTitle
+        end={
+          <button
+            type="button"
+            className="icon-button bell"
+            aria-label={due ? `${t('reminders')}, ${t('readingDue')}` : t('reminders')}
+            onClick={() => openTab('reminders')}
+          >
+            <Bell aria-hidden />
+            {due && <span className="due" aria-hidden />}
+          </button>
+        }
+      >
         <span className="brand">
           <img src={icon} alt="" />
-          BillPro
+          <span>
+            BillPro <small>{t(greeting(now.getHours()))}</small>
+          </span>
         </span>
       </MainTitle>
       <Overview key={data.home?.id} />

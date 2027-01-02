@@ -53,7 +53,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PrintPagePlugin.class);
         super.onCreate(savedInstanceState);
         getBridge().getWebView().addJavascriptInterface(this, "AndroidSplash");
-        // Dark bar icons until main.tsx makes the ones in the status bar light, for the dark header.
+        // The app is always light, so the bar icons stay dark when the phone uses a dark theme.
         SystemBarStyle light = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
         EdgeToEdge.enable(this, light, light);
     }
@@ -87,7 +87,7 @@ public class MainActivity extends BridgeActivity {
     /** The colour of the page's header, also where the page does not reach behind the status bar. */
     private void paintStatusBar() {
         View decor = getWindow().getDecorView();
-        ColorDrawable strip = new ColorDrawable(getColor(R.color.graphite));
+        ColorDrawable strip = new ColorDrawable(getColor(R.color.surface));
         Runnable fit = () -> {
             WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(decor);
             if (insets == null) return;

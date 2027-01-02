@@ -28,7 +28,7 @@ The mark is a white receipt with an amber bolt and a blue water drop, on a dark 
 
 | Colour | Hex | Means |
 |---|---|---|
-| Graphite | `#151719` | BillPro itself: header, total, main buttons, bottom bar |
+| Graphite | `#151719` | BillPro itself: total card, main buttons, bottom bar |
 | Amber | `#E1991B` | Electricity |
 | Blue | `#2464CF` | Water |
 | Mint | `#5CE3AD` | A decrease, on graphite |

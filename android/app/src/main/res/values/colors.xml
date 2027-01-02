@@ -4,6 +4,8 @@
     <color name="splash">#0D0F12</color>
     <!-- The canvas colour in tokens.css. -->
     <color name="canvas">#f3f4f6</color>
+    <!-- The surface colour in tokens.css. -->
+    <color name="surface">#ffffff</color>
     <!-- The graphite colour in tokens.css. -->
     <color name="graphite">#151719</color>
 </resources>

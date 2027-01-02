@@ -87,7 +87,18 @@ export function lastSixMonths(bills: Bill[]): { month: string; total: number | u
     .reverse()
 }
 
-/** A smooth line through the months that have a value, on a 100 by 100 chart from zero. It never goes past a point. */
+/** Round numbers for the side of a chart, from just below the lowest value to just above the highest. */
+export function ticks(values: number[]): number[] {
+  const [low, high] = [Math.min(...values), Math.max(...values)]
+  const rough = Math.max((high - low || high) / 3, 1)
+  const size = 10 ** Math.floor(Math.log10(rough))
+  const step = [1, 2, 5, 10].map((n) => n * size).find((n) => n >= rough)!
+  const first = Math.floor(low / step)
+  const last = Math.max(Math.ceil(high / step), first + 1)
+  return Array.from({ length: last - first + 1 }, (_, i) => (first + i) * step)
+}
+
+/** A smooth line through the months that have a value, on a 100 by 100 chart from zero to `highest`. It never goes past a point. */
 export function curve(values: (number | undefined)[], highest: number): { line: string; area: string } {
   const points = values.flatMap((v, i) => (v === undefined ? [] : [{ x: ((i + 0.5) / values.length) * 100, y: 100 - (v / (highest || 1)) * 100 }]))
   if (points.length < 2) return { line: '', area: '' }

@@ -1,7 +1,6 @@
 /* Values come from DESIGN.md. tokens.test.ts fails if the colours drift apart. */
 :root {
   --graphite: #151719;
-  --graphite-soft: #22262b;
   --ink: #17181b;
   --canvas: #f3f4f6;
   --surface: #ffffff;
@@ -14,7 +13,6 @@
   --amber-tint: #fff0cc;
   --amber-ink: #8f5200;
   --water: #2464cf;
-  --water-bright: #6ba4ff;
   --water-tint: #e3efff;
   --mint: #5ce3ad;
   --peach: #ffbd97;
