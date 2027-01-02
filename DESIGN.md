@@ -1,16 +1,17 @@
 ---
 name: BillPro
-description: Graphite, bold edition. Big numbers, deep colour, quiet motion.
+description: Maroon edition. Big numbers, flat colour, quiet motion.
 colors:
-  graphite: "#151719"
+  maroon: "#7A1030"
+  maroon-tint: "#F8E9ED"
   ink: "#17181B"
   canvas: "#F3F4F6"
   surface: "#FFFFFF"
   border: "#E3E4E8"
   field-border: "#858A94"
   secondary: "#666B74"
-  on-graphite-secondary: "#A9AEB7"
-  chart-quiet: "#737982"
+  on-maroon-secondary: "#EFCFD8"
+  chart-quiet: "#B5788A"
   amber: "#E1991B"
   amber-tint: "#FFF0CC"
   amber-ink: "#8F5200"
@@ -71,7 +72,7 @@ spacing:
   xl: "28px"
 components:
   button-primary:
-    backgroundColor: "{colors.graphite}"
+    backgroundColor: "{colors.maroon}"
     textColor: "{colors.surface}"
     typography: "{typography.body}"
     rounded: "{rounded.control}"
@@ -82,23 +83,23 @@ components:
     typography: "{typography.title}"
     height: "64px"
   utility-electricity:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.graphite}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.maroon}"
     rounded: "{rounded.card}"
     padding: "18px"
   utility-water:
-    backgroundColor: "{colors.water}"
-    textColor: "{colors.surface}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.maroon}"
     rounded: "{rounded.card}"
     padding: "18px"
   bottom-bar:
-    backgroundColor: "{colors.graphite}"
-    textColor: "{colors.on-graphite-secondary}"
+    backgroundColor: "{colors.maroon}"
+    textColor: "{colors.on-maroon-secondary}"
     rounded: "{rounded.sheet}"
     height: "72px"
   bottom-bar-active:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.graphite}"
+    textColor: "{colors.maroon}"
     rounded: "{rounded.control}"
     width: "56px"
     height: "32px"
@@ -122,13 +123,13 @@ The [brand guide](brand-kits/BRAND.md) covers the name, mark, voice and number f
 
 You can read a meter from a metre away because it shows one number. BillPro works the same way: each screen has one large number in Geist Mono, and everything around it stays plain.
 
-The bold look comes from size, weight and deep colour. Cards have weak shading and soft shadows, so they look like objects. The card on Home has one drawing of its own. Nothing else is decorated.
+The bold look comes from size, weight and deep colour. Colours are flat. Cards have soft shadows, so they look like objects. The card on Home has one drawing of its own. Nothing else is decorated.
 
 **Key characteristics**
 
 - One dominant number per screen
 - A white header on every page
-- One rich dark card on Home, then white cards on a light grey page
+- One maroon card on Home, then white cards on a light grey page
 - Motion explains where things went, then stops
 
 **What changed from the first brand kit**
@@ -137,13 +138,14 @@ The bold look comes from size, weight and deep colour. Cards have weak shading a
 |---|---|---|
 | Inter | Geist, Geist Mono, Noto Serif Sinhala | Owner's choice |
 | 32–33 px total | 56 px total | Bold direction |
-| White utility cards with sparklines | Solid amber and blue buttons, and the amounts below the chart | Bold direction |
+| White utility cards with sparklines | White buttons on the maroon card, and the amounts below the chart | Bold direction |
 | Hamburger drawer with blur | Drawer without blur, on every page, dragged by finger | Owner asked for it. Blur is slow in a WebView. |
 | Total card with six bars | Picture card, then a white card with a usage line chart | Owner asked for the look of a modern account app |
 | Amber text `#B66A00` | `#8F5200` | The old pair was 3.7:1, below the 4.5:1 minimum |
 | Input outline `#E3E4E8` | `#858A94` | The old outline was 1.3:1, hard to see in sunlight |
-| Plain white tab bar | Floating graphite bar with a sliding marker and animated icons | Owner asked for a richer bar |
-| Flat cards | Weak shading and soft shadows | Owner asked for a richer, sleeker look |
+| Plain white tab bar | Floating maroon bar with a sliding marker and animated icons | Owner asked for a richer bar |
+| Graphite, amber and blue | Flat maroon, with blue kept for water in charts and badges | Owner asked for a maroon theme without shading |
+| Flat cards | Flat colour with soft shadows | Owner asked for a richer look, without shading |
 | 49 px buttons | 56 px | One-handed use at the meter |
 
 ## Colors
@@ -152,17 +154,17 @@ Near-black and near-white carry the app. Colour names a utility or a direction o
 
 ### Primary
 
-- **Graphite** (#151719): splash, total card, primary buttons, bottom bar.
+- **Maroon** (#7A1030): the one brand colour. Splash, total card, calculator header, primary buttons, bottom bar, links, focus outlines, and electricity in charts and badges. White text on it is 10.8:1.
 
 ### Secondary
 
-- **Meter Amber** (#E1991B): electricity. Always with graphite text, never white.
-- **Main Blue** (#2464CF): water. Always with white text.
+- **Amber** (#E1991B): warnings near a limit, the dot on the bell, and the "Estimate" tag on a shared card. Never with white text.
+- **Blue** (#2464CF): water in charts and badges only, so the two utilities are easy to tell apart.
 
 ### Tertiary
 
-- **Mint** (#5CE3AD): a decrease, on graphite only.
-- **Peach** (#FFBD97): an increase, on graphite only.
+- **Mint** (#5CE3AD): a decrease, on maroon only.
+- **Peach** (#FFBD97): an increase, on maroon only.
 - **Evergreen** (#097651): reserved for confirmations on white. Nothing uses it yet.
 - **Error** (#B3261E): invalid input, messages that something failed, and delete buttons. A high bill is not an error.
 
@@ -170,11 +172,11 @@ Near-black and near-white carry the app. Colour names a utility or a direction o
 
 - **Canvas** (#F3F4F6), **Surface** (#FFFFFF), **Ink** (#17181B), **Secondary** (#666B74)
 - **Border** (#E3E4E8): dividers and card outlines. **Field border** (#858A94): inputs.
-- **Amber tint / ink** and **Water tint** with Main Blue: small utility badges in lists.
+- **Maroon tint** (#F8E9ED) and **Water tint**: small utility badges, and the chosen utility below the chart. **Amber tint / ink**: the warning near a limit.
 
 ### Named Rules
 
-**The Utility Owns Its Colour Rule.** Amber means electricity and blue means water. Neither is used for anything else.
+**The One Maroon Rule.** Everything that belongs to BillPro is the same flat maroon. Blue appears only where water must stand apart from electricity, and always with its name or icon.
 
 **The Word Too Rule.** Every colour signal also has a word, icon or sign: "▲ Rs. 320 more", not just peach.
 
@@ -221,7 +223,7 @@ If an amount does not fit, step it down from 56 to 44 to 36 px. Never wrap or sh
 
 | Screen | Main number | Main action |
 |---|---|---|
-| Home | The chosen month's total | Amber and blue buttons to add a reading |
+| Home | The chosen month's total | Two white buttons to add a reading |
 | Calculator | The estimate, updating as you type | Save reading |
 | Bill details | That bill's estimate | Enter actual bill |
 | History | Each bill's amount | Open a bill, or save all as a PDF |
@@ -238,9 +240,9 @@ White cards on a light grey page, with soft shadows in three strengths:
 
 - **Lift** (`--lift`): white cards, rows, primary buttons
 - **Float** (`--float`): the total card, the bottom bar and notices
-- **Over the page:** the bottom sheet `0 -8px 32px rgba(21, 23, 25, 0.16)` and the sidebar `8px 0 32px rgba(21, 23, 25, 0.16)`, over a 40% graphite backdrop
+- **Over the page:** the bottom sheet `0 -8px 32px rgba(21, 23, 25, 0.16)` and the sidebar `8px 0 32px rgba(21, 23, 25, 0.16)`, over a 40% dark backdrop
 
-**The Weak Shade Rule.** Graphite, amber and blue cards get 8% white at the top left and 7% black at the bottom right (`--shade`). Text sits on it, so it must stay weak. Buttons, the bar and white cards stay one colour.
+**The Flat Colour Rule.** Cards, buttons and bars are one solid colour. No shading, glow or coloured light. The only fades are the fill under the chart line, the edge of the drawing on the total card, and the page behind the bottom bar.
 
 The page fades out behind the bottom bar, so rows do not show around it.
 
@@ -259,21 +261,21 @@ White on every page, 64 px tall, up behind the status bar. It stays at the top w
 
 ### Total card
 
-Graphite, with amber light at the top right and blue light at the bottom left. Behind the text is BillPro's own line drawing of a pylon, wires and water. It fades out to the left so the text stays clear. It must never look like a utility's logo, artwork or colours.
+Flat maroon. Behind the text is BillPro's own line drawing of a pylon, wires and water, in white at 16%. It fades out to the left so the text stays clear. It must never look like a utility's logo or artwork.
 
-From the top: the home, with "Bill details" on the right, the month, the amount at 56 px, then the change from the month before in words: mint with ▼ for a decrease, peach with ▲ for an increase. If one utility is missing for the month, it says "Electricity only" or "Water only". The change is left out when the two months do not have the same utilities. At the bottom are an amber and a blue button that add a reading. Each grows into its calculator header in the same colour. Tapping anywhere else opens the bill, or History when the month has both utilities.
+From the top: the home, with "Bill details" on the right, the month, the amount at 56 px, then the change from the month before in words: mint with ▼ for a decrease, peach with ▲ for an increase. If one utility is missing for the month, it says "Electricity only" or "Water only". The change is left out when the two months do not have the same utilities. At the bottom are two white buttons, Electricity and Water, that add a reading. Each grows into the maroon header of its calculator. Tapping anywhere else opens the bill, or History when the month has both utilities.
 
 With one home, its name opens Homes. With more, it is the home selector. There is no payment button, because the app cannot take payments. Reminders uses the same card for the day, without the drawing.
 
 ### Monthly usage
 
-A white card with the units of one utility for the six months up to the newest bill. The line is in the utility's colour, 3 px, smooth but never past a point, with a weak fill and a ring at each month. The scale on the left uses round numbers around the values. It does not start at zero, so its numbers must always show. A month with no bill has no ring, and the line continues to the next one. With one bill there is only a dot.
+A white card. Under the title is the chosen month with a tinted label that gives its usage. The line chart shows the units of one utility for the six months up to the newest bill. The line is maroon for electricity and blue for water, 3 px, smooth but never past a point, with a weak fill, a white ring at each month, and thin grid lines both ways. The scale on the left uses round numbers around the values. It does not start at zero, so its numbers must always show. A month with no bill has no ring, and the line continues to the next one. With one bill there is only a dot, and a short text asks for another month.
 
-Tapping a month or sliding along the chart chooses it. A light column moves there, and the label at the top right, the total card and the two amounts below the chart all show that month. Those two amounts are buttons that choose electricity or water for the chart. The line draws from the left in 700 ms. Screen readers hear each month and its units.
+Tapping a month or sliding along the chart chooses it. Its ring fills, and the label, the total card and the two amounts below the chart all show that month. Those two amounts are buttons that choose electricity or water for the chart. The line draws from the left in 700 ms. Screen readers hear each month and its units.
 
 ### Bottom bar
 
-A solid graphite bar floating above the page: 72 px tall, 12 px from the sides and from the gesture area, 24 px corners.
+A solid maroon bar floating above the page: 72 px tall, 12 px from the sides and from the gesture area, 24 px corners.
 
 | Tab | Lucide icon | When selected |
 |---|---|---|
@@ -282,23 +284,23 @@ A solid graphite bar floating above the page: 72 px tall, 12 px from the sides a
 | Reminders | `bell` | The bell swings once, 12° each way |
 | Settings | `sliders-horizontal` | The sliders move 3 px and return |
 
-- **Selected:** a white 56 × 32 px block behind the icon, a graphite outlined icon, and a white label in weight 700.
+- **Selected:** a white 56 × 32 px block behind the icon, a maroon outlined icon, and a white label in weight 700.
 - **Not selected:** outlined icon and label in `#A9AEB7`.
 - **Labels** always show, at 12 px or larger. At large text sizes they wrap and the bar grows. Ask translators for the shortest natural word.
 - **Touch area:** the full quarter of the bar, 72 px tall.
-- **Badge:** an 8 px mint dot with a 2 px graphite ring on Reminders when this month's reading is due. The screen reader says "reading due".
+- **Badge:** an 8 px mint dot with a 2 px maroon ring on Reminders when this month's reading is due. The screen reader says "reading due".
 - **On every page,** including inner ones, where the tab the user came from stays selected. Hidden only while the keyboard is open and on the first-launch language choice.
 - Tapping the selected tab scrolls to the top.
 
 ### Switch
 
-For on and off in Settings. 52 × 32 px, graphite with a white knob to the right when on, white with a grey border and knob when off. The whole row is the button, with a name and one line that says what it does. At large text the switch drops below the words.
+For on and off in Settings. 52 × 32 px, maroon with a white knob to the right when on, white with a grey border and knob when off. The whole row is the button, with a name and one line that says what it does. At large text the switch drops below the words.
 
 When it cannot be turned on, one line in the error colour below says why and what to do.
 
 ### Notice
 
-For a push message that arrives while the app is open. A graphite card at the top, 22 px corners, with the title, text, a close button, and Open when the message has a link. It stays until closed.
+For a push message that arrives while the app is open. A maroon card at the top, 22 px corners, with the title, text, a close button, and Open when the message has a link. It stays until closed.
 
 ### Block watch
 
@@ -316,11 +318,11 @@ The figures come from the tariff engine, never from fixed text.
 
 ### Buttons
 
-- **Primary:** graphite, white text, 56 px, full width. One per screen.
+- **Primary:** maroon, white text, 56 px, full width. One per screen.
 - **Secondary:** white with a field border.
 - **Delete:** the secondary button with error-colour text, then a solid error button to confirm.
 - **Pressed:** scales to 0.98. Form buttons are never disabled: pressing one too early shows what is missing. Share buttons wait until the picture is ready.
-- **Focus:** 3 px Main Blue outline with a 2 px gap. On blue and graphite, the outline is white. On amber, it is graphite.
+- **Focus:** 3 px maroon outline with a 2 px gap. On maroon, the outline is white.
 
 ### Selectors
 
@@ -334,7 +336,7 @@ Opens by the menu button or a drag that starts just inside the left edge, becaus
 
 ### Share card
 
-A graphite picture of one bill: month, utility, units, breakdown and total. The actual bill is a second total, if it was entered. It always says "Estimate", shows the tariff date, and says it is not an official bill or a request for payment. It never carries a name or address. 1080 px wide, as tall as its content, and a long amount steps down in size.
+A maroon picture of one bill: month, utility, units, breakdown and total. The actual bill is a second total, if it was entered. It always says "Estimate", shows the tariff date, and says it is not an official bill or a request for payment. It never carries a name or address. 1080 px wide, as tall as its content, and a long amount steps down in size.
 
 Bill details opens it as a preview in a bottom sheet, with WhatsApp first and "More apps" for Android's share menu. Without WhatsApp, both open the share menu.
 
@@ -366,11 +368,11 @@ No bounce, parallax, particles or looping. Only the bottom bar icons may turn, a
 
 ### App opening: the splash becomes the total card
 
-1. **System splash.** `#0D0F12` background with the receipt mark from the brand kit in the centre. No text, tagline or spinner.
+1. **System splash.** `#7A1030` background with the receipt mark from the brand kit in the centre. No text, tagline or spinner.
 2. **Handover, 0 ms.** The app's first frame is the same dark screen with the mark in the same place and size, so the switch is invisible.
-3. **Close to card, 0–420 ms.** The graphite screen contracts into the total card on Home. The mark fades in the first 120 ms.
+3. **Close to card, 0–420 ms.** The maroon screen contracts into the total card on Home. The mark fades in the first 120 ms.
 4. **Number in, 240–480 ms.** The amount fades in and rises 8 px. It does not count up. The chart line draws from 240 ms and finishes after the opening.
-5. **Buttons in, 280–480 ms.** Amber, then blue 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
+5. **Buttons in, 280–480 ms.** Electricity, then Water 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
 6. **Bar in, 280–480 ms.** The bottom bar rises 16 px and fades in.
 
 The whole sequence ends within 480 ms of the app being ready.
@@ -397,7 +399,7 @@ Android notes:
 | Go back | The reverse, 160 ms |
 | Switch tab | The new page fades in, 160 ms. In the bar, the white block slides to the new tab in 240 ms while the icon plays its motion once. |
 | Open an inner screen | The header and bottom bar stay still |
-| Choose a month | The light column moves there, 160 ms. The amounts change at once. |
+| Choose a month | Its ring fills, 160 ms. The amounts change at once. |
 | Open the sidebar | Follows the finger. By button, slides in 240 ms and out 160 ms. |
 | Open a sheet | Rises from the bottom 240 ms, leaves in 160 ms |
 | Add a reading | The button's colour expands into the calculator header, 240 ms |
@@ -419,17 +421,17 @@ Use CSS and the browser's View Transitions. No animation library. Where View Tra
 ### Do
 
 - **Do** give each screen one main number.
-- **Do** put graphite text on amber and white text on blue.
+- **Do** put white text on maroon and maroon text on white.
 - **Do** write "estimate" next to every calculated amount, and show the tariff date within one tap.
 - **Do** keep touch targets at 48 px or larger.
 - **Do** test every screen in Sinhala at 320 px wide and 200% text size.
 
 ### Don't
 
-- **Don't** use glass, glow, blur or any gradient except the weak shading of cards, the light in the total card, the fill of the chart, and the fade behind the bar.
+- **Don't** use glass, glow, blur or shading. The Flat Colour Rule lists the only three fades.
 - **Don't** put white text on amber. It is 2.4:1.
 - **Don't** use red for a high bill.
 - **Don't** hold the splash to show the brand.
 - **Don't** count numbers up or roll digits. People read them as live values.
-- **Don't** add a fifth tab or a raised centre button. The amber and blue buttons already start a reading.
+- **Don't** add a fifth tab or a raised centre button. The two buttons on the total card already start a reading.
 - **Don't** use any utility or government logo, seal, artwork or colour scheme, or a button that looks like it pays a bill.

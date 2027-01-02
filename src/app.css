@@ -25,13 +25,13 @@ body {
   background: var(--canvas);
   color: var(--ink);
   font: 500 var(--text-body) / 1.5 var(--font-text);
-  accent-color: var(--graphite);
-  caret-color: var(--water);
+  accent-color: var(--maroon);
+  caret-color: var(--maroon);
   overflow-wrap: break-word;
 }
 
 ::selection {
-  background: var(--graphite);
+  background: var(--maroon);
   color: var(--surface);
 }
 
@@ -117,12 +117,12 @@ button {
 }
 
 a {
-  color: var(--water);
+  color: var(--maroon);
   text-underline-offset: 3px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--water);
+  outline: 3px solid var(--maroon);
   outline-offset: 2px;
 }
 
@@ -307,20 +307,15 @@ svg {
 }
 
 .total {
-  background: var(--graphite) var(--shade);
+  background: var(--maroon);
   box-shadow: var(--float);
   color: var(--surface);
 }
 
-/* Light from a power line on the right and water on the left. */
 .total.scenic {
   gap: var(--space-md);
   padding: var(--space-md);
   overflow: hidden;
-  background:
-    radial-gradient(70% 90% at 92% 8%, rgba(225, 153, 27, 0.38), rgba(225, 153, 27, 0)),
-    radial-gradient(90% 80% at 0% 100%, rgba(36, 100, 207, 0.6), rgba(36, 100, 207, 0)),
-    var(--graphite);
 }
 
 /* Fades out on the left, where the text is. */
@@ -335,26 +330,11 @@ svg {
   fill: none;
   stroke-width: 1.5;
   stroke-linejoin: round;
-}
-
-.wires {
-  stroke: rgba(255, 196, 92, 0.28);
-}
-
-.pylon {
-  stroke: rgba(255, 214, 140, 0.42);
+  stroke: rgba(255, 255, 255, 0.16);
 }
 
 .insulators {
   stroke-width: 3;
-}
-
-.waves {
-  stroke: rgba(107, 164, 255, 0.28);
-}
-
-.sparks {
-  fill: #ffd68c;
 }
 
 .total-top {
@@ -387,11 +367,7 @@ svg {
 }
 
 .total .hint {
-  color: var(--on-graphite-secondary);
-}
-
-.scenic .hint {
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--on-maroon-secondary);
 }
 
 .total {
@@ -447,24 +423,40 @@ svg {
 }
 
 .line-electricity {
-  --line: var(--amber);
-  --line-tint: var(--amber-tint);
-  --line-ink: var(--amber-ink);
+  --line: var(--maroon);
+  --line-tint: var(--maroon-tint);
 }
 
 .line-water {
   --line: var(--water);
   --line-tint: var(--water-tint);
-  --line-ink: var(--water);
+}
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-label);
+  font-weight: 700;
 }
 
 .pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 12px;
   border-radius: 14px;
   background: var(--line-tint);
-  color: var(--line-ink);
-  font-size: var(--text-label);
-  font-weight: 600;
+  color: var(--line);
+}
+
+.pill::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
 }
 
 .chart {
@@ -517,6 +509,13 @@ svg {
   background: var(--border);
 }
 
+.plot hr.upright {
+  top: 0;
+  right: auto;
+  width: 1px;
+  height: 100%;
+}
+
 .plot p {
   position: absolute;
   inset: 0;
@@ -558,16 +557,6 @@ svg {
   background: currentColor;
   box-shadow: 0 0 0 3px var(--surface);
   transform: scale(1.25);
-}
-
-/* Lights up the chosen month and slides with the finger. */
-.beam {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(100% / 6);
-  border-radius: var(--radius-control);
-  background: linear-gradient(to top, var(--line-tint), transparent);
-  transition: transform var(--t-fast) var(--ease);
 }
 
 .month {
@@ -683,23 +672,19 @@ svg {
   height: 20px;
 }
 
-.electricity {
-  background: var(--amber) var(--shade);
-  color: var(--graphite);
-}
-
-.electricity:focus-visible {
-  outline-color: var(--graphite);
-}
-
-.water {
-  background: var(--water) var(--shade);
+.hero.electricity,
+.hero.water {
+  background: var(--maroon);
   color: var(--surface);
 }
 
-.water:focus-visible {
+.page .utility {
+  background: var(--surface);
+  color: var(--maroon);
+}
+
+.utility:focus-visible {
   outline-color: var(--surface);
-  outline-offset: -5px;
 }
 
 .section-head {
@@ -793,7 +778,7 @@ svg {
 }
 
 .badge.electricity {
-  background: var(--amber-tint);
+  background: var(--maroon-tint);
 }
 
 .badge.water {
@@ -801,7 +786,7 @@ svg {
 }
 
 .badge.electricity svg {
-  color: var(--amber-ink);
+  color: var(--maroon);
 }
 
 .badge.water svg {
@@ -953,13 +938,13 @@ input.box {
 }
 
 .segments input:checked + span {
-  background: var(--graphite);
+  background: var(--maroon);
   color: var(--surface);
   font-weight: 700;
 }
 
 .segments input:focus-visible + span {
-  outline: 3px solid var(--water);
+  outline: 3px solid var(--maroon);
   outline-offset: 2px;
 }
 
@@ -1012,8 +997,8 @@ input.box {
 }
 
 .switch input:checked {
-  border-color: var(--graphite);
-  background: var(--graphite);
+  border-color: var(--maroon);
+  background: var(--maroon);
 }
 
 .switch input:checked::before {
@@ -1022,7 +1007,7 @@ input.box {
 }
 
 .switch input:focus-visible {
-  outline: 3px solid var(--water);
+  outline: 3px solid var(--maroon);
   outline-offset: 2px;
 }
 
@@ -1043,7 +1028,7 @@ input.box {
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  background: var(--graphite);
+  background: var(--maroon);
   box-shadow: var(--lift);
   color: var(--surface);
 }
@@ -1127,7 +1112,7 @@ input.box {
 }
 
 .track .on {
-  background: var(--amber);
+  background: var(--maroon);
 }
 
 .near .track .on {
@@ -1142,7 +1127,7 @@ input.box {
   margin-left: -3px;
   border: 1px solid var(--surface);
   border-radius: 3px;
-  background: var(--graphite);
+  background: var(--maroon);
   transition: left var(--t-fast) var(--ease);
 }
 
@@ -1268,8 +1253,8 @@ input.box {
 }
 
 .choose .options button[aria-pressed='true'] {
-  border-color: var(--graphite);
-  background: var(--graphite);
+  border-color: var(--maroon);
+  background: var(--maroon);
   color: var(--surface);
 }
 
@@ -1418,7 +1403,7 @@ input.box {
   min-height: 72px;
   margin-inline: auto;
   border-radius: var(--radius-sheet);
-  background: var(--graphite);
+  background: var(--maroon);
   box-shadow: var(--float);
 }
 
@@ -1447,7 +1432,7 @@ input.box {
   min-width: 0;
   padding: 10px 0 var(--space-sm);
   border-radius: var(--radius-sheet);
-  color: var(--on-graphite-secondary);
+  color: var(--on-maroon-secondary);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.3;
@@ -1492,7 +1477,7 @@ input.box {
 }
 
 [aria-current] .tab-icon {
-  color: var(--graphite);
+  color: var(--maroon);
 }
 
 /* Each icon moves once, and only when its tab is chosen. */
@@ -1522,7 +1507,7 @@ input.box {
   left: calc(50% + 8px);
   width: 12px;
   height: 12px;
-  border: 2px solid var(--graphite);
+  border: 2px solid var(--maroon);
   border-radius: 50%;
   background: var(--mint);
 }
@@ -1581,7 +1566,7 @@ input.box {
   padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-lg);
   overflow-y: auto;
   border-radius: var(--radius-card);
-  background: var(--graphite);
+  background: var(--maroon);
   color: var(--surface);
   box-shadow: var(--float);
   animation: arrive var(--t-move) var(--ease) backwards;
@@ -1594,7 +1579,7 @@ input.box {
 }
 
 .notice p {
-  color: var(--on-graphite-secondary);
+  color: var(--on-maroon-secondary);
 }
 
 .notice .text-button {
@@ -1715,13 +1700,9 @@ input.box {
 ::view-transition-group(utility) {
   overflow: clip;
   border-radius: var(--radius-card);
-  background: var(--amber);
+  background: var(--maroon);
   animation-duration: var(--t-move);
   animation-timing-function: var(--ease);
-}
-
-[data-grow='water']::view-transition-group(utility) {
-  background: var(--water);
 }
 
 [data-nav='back']::view-transition-group(utility) {

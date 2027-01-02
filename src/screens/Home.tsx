@@ -25,12 +25,6 @@ function Scene() {
       <g className="waves">
         <path d="M-10 206Q35 190 80 206T170 206T260 206T350 206T440 206M-10 222Q35 206 80 222T170 222T260 222T350 222T440 222M-10 238Q35 222 80 238T170 238T260 238T350 238T440 238" />
       </g>
-      <g className="sparks">
-        <circle cx="214" cy="84" r="2.5" />
-        <circle cx="240" cy="110" r="2" />
-        <circle cx="352" cy="52" r="2.5" />
-        <circle cx="346" cy="88" r="2" />
-      </g>
     </svg>
   )
 }
@@ -59,12 +53,13 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
   const used = (value: number | undefined) => `${value === undefined ? '–' : units(value)} ${unitOf[utility]}`
   return (
     <section className={`usage line-${utility}`}>
-      <div className="section-head">
-        <h2>{t('usage')}</h2>
-        <p className="pill">
-          {shortMonth(picked, language)} <strong className="num">{used(values[at])}</strong>
-        </p>
-      </div>
+      <h2>{t('usage')}</h2>
+      <p className="reading">
+        {shortMonth(picked, language)}
+        <span className="pill">
+          {t('used')} <span className="num">{used(values[at])}</span>
+        </span>
+      </p>
       <div className="chart">
         <div className="scale num" aria-hidden>
           {scale.map((value) => (
@@ -74,10 +69,12 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
           ))}
         </div>
         <div className="trend" role="group" aria-label={t('usage')} onPointerDown={slide} onPointerMove={slide}>
-          <span className="beam" aria-hidden style={{ transform: `translateX(${at * 100}%)` }} />
           <div className="plot" aria-hidden>
             {scale.map((value) => (
               <hr key={value} style={{ top: top(value) }} />
+            ))}
+            {months.map(({ month }, i) => (
+              <hr key={month} className="upright" style={{ left: `${((i + 0.5) / months.length) * 100}%` }} />
             ))}
             {known.length === 0 && <p>{t('noReadings')}</p>}
             <svg key={utility} viewBox="0 0 100 100" preserveAspectRatio="none" style={{ animationDelay: `${wait}ms` }}>
@@ -120,6 +117,7 @@ function Usage({ bills, picked, onPick }: { bills: Bill[]; picked: string; onPic
           })}
         </div>
       </div>
+      {known.length === 1 && <p className="note">{t('oneMonth')}</p>}
       <div className="switcher">
         {utilities.map((u) => {
           const Icon = u === 'water' ? Droplet : Zap

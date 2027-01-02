@@ -113,7 +113,7 @@ Both calculators stay free.
 ## Brand Commitments
 
 - Name: **BillPro**. Store title: **BillPro: Electricity & Water**. The owner keeps this name knowing other Play apps use it.
-- Identity: the Graphite edition, with the receipt, bolt and water drop mark. See the [brand guide](brand-kits/BRAND.md).
+- Identity: the Maroon edition, with the receipt, bolt and water drop mark. See the [brand guide](brand-kits/BRAND.md).
 - Fonts (owner's choice): Geist for English, Geist Mono for numbers, Noto Serif Sinhala for Sinhala.
 - Direction (owner's choice): modern and bold, with restrained motion.
 - Voice: short and direct. Never imply a debt, a payment or a guaranteed saving.

@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appName: 'BillPro',
   webDir: 'dist',
   plugins: {
-    LocalNotifications: { smallIcon: 'ic_notification', iconColor: '#151719' },
+    LocalNotifications: { smallIcon: 'ic_notification', iconColor: '#7a1030' },
     SystemBars: {
       // Dark bar icons, because the app is always light.
       style: 'LIGHT',

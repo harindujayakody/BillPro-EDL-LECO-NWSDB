@@ -13,12 +13,12 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
   const style = getComputedStyle(document.documentElement)
   const css = (name: string) => style.getPropertyValue(name).trim()
   const [words, numbers] = [css('--font-text'), css('--font-number')]
-  const [white, quiet, line, amber, graphite] = [
+  const [white, quiet, line, amber, maroon] = [
     '--surface',
-    '--on-graphite-secondary',
+    '--on-maroon-secondary',
     '--chart-quiet',
     '--amber',
-    '--graphite',
+    '--maroon',
   ].map(css)
   const tariff = tariffById(bill.estimate.tariffId)
   const unit = unitOf[bill.utility]
@@ -85,7 +85,7 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
     ctx.roundRect(right - tagWidth, 68, tagWidth, 72, 24)
     ctx.fill()
   })
-  text(t('estimate'), right - 28, 117, tag, graphite, 'right')
+  text(t('estimate'), right - 28, 117, tag, maroon, 'right')
 
   const title = `${t(bill.utility)} · ${dateName(bill.month, language)}`
   text(title, EDGE, 250, fit(title, 700, 48, words, room), white)
@@ -128,7 +128,7 @@ export async function drawCard(bill: Bill, language: Language): Promise<string> 
 
   canvas.width = WIDTH
   canvas.height = y + EDGE
-  ctx.fillStyle = graphite
+  ctx.fillStyle = maroon
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   for (const step of steps) step()
   return canvas.toDataURL('image/png')

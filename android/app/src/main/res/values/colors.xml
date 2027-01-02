@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Same as #splash in index.html. -->
-    <color name="splash">#0D0F12</color>
+    <color name="splash">#7a1030</color>
     <!-- The canvas colour in tokens.css. -->
     <color name="canvas">#f3f4f6</color>
     <!-- The surface colour in tokens.css. -->
     <color name="surface">#ffffff</color>
-    <!-- The graphite colour in tokens.css. -->
-    <color name="graphite">#151719</color>
+    <!-- The maroon colour in tokens.css. -->
+    <color name="maroon">#7a1030</color>
 </resources>
