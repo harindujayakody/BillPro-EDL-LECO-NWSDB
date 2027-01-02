@@ -16,7 +16,7 @@ Write BillPro as one word with a capital B and P.
 
 ## Mark
 
-The mark is a white receipt with an amber bolt and a blue water drop, on a dark tile.
+The mark is a white receipt with an amber bolt and a blue water drop, on a flat maroon tile (`#7A1030`).
 
 - In the app, it sits at 36 px beside the name, set in Geist. The file is [`src/icon.png`](../src/icon.png).
 - Leave at least 8 px of clear space around the mark and name together.
