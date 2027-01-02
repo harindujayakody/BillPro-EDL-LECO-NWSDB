@@ -17,25 +17,25 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'What is kept on your phone',
       text: [
-        'The meter readings, units, billing days, estimates and actual bills you enter, the names you give your homes, the language you chose, and your reminder day.',
+        'The meter readings, units, billing days, estimates and actual bills you enter, the names you give your homes, the account numbers and the name on the bill if you add them, the language you chose, and your reminder day.',
         'They are not copied to Google cloud backup. If you remove BillPro or lose your phone, they are gone.',
       ],
     },
     {
       heading: 'What we collect',
       text: [
-        'BillPro has no account and no advertising. It sends usage and crash reports to Google Firebase, which keeps them for us.',
+        'BillPro has no sign-in and no advertising. It sends usage and crash reports to Google Firebase, which keeps them for us.',
         'Usage reports say which screens were opened, that an estimate was made or a reading was saved and for which utility, and the language you chose. Crash reports say what went wrong in the app and where in its code.',
         'Firebase adds a random number for this installation, the phone model, Android version, app version and approximate location, such as the country. We do not collect the advertising ID.',
         'If you turn on News and rate changes, Firebase also gives this phone a random code, called a token, so it can send you messages, and remembers the language you want them in. Turning it off deletes the code.',
-        'Your readings, units, amounts and bill months are never sent.',
+        'Your readings, units, amounts, bill months, account numbers and names are never sent.',
         'To stop, open Settings and turn off Send usage and crash reports. It stops at once.',
       ],
     },
     {
       heading: 'Sharing a bill',
       text: [
-        'If you choose to share a bill, BillPro makes a picture of it and gives it only to the app you pick, such as WhatsApp. That app’s own privacy policy then applies.',
+        'If you choose to share a bill, BillPro makes a picture of it and gives it only to the app you pick, such as WhatsApp. The picture never has your account number or name. That app’s own privacy policy then applies.',
       ],
     },
     {
@@ -58,25 +58,25 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'ඔබේ දුරකථනයේ තබා ගන්නා දේ',
       text: [
-        'ඔබ ඇතුළත් කරන මීටර කියවීම්, ඒකක, බිල් දින ගණන, ඇස්තමේන්තු සහ සත්‍ය බිල්පත්, ඔබේ නිවාසවලට දෙන නම්, ඔබ තෝරාගත් භාෂාව සහ මතක් කිරීමේ දිනය.',
+        'ඔබ ඇතුළත් කරන මීටර කියවීම්, ඒකක, බිල් දින ගණන, ඇස්තමේන්තු සහ සත්‍ය බිල්පත්, ඔබේ නිවාසවලට දෙන නම්, ඔබ එක් කරන්නේ නම් ගිණුම් අංක සහ බිල්පතේ ඇති නම, ඔබ තෝරාගත් භාෂාව සහ මතක් කිරීමේ දිනය.',
         'ඒවා Google cloud උපස්ථයට පිටපත් නොවේ. ඔබ BillPro ඉවත් කළහොත් හෝ දුරකථනය නැති වුවහොත්, ඒවා ද නැති වේ.',
       ],
     },
     {
       heading: 'අප රැස් කරන දේ',
       text: [
-        'BillPro හි ගිණුම් හෝ දැන්වීම් නැත. එය භාවිත සහ බිඳවැටීම් වාර්තා Google Firebase වෙත යවයි. Firebase ඒවා අප වෙනුවෙන් තබා ගනී.',
+        'BillPro වෙත පුරනය වීමක් හෝ දැන්වීම් නැත. එය භාවිත සහ බිඳවැටීම් වාර්තා Google Firebase වෙත යවයි. Firebase ඒවා අප වෙනුවෙන් තබා ගනී.',
         'භාවිත වාර්තාවල ඇත්තේ විවෘත කළ තිර, ඇස්තමේන්තුවක් සෑදූ බව හෝ කියවීමක් සුරැකි බව සහ එය කුමන සේවාවටද යන්න, සහ ඔබ තෝරාගත් භාෂාවයි. බිඳවැටීම් වාර්තාවල ඇත්තේ යෙදුමේ සිදු වූ දෝෂය සහ එහි කේතයේ ස්ථානයයි.',
         'Firebase මෙම ස්ථාපනයට අහඹු අංකයක්, දුරකථන මාදිලිය, Android අනුවාදය, යෙදුම් අනුවාදය සහ රට වැනි ආසන්න ස්ථානය එක් කරයි. අපි දැන්වීම් හැඳුනුම් අංකය රැස් නොකරමු.',
         'ඔබ පුවත් සහ ගාස්තු වෙනස්වීම් සක්‍රිය කළහොත්, ඔබට පණිවිඩ එවීමට Firebase මෙම දුරකථනයට ටෝකනයක් නම් අහඹු කේතයක් ද ලබා දී, ඔබට අවශ්‍ය භාෂාව මතක තබා ගනී. එය අක්‍රිය කළ විට කේතය මැකේ.',
-        'ඔබේ කියවීම්, ඒකක, මුදල් සහ බිල්පත් මාස කිසි විටෙක යවන්නේ නැත.',
+        'ඔබේ කියවීම්, ඒකක, මුදල්, බිල්පත් මාස, ගිණුම් අංක සහ නම් කිසි විටෙක යවන්නේ නැත.',
         'නැවැත්වීමට, සැකසුම් විවෘත කර භාවිත සහ බිඳවැටීම් වාර්තා යැවීම අක්‍රිය කරන්න. එය වහාම නවතී.',
       ],
     },
     {
       heading: 'බිල්පතක් බෙදාගැනීම',
       text: [
-        'ඔබ බිල්පතක් බෙදාගැනීමට තෝරාගත්තොත්, BillPro එහි පින්තූරයක් සාදා ඔබ තෝරන යෙදුමට පමණක් ලබා දෙයි. උදාහරණයක් ලෙස WhatsApp. ඉන්පසු එම යෙදුමේ පෞද්ගලිකත්ව ප්‍රතිපත්තිය අදාළ වේ.',
+        'ඔබ බිල්පතක් බෙදාගැනීමට තෝරාගත්තොත්, BillPro එහි පින්තූරයක් සාදා ඔබ තෝරන යෙදුමට පමණක් ලබා දෙයි. උදාහරණයක් ලෙස WhatsApp. පින්තූරයේ ඔබේ ගිණුම් අංකය හෝ නම කිසි විටෙක නැත. ඉන්පසු එම යෙදුමේ පෞද්ගලිකත්ව ප්‍රතිපත්තිය අදාළ වේ.',
       ],
     },
     {
@@ -99,25 +99,25 @@ export const privacy: Record<Language, Section[]> = {
     {
       heading: 'உங்கள் தொலைபேசியில் சேமிக்கப்படுபவை',
       text: [
-        'நீங்கள் உள்ளிடும் மீட்டர் அளவீடுகள், அலகுகள், கட்டண நாட்கள், மதிப்பீடுகள், உண்மையான கட்டணங்கள், உங்கள் வீடுகளுக்கு நீங்கள் இடும் பெயர்கள், நீங்கள் தேர்ந்தெடுத்த மொழி, நினைவூட்டல் நாள்.',
+        'நீங்கள் உள்ளிடும் மீட்டர் அளவீடுகள், அலகுகள், கட்டண நாட்கள், மதிப்பீடுகள், உண்மையான கட்டணங்கள், உங்கள் வீடுகளுக்கு நீங்கள் இடும் பெயர்கள், நீங்கள் சேர்த்தால் கணக்கு எண்களும் கட்டணத்தில் உள்ள பெயரும், நீங்கள் தேர்ந்தெடுத்த மொழி, நினைவூட்டல் நாள்.',
         'அவை Google cloud காப்புப்பிரதிக்கு நகலெடுக்கப்படாது. BillPro ஐ நீக்கினாலோ தொலைபேசியை இழந்தாலோ அவையும் போய்விடும்.',
       ],
     },
     {
       heading: 'நாங்கள் சேகரிப்பவை',
       text: [
-        'BillPro இல் கணக்கும் விளம்பரமும் இல்லை. இது பயன்பாடு மற்றும் செயலிழப்பு அறிக்கைகளை Google Firebase க்கு அனுப்புகிறது. Firebase அவற்றை எங்களுக்காக வைத்திருக்கும்.',
+        'BillPro இல் உள்நுழைவும் விளம்பரமும் இல்லை. இது பயன்பாடு மற்றும் செயலிழப்பு அறிக்கைகளை Google Firebase க்கு அனுப்புகிறது. Firebase அவற்றை எங்களுக்காக வைத்திருக்கும்.',
         'பயன்பாட்டு அறிக்கைகளில் திறந்த திரைகள், மதிப்பீடு செய்யப்பட்டது அல்லது அளவீடு சேமிக்கப்பட்டது என்பதும் அது எந்தச் சேவைக்கு என்பதும், நீங்கள் தேர்ந்தெடுத்த மொழியும் இருக்கும். செயலிழப்பு அறிக்கைகளில் செயலியில் ஏற்பட்ட பிழையும் அதன் குறியீட்டில் உள்ள இடமும் இருக்கும்.',
         'Firebase இந்த நிறுவலுக்கான ஒரு சீரற்ற எண், தொலைபேசி மாதிரி, Android பதிப்பு, செயலிப் பதிப்பு, நாடு போன்ற தோராயமான இருப்பிடம் ஆகியவற்றைச் சேர்க்கும். விளம்பர அடையாள எண்ணை நாங்கள் சேகரிப்பதில்லை.',
         'செய்திகளும் விகித மாற்றங்களும் என்பதை இயக்கினால், உங்களுக்கு அறிவிப்புகளை அனுப்ப Firebase இந்தத் தொலைபேசிக்கு டோக்கன் எனப்படும் ஒரு சீரற்ற குறியீட்டையும் வழங்கி, நீங்கள் விரும்பும் மொழியை நினைவில் வைத்திருக்கும். அதை முடக்கினால் குறியீடு நீக்கப்படும்.',
-        'உங்கள் அளவீடுகள், அலகுகள், தொகைகள், கட்டண மாதங்கள் ஒருபோதும் அனுப்பப்படாது.',
+        'உங்கள் அளவீடுகள், அலகுகள், தொகைகள், கட்டண மாதங்கள், கணக்கு எண்கள், பெயர்கள் ஒருபோதும் அனுப்பப்படாது.',
         'நிறுத்த, அமைப்புகளைத் திறந்து பயன்பாடு மற்றும் செயலிழப்பு அறிக்கைகளை அனுப்புவதை முடக்கவும். உடனே நின்றுவிடும்.',
       ],
     },
     {
       heading: 'கட்டணத்தைப் பகிர்தல்',
       text: [
-        'நீங்கள் ஒரு கட்டணத்தைப் பகிரத் தேர்ந்தெடுத்தால், BillPro அதன் படத்தை உருவாக்கி நீங்கள் தேர்ந்தெடுக்கும் செயலிக்கு மட்டும் கொடுக்கும். உதாரணமாக WhatsApp. பின்னர் அந்தச் செயலியின் தனியுரிமைக் கொள்கை பொருந்தும்.',
+        'நீங்கள் ஒரு கட்டணத்தைப் பகிரத் தேர்ந்தெடுத்தால், BillPro அதன் படத்தை உருவாக்கி நீங்கள் தேர்ந்தெடுக்கும் செயலிக்கு மட்டும் கொடுக்கும். உதாரணமாக WhatsApp. படத்தில் உங்கள் கணக்கு எண்ணோ பெயரோ ஒருபோதும் இருக்காது. பின்னர் அந்தச் செயலியின் தனியுரிமைக் கொள்கை பொருந்தும்.',
       ],
     },
     {

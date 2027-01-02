@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { useApp } from '../context'
-import { addHome, type HomeRecord, homesOf, removeHome, renameHome } from '../model'
+import { addHome, editHome, type HomeRecord, homesOf, removeHome, utilities } from '../model'
 import { type SheetState, useSheet } from '../nav'
 import { Field, Sheet, TopBar } from '../parts'
 
@@ -9,6 +9,8 @@ import { Field, Sheet, TopBar } from '../parts'
 function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
   const { data, update, t } = useApp()
   const [typed, setTyped] = useState(home ? home.name || t('myHome') : '')
+  const [numbers, setNumbers] = useState(home?.numbers ?? {})
+  const [holder, setHolder] = useState(home?.holder ?? '')
   const [checked, setChecked] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const name = typed.trim()
@@ -30,7 +32,11 @@ function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setChecked(true)
-    if (name) sheet.hide(() => update((d) => (home ? renameHome(d, home.id, name) : addHome(d, name))))
+    if (!name) return
+    // Undefined removes a number or name that was cleared.
+    const number = (text = '') => text.trim() || undefined
+    const edit = { name, holder: number(holder), numbers: { electricity: number(numbers.electricity), water: number(numbers.water) } }
+    sheet.hide(() => update((d) => (home ? editHome(d, home.id, edit) : addHome(d, edit))))
   }
   return (
     <Sheet sheet={sheet} title={t(home ? 'editHome' : 'addHome')}>
@@ -43,6 +49,25 @@ function HomeSheet({ sheet, home }: { sheet: SheetState; home?: HomeRecord }) {
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           error={checked && !name ? t('errName') : undefined}
+        />
+        {utilities.map((u) => (
+          <Field
+            key={u}
+            label={t('accountNumber', { utility: t(u) })}
+            inputMode={u === 'water' ? 'text' : 'numeric'}
+            maxLength={24}
+            value={numbers[u] ?? ''}
+            onChange={(e) => setNumbers({ ...numbers, [u]: e.target.value })}
+          />
+        ))}
+        <Field
+          label={t('holder')}
+          className="box"
+          inputMode="text"
+          maxLength={40}
+          value={holder}
+          onChange={(e) => setHolder(e.target.value)}
+          hint={t('accountNote')}
         />
         <button type="submit" className="primary">
           {t('save')}

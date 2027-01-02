@@ -3,11 +3,9 @@ import { type PointerEvent, useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
-import { type Bill, curve, lastSixMonths, money, readingDue, ticks, unitOf, units, type Utility } from '../model'
+import { type Bill, curve, lastSixMonths, money, readingDue, ticks, unitOf, units, utilities, type Utility } from '../model'
 import { go, openTab, swap } from '../nav'
 import { Amount, BillRows, HomePicker, MainTitle } from '../parts'
-
-const utilities = ['electricity', 'water'] as const
 
 const billOf = (bills: Bill[], utility: Utility, month: string) => bills.find((b) => b.utility === utility && b.month === month)
 
@@ -177,6 +175,24 @@ function HomeName() {
   )
 }
 
+/** The name on the bill and the account numbers, when they were added. */
+function AccountDetails() {
+  const { data, t } = useApp()
+  const { holder, numbers = {} } = data.home ?? {}
+  const known = utilities.filter((u) => numbers[u])
+  if (!holder && known.length === 0) return null
+  return (
+    <div className="account">
+      {holder && <strong>{holder}</strong>}
+      {known.map((u) => (
+        <span key={u}>
+          {t(u)} <span className="num">{numbers[u]}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function Overview() {
   const { data, t, language } = useApp()
   const { bills } = data
@@ -202,6 +218,7 @@ function Overview() {
             </span>
           )}
         </div>
+        <AccountDetails />
         <button type="button" className="total-open" onClick={open}>
           <span className="hint">{month ? t('estimatedTotal', { month: dateName(month, language) }) : t('noReadings')}</span>
           <Amount value={month ? lastSixMonths(bills).find((m) => m.month === month)?.total : 0} />

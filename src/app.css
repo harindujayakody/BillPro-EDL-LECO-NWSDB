@@ -346,6 +346,21 @@ svg {
   gap: var(--space-sm);
 }
 
+/* Typed by the user, so a long name or number may break anywhere. */
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-md);
+  padding-inline: 6px;
+  font-size: var(--text-label);
+  overflow-wrap: anywhere;
+}
+
+.account strong {
+  width: 100%;
+  font-size: var(--text-body);
+}
+
 /* Above the button that covers the card. */
 .total-top :is(.field, .picker) {
   z-index: 1;

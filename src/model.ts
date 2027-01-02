@@ -4,6 +4,8 @@ export type Language = 'en' | 'si' | 'ta'
 
 export type Utility = 'electricity' | 'water'
 
+export const utilities = ['electricity', 'water'] as const
+
 export const unitOf: Record<Utility, string> = { electricity: 'kWh', water: 'm³' }
 
 export type Bill = {
@@ -28,8 +30,11 @@ export type Bill = {
  */
 export type Data = { version: 1; language?: Language; reports?: boolean; news?: boolean; reminder?: { on: boolean; day: number }; home?: HomeName; bills: Bill[]; otherHomes?: HomeRecord[] }
 
-/** An empty name shows as "My home" in the user's language. */
-type HomeName = { id: number; name: string }
+/** An empty name shows as "My home" in the user's language. The account numbers and the name on the bill are optional. */
+type HomeName = { id: number; name: string; numbers?: Partial<Record<Utility, string>>; holder?: string }
+
+/** What the user can change about a home. */
+export type HomeEdit = Omit<HomeName, 'id'>
 
 export type HomeRecord = HomeName & { bills: Bill[] }
 
@@ -139,19 +144,20 @@ export function switchHome(data: Data, id: number): Data {
   const homes = homesOf(data)
   const next = homes.find((h) => h.id === id)
   if (!next) return data
-  return { ...data, home: { id, name: next.name }, bills: next.bills, otherHomes: homes.filter((h) => h !== next) }
+  const { bills, ...home } = next
+  return { ...data, home, bills, otherHomes: homes.filter((h) => h !== next) }
 }
 
 /** The new home is shown next, so the first reading goes into it. */
-export function addHome(data: Data, name: string): Data {
+export function addHome(data: Data, edit: HomeEdit): Data {
   const id = homesOf(data).at(-1)!.id + 1
-  return switchHome({ ...data, otherHomes: [...(data.otherHomes ?? []), { id, name, bills: [] }] }, id)
+  return switchHome({ ...data, otherHomes: [...(data.otherHomes ?? []), { ...edit, id, bills: [] }] }, id)
 }
 
-export const renameHome = (data: Data, id: number, name: string): Data =>
+export const editHome = (data: Data, id: number, edit: HomeEdit): Data =>
   currentHome(data).id === id
-    ? { ...data, home: { id, name } }
-    : { ...data, otherHomes: data.otherHomes?.map((h) => (h.id === id ? { ...h, name } : h)) }
+    ? { ...data, home: { ...data.home, ...edit, id } }
+    : { ...data, otherHomes: data.otherHomes?.map((h) => (h.id === id ? { ...h, ...edit } : h)) }
 
 /** Removes a home and its bills. The last home stays. */
 export function removeHome(data: Data, id: number): Data {
