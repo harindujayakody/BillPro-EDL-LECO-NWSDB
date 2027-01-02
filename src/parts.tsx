@@ -16,7 +16,7 @@ import {
 import { type ComponentProps, Fragment, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
-import { type Bill, digits, homesOf, money, readingDue, switchHome, unitOf, units as unitText, type Utility } from './model'
+import { type Bill, digits, homesOf, money, readingDue, switchHome, unitOf, units as unitText, type Utility, utilitiesOf } from './model'
 import { back, go, openLink, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
 import type { News } from './news'
 import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from './tariff'
@@ -121,7 +121,8 @@ export function Sheet({ sheet, title, children }: { sheet: SheetState; title: st
   )
 }
 
-type Option<V extends string> = { value: V; label: string; lang?: string }
+/** `note` shows below the label in the list. */
+type Option<V extends string> = { value: V; label: string; lang?: string; note?: string }
 
 export function Options<V extends string>(props: { options: Option<V>[]; value: V; onPick: (value: V) => void }) {
   return (
@@ -129,7 +130,10 @@ export function Options<V extends string>(props: { options: Option<V>[]; value: 
       {props.options.map((o) => (
         <li key={o.value}>
           <button type="button" lang={o.lang} aria-pressed={o.value === props.value} onClick={() => props.onPick(o.value)}>
-            {o.label}
+            <span>
+              {o.label}
+              {o.note && <small>{o.note}</small>}
+            </span>
             {o.value === props.value && <Check aria-hidden />}
           </button>
         </li>
@@ -179,16 +183,24 @@ export function Selector<V extends string>(props: {
   )
 }
 
-/** Changes the home on the screen. Nothing while there is only one. */
-export function HomePicker() {
+const iconOf = { electricity: Zap, water: Droplet }
+
+/** A house for an account with both utilities. */
+export function HomeIcon({ only }: { only?: Utility }) {
+  const Icon = only ? iconOf[only] : House
+  return <Icon aria-hidden />
+}
+
+/** Changes the account on the screen. Nothing while there is only one. With `utility`, it lists only accounts that have it, as a full field. */
+export function HomePicker({ utility }: { utility?: Utility }) {
   const { data, update, t } = useApp()
-  const homes = homesOf(data)
+  const homes = homesOf(data).filter((h) => !utility || utilitiesOf(h).includes(utility))
   if (homes.length === 1) return null
   return (
     <Selector
       label={t('house')}
-      icon={<House aria-hidden />}
-      options={homes.map((h) => ({ value: String(h.id), label: h.name || t('myHome') }))}
+      icon={utility ? undefined : <HomeIcon only={data.home?.only} />}
+      options={homes.map((h) => ({ value: String(h.id), label: h.name || t('myHome'), note: t(h.only ?? 'bothUtilities') }))}
       value={String(data.home?.id)}
       onPick={(id) => update((d) => switchHome(d, Number(id)))}
     />
@@ -199,6 +211,24 @@ export function HomePicker() {
 export function useHomeName() {
   const { data, t } = useApp()
   return data.otherHomes?.length ? data.home?.name || t('myHome') : undefined
+}
+
+/** A few choices side by side. */
+export function Segments<V extends string>(props: { legend: string; options: { value: V; label: string }[]; value: V; onPick: (value: V) => void }) {
+  const name = useId()
+  return (
+    <fieldset className="segments">
+      <legend className="label">{props.legend}</legend>
+      <div>
+        {props.options.map((o) => (
+          <label key={o.value}>
+            <input type="radio" name={name} checked={o.value === props.value} onChange={() => props.onPick(o.value)} />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
 }
 
 export function Field({

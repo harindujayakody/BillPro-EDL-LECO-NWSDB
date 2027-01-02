@@ -24,6 +24,7 @@ import {
   removeHome,
   switchHome,
   ticks,
+  utilitiesOf,
 } from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate, waterTariffs } from './tariff'
@@ -157,6 +158,13 @@ test('account details stay with their home', () => {
   const edited = editHome(switchHome(two, 1), 1, { name: 'Galle', numbers: { water: '01/23' } })
   expect(edited.home).toEqual({ id: 1, name: 'Galle', numbers: { water: '01/23' } })
   expect(switchHome(edited, 2).home).toEqual({ id: 2, ...details })
+})
+
+test('an account with one utility only asks for that one', () => {
+  const two = addHome({ version: 1, bills: [bill('2026-12', 10)] }, { name: 'Shop', only: 'water' })
+  expect(nextReading(two, '2026-12')).toEqual({ home: 2, utility: 'water' })
+  expect(homesOf(two).map(utilitiesOf)).toEqual([['electricity', 'water'], ['water']])
+  expect(utilitiesOf(editHome(two, 2, { name: 'Office' }).home)).toEqual(['water'])
 })
 
 test('the reminder waits for every home', () => {
