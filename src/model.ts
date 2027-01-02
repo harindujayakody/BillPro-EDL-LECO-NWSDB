@@ -20,6 +20,8 @@ export type Bill = {
   /** Saved in full, so an old bill keeps its amounts when rates change. */
   estimate: Estimate
   actual?: number
+  /** What the user says they paid so far. BillPro takes no payments. */
+  paid?: number
 }
 
 /**
@@ -41,14 +43,21 @@ export type HomeEdit = Omit<HomeName, 'id'>
 
 export type HomeRecord = HomeName & { bills: Bill[] }
 
-/** Adds a bill, or replaces that utility's one for the month and keeps its actual amount. Newest first. */
+/** Adds a bill, or replaces that utility's one for the month and keeps its actual amount and payment. Newest first. */
 export function putBill(bills: Bill[], bill: Bill): Bill[] {
   const same = (b: Bill) => b.utility === bill.utility && b.month === bill.month
-  const actual = bill.actual ?? bills.find(same)?.actual
-  return [...bills.filter((b) => !same(b)), { ...bill, actual }].sort(
+  const old = bills.find(same)
+  return [...bills.filter((b) => !same(b)), { ...bill, actual: bill.actual ?? old?.actual, paid: bill.paid ?? old?.paid }].sort(
     (a, b) => b.month.localeCompare(a.month) || a.utility.localeCompare(b.utility),
   )
 }
+
+/** The actual bill when it is known, otherwise the estimate. */
+export const amountDue = (bill: Bill) => bill.actual ?? bill.estimate.total
+
+/** What is still to pay for these bills. Paying too much for one does not lower another. */
+export const leftToPay = (bills: Bill[]) =>
+  Math.round(bills.reduce((sum, b) => sum + Math.max(0, amountDue(b) - (b.paid ?? 0)), 0) * 100) / 100
 
 /** The last reading of that utility's meter saved before a month, to fill in "previous". */
 export const readingBefore = (bills: Bill[], utility: Utility, month: string) =>

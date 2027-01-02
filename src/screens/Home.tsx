@@ -3,7 +3,7 @@ import { type PointerEvent, useState } from 'react'
 import { useApp } from '../context'
 import icon from '../icon.png'
 import { dateName, shortMonth } from '../i18n'
-import { type Bill, curve, lastSixMonths, money, readingDue, ticks, unitOf, units, type Utility, utilitiesOf } from '../model'
+import { type Bill, curve, lastSixMonths, leftToPay, money, readingDue, ticks, unitOf, units, type Utility, utilitiesOf } from '../model'
 import { go, openTab, swap, useSheet } from '../nav'
 import { Amount, BillRows, HomeIcon, HomePicker, MainTitle } from '../parts'
 import { HomeSheet } from './Homes'
@@ -204,6 +204,7 @@ function Overview() {
   // A bill can be deleted or added while its month is chosen.
   const month = bills.some((b) => b.month === picked) ? picked : bills[0]?.month
   const chosen = bills.filter((b) => b.month === month)
+  const left = leftToPay(chosen)
   const open = () => {
     if (!month) go(`calc/${shown[0]}`)
     else if (chosen.length > 1) swap('history')
@@ -234,6 +235,9 @@ function Overview() {
           <Amount value={month ? lastSixMonths(bills).find((m) => m.month === month)?.total : 0} />
           {(!month || (chosen.length < 2 && shown.length > 1)) && <span>{t(!month ? 'addFirst' : chosen[0].utility === 'water' ? 'waterOnly' : 'electricityOnly')}</span>}
           {month && <Change bills={bills} month={month} />}
+          {month && (
+            <span className="to-pay">{left > 0 ? t('leftAmount', { amount: money(left) }) : t('paid')}</span>
+          )}
         </button>
         <div className="utilities" role="group" aria-label={t('addReading')}>
           {shown.map((utility) => (

@@ -307,6 +307,7 @@ svg {
 }
 
 .total {
+  grid-template-columns: minmax(0, 1fr);
   background: var(--maroon);
   box-shadow: var(--float);
   color: var(--surface);
@@ -368,6 +369,29 @@ svg {
   align-items: center;
   justify-content: space-between;
   gap: 0 var(--space-sm);
+}
+
+.to-pay {
+  font-weight: 700;
+}
+
+.left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  min-height: 64px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-control);
+  background: var(--maroon-tint);
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.done {
+  color: var(--evergreen);
+  font-weight: 700;
 }
 
 /* Typed by the user, so a long name or number may break anywhere. */
