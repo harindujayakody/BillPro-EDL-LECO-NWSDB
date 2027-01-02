@@ -1,6 +1,6 @@
 // Writes the public website to web/dist from the app's own texts, so both always say the same.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dateName, languageNames, translator } from '../src/i18n.ts'
+import { aboutLines, dateName, languageNames, translator } from '../src/i18n.ts'
 import { contact, legalUpdated, privacy, terms } from '../src/legal.ts'
 import type { Language } from '../src/model.ts'
 import { electricityTariffs, waterTariffs } from '../src/tariff.ts'
@@ -61,7 +61,7 @@ const about = (l: Language) => {
     ([from, source, tariff]) =>
       p(t(from, { date: dateName(tariff.effectiveFrom, l) })) + `<p><a href="${escape(tariff.source)}">${escape(t(source))}</a></p>`,
   )
-  return `<h1>${escape(t('about'))}</h1>${p(t('disclosure'))}${section(t('rates'), rates.join('') + p(t('waterScope')))}${contactSection(l)}`
+  return `<h1>${escape(t('about'))}</h1>${section(t('aboutWhat'), aboutLines.map((line) => p(t(line))).join(''))}${p(t('disclosure'))}${section(t('rates'), rates.join('') + p(t('waterScope')))}${contactSection(l)}`
 }
 
 /** All three languages are in the page. The address picks one, such as /privacy#si, so no script is needed. */

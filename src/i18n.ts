@@ -1,5 +1,8 @@
 import type { Language } from './model'
 
+/** The About page, in the app and on the website. */
+export const aboutLines = ['aboutEstimate', 'aboutTrack', 'aboutPay', 'aboutPhone'] as const
+
 // Sinhala and Tamil are drafts. Native speakers must review them before release.
 const en = {
   chooseLanguage: 'Choose your language',
@@ -132,6 +135,11 @@ const en = {
   ratesSource: 'See the PUCSL decisions',
   menu: 'Menu',
   about: 'About BillPro',
+  aboutWhat: 'What BillPro does',
+  aboutEstimate: 'Estimates your electricity and water bill from meter readings, and shows how it is worked out.',
+  aboutTrack: 'Shows your usage for six months, and warns you before the electricity price jumps.',
+  aboutPay: 'Keeps separate accounts for electricity and water, and your own record of what you paid and what is left.',
+  aboutPhone: 'Works without internet. Your readings, accounts and payments stay on your phone.',
   privacy: 'Privacy',
   terms: 'Terms',
   contact: 'Contact',
@@ -280,6 +288,11 @@ const si: Record<Key, string> = {
   ratesSource: 'PUCSL තීරණ බලන්න',
   menu: 'මෙනුව',
   about: 'BillPro ගැන',
+  aboutWhat: 'BillPro කරන දේ',
+  aboutEstimate: 'මීටර කියවීම් අනුව විදුලි සහ ජල බිල ඇස්තමේන්තු කර, එය ගණනය වූ ආකාරය පෙන්වයි.',
+  aboutTrack: 'මාස හයක භාවිතය පෙන්වා, විදුලි ගාස්තුව ඉහළ යාමට පෙර අනතුරු අඟවයි.',
+  aboutPay: 'විදුලිය සහ ජලය සඳහා වෙන වෙනම ගිණුම් ද, ඔබ ගෙවූ සහ තව ගෙවිය යුතු මුදල් පිළිබඳ ඔබේම සටහනක් ද තබා ගනී.',
+  aboutPhone: 'අන්තර්ජාලය නැතිව ක්‍රියා කරයි. ඔබේ කියවීම්, ගිණුම් සහ ගෙවීම් ඔබේ දුරකථනයේම පවතී.',
   privacy: 'පෞද්ගලිකත්වය',
   terms: 'නියම',
   contact: 'සම්බන්ධ වන්න',
@@ -428,6 +441,11 @@ const ta: Record<Key, string> = {
   ratesSource: 'PUCSL முடிவுகளைக் காண்க',
   menu: 'பட்டி',
   about: 'BillPro பற்றி',
+  aboutWhat: 'BillPro என்ன செய்யும்',
+  aboutEstimate: 'மீட்டர் அளவீடுகளிலிருந்து மின்சார, நீர்க் கட்டணத்தை மதிப்பிட்டு, அது கணக்கிடப்பட்ட விதத்தைக் காட்டும்.',
+  aboutTrack: 'ஆறு மாதப் பயன்பாட்டைக் காட்டி, மின்சாரக் கட்டணம் உயரும் முன் எச்சரிக்கும்.',
+  aboutPay: 'மின்சாரத்துக்கும் நீருக்கும் தனித்தனிக் கணக்குகளையும், நீங்கள் செலுத்தியது, மீதி உள்ளது பற்றிய உங்கள் சொந்தப் பதிவையும் வைத்திருக்கும்.',
+  aboutPhone: 'இணையம் இல்லாமல் இயங்கும். உங்கள் அளவீடுகள், கணக்குகள், செலுத்தியவை உங்கள் தொலைபேசியிலேயே இருக்கும்.',
   privacy: 'தனியுரிமை',
   terms: 'விதிமுறைகள்',
   contact: 'தொடர்பு',

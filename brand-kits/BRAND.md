@@ -28,9 +28,10 @@ The mark is a white receipt with an amber bolt and a blue water drop, on a dark 
 
 | Colour | Hex | Means |
 |---|---|---|
-| Maroon | `#7A1030` | BillPro itself: total card, main buttons, bottom bar, and electricity in charts |
+| Maroon | `#7A1030` | BillPro itself: opening screen, total card, main buttons, bottom bar, and electricity in charts |
 | Amber | `#E1991B` | Warnings near a limit |
 | Blue | `#2464CF` | Water in charts and badges |
+| Green | `#097651` | A paid bill |
 | Mint | `#5CE3AD` | A decrease, on maroon |
 | Peach | `#FFBD97` | An increase, on maroon |
 
@@ -47,10 +48,11 @@ Put white text on maroon. Colours are flat, with no shading or glow. Always add 
 
 ## Voice
 
-Write short, direct sentences. Say what a button does: "Save reading", "Enter actual bill", "Add a home".
+Write short, direct sentences. Say what a button does: "Save reading", "Save payment", "Add account".
 
 - Call a calculated amount an "estimate", never "your bill".
-- Never suggest a debt, a payment or a guaranteed saving.
+- "Left to pay" is the user's own record. Never suggest a debt to BillPro, a payment through it, or a guaranteed saving.
+- Say "account" for an electricity or water account. Never for a sign-in, because there is none.
 - State a high bill as a fact, without blame.
 - In Sinhala and Tamil, translate the meaning, not the words. Check that the text fits on a small phone.
 

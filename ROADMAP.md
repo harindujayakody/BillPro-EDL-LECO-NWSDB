@@ -9,7 +9,7 @@ Updated 2 January 2027. [PRODUCT.md](PRODUCT.md) explains what BillPro does and 
 | M2 Core app | Built. Waiting for five people to try it. |
 | M3 Splash and motion | Built. Waiting for a test on a low-cost phone. |
 | M4 Languages, Firebase, reminders | Built. Waiting for reviewers and tests on a real phone. |
-| M5 Sharing and Pro | Sharing, PDF and homes are built. The purchase is not. |
+| M5 Sharing and Pro | Sharing, PDF, accounts and payments are built. The purchase is not. |
 | M6 Release | Not started |
 
 Milestones are in order and have no dates. Each one ends when its exit check passes.
@@ -27,7 +27,7 @@ These depend on other people and can hold up the launch.
 ## M0: Project base
 
 - [x] React, TypeScript and Vite app with Capacitor 9 and the Android project
-- [x] Graphite colours, type scale and motion tokens as CSS variables
+- [x] Colours, type scale and motion tokens as CSS variables
 - [x] Geist, Geist Mono, Noto Serif Sinhala and Noto Serif Tamil bundled
 - [x] GitHub check that runs types, tests and build on every PR
 
@@ -68,7 +68,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 ## M2: Core app
 
 - [x] Language choice on first launch, changeable in Settings, with every text stored as a translation ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
-- [x] One themed selector for language, home, month, dates and reminder day, with no default system popups ([#6](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/6))
+- [x] One themed selector for language, account, month, dates and reminder day, with no default system popups ([#6](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/6))
 - [x] Home, calculator, charge breakdown, bill details and history
 - [x] Block watch
 - [x] Save, correct and replace a month; enter the actual bill
@@ -84,7 +84,8 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 - [x] Floating bottom bar on every page: sliding marker, standard Lucide icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
 - [x] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
 - [x] Sidebar drawer that follows the finger, iOS style ([#14](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/14))
-- [x] Home chart of six months, now a line chart ([#19](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/19))
+- [x] Home chart of six months, now a line chart of usage ([#19](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/19), [#48](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/48))
+- [x] Maroon theme, one header and the sidebar on every page ([#44](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/44), [#46](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/46))
 - [x] Amounts arrive smoothly the first time ([#20](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/20))
 - [x] Reduced-motion version
 - [x] Splash leaves even if loading fails
@@ -94,7 +95,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 ## M4: Languages, Firebase, reminders and access
 
 - [ ] All text in English, Sinhala and Tamil, including errors and notifications. Written, and waiting for native reviewers. ([#5](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/5))
-- [x] Firebase Analytics, on by default with a switch in Settings, without readings, amounts or home names ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
+- [x] Firebase Analytics, on by default with a switch in Settings, without readings, amounts, names or account numbers ([#2](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/2))
 - [x] Firebase Crashlytics, for both Android and JavaScript errors ([#3](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/3))
 - [ ] Firebase push notifications for news such as tariff changes. Built, and waiting for a test on a real phone. ([#4](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/4))
 - [x] Monthly reminder, sent by the phone so it works offline, days 1 to 28, asking for permission only when turned on ([#34](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/34))
@@ -110,6 +111,9 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 - [x] Share a bill as a picture card, with a WhatsApp button ([#11](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/11))
 - [ ] One-time purchase and restore through Google Play
 - [x] More than one home. Open to everyone until the purchase exists. ([#40](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/40))
+- [x] Electricity-only and water-only accounts, added from Home ([#50](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/50))
+- [x] Optional account number and name on the bill ([#49](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/49))
+- [x] Payment record, with what is left to pay ([#51](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/51))
 - [x] PDF export with correct Sinhala and Tamil. Open to everyone until the purchase exists. ([#38](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/38))
 
 The PDF goes through Android's own print system, because common JavaScript PDF libraries often break Sinhala and Tamil letters. Text copied out of the PDF can still come out broken in those two languages.
@@ -120,7 +124,8 @@ The PDF goes through Android's own print system, because common JavaScript PDF l
 
 - [ ] Real screenshots for [billpro-listing.md](billpro-listing.md), and remove anything the build does not do
 - [x] Public [privacy policy](https://billprolk.web.app/privacy) and support email
-- [ ] Data safety form and government-app declaration. The form must cover Firebase.
+- [ ] Publish the website again, so its Privacy page mentions account numbers and payments
+- [ ] Data safety form and government-app declaration. The form must cover Firebase. Account numbers, names and payments stay on the phone.
 - [ ] Check that Android backup of saved readings matches what the privacy policy says. Cloud backup is off. Copying to a new phone with Android's setup still needs a test.
 - [ ] Closed test, then a staged release
 

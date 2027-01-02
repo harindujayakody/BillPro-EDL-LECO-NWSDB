@@ -8,15 +8,15 @@ Know your electricity and water bill before it arrives.
 
 [![Check](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/actions/workflows/check.yml)
 
-![React 19](https://img.shields.io/badge/React_19-151719?logo=react)
-![TypeScript 7](https://img.shields.io/badge/TypeScript_7-151719?logo=typescript)
-![Vite 8](https://img.shields.io/badge/Vite_8-151719?logo=vite)
-![Vitest 5](https://img.shields.io/badge/Vitest_5-151719?logo=vitest)
-![Capacitor 9](https://img.shields.io/badge/Capacitor_9-151719?logo=capacitor)
-![Android 8+](https://img.shields.io/badge/Android_8+-151719?logo=android)
-![Firebase](https://img.shields.io/badge/Firebase-151719?logo=firebase)
+![React 19](https://img.shields.io/badge/React_19-7A1030?logo=react)
+![TypeScript 7](https://img.shields.io/badge/TypeScript_7-7A1030?logo=typescript)
+![Vite 8](https://img.shields.io/badge/Vite_8-7A1030?logo=vite)
+![Vitest 5](https://img.shields.io/badge/Vitest_5-7A1030?logo=vitest)
+![Capacitor 9](https://img.shields.io/badge/Capacitor_9-7A1030?logo=capacitor)
+![Android 8+](https://img.shields.io/badge/Android_8+-7A1030?logo=android)
+![Firebase](https://img.shields.io/badge/Firebase-7A1030?logo=firebase)
 
-<img src="docs/screenshots/home.png" width="23%" alt="Home: the month's total, buttons to add a reading, and a chart of the monthly usage">
+<img src="docs/screenshots/home.png" width="23%" alt="Home: the month's total, what is left to pay, buttons to add a reading, and a chart of the monthly usage">
 <img src="docs/screenshots/calculator.png" width="23%" alt="Electricity calculator with two meter readings and the estimate">
 <img src="docs/screenshots/bill.png" width="23%" alt="A saved bill, warning that 8 units are left before the cost jumps">
 <img src="docs/screenshots/home-sinhala.png" width="23%" alt="Home in Sinhala">
@@ -25,7 +25,7 @@ Know your electricity and water bill before it arrives.
 
 </div>
 
-BillPro is an Android app for homes in Sri Lanka. Enter two meter readings and it estimates the bill, shows how the charge is worked out, and tells you how many units are left before the price jumps. It works offline and needs no account.
+BillPro is an Android app for homes in Sri Lanka. Enter two meter readings and it estimates the bill, shows how the charge is worked out, and tells you how many units are left before the price jumps. It works offline and needs no sign-in.
 
 It is in development and not on Google Play yet.
 
@@ -34,8 +34,9 @@ It is in development and not on Google Play yet.
 - Electricity and water estimates from meter readings or units, for the number of days on the bill
 - A charge breakdown with the rates, the date they took effect and their source
 - A warning before the next electricity price jump
-- Monthly history, a six-month chart, and your actual bill next to the estimate
-- More than one home, each with its own bills
+- A chart of six months of usage, monthly history, and your actual bill next to the estimate
+- Accounts for electricity, water or both, each with its own bills and an optional account number and name
+- A record of what you paid and what is left to pay. BillPro does not take payments.
 - A monthly reminder to read the meter
 - Sharing a bill as a picture, and saving the history as a PDF
 - English, Sinhala and Tamil
@@ -46,7 +47,7 @@ Rates come from the [PUCSL electricity decisions](https://www.pucsl.gov.lk/end-u
 
 - Compare the estimates with real electricity and water bills
 - Have native speakers review the Sinhala and Tamil
-- Add the one-time Pro purchase. More than one home and PDF export are open to everyone until then.
+- Add the one-time Pro purchase. More than one account and PDF export are open to everyone until then.
 
 The full list is in the [roadmap](ROADMAP.md).
 
@@ -86,7 +87,7 @@ The app builds and runs without Firebase. To send usage and crash reports to the
 > [!CAUTION]
 > Never commit `google-services.json` or a service account key. This repository is public. Git already ignores the first one.
 
-[`src/reports.ts`](src/reports.ts) lists every event. Readings, units, amounts and months are never sent.
+[`src/reports.ts`](src/reports.ts) lists every event. Readings, units, amounts, months, account numbers and names are never sent.
 
 ### Send a push message
 
