@@ -1,6 +1,6 @@
 # BillPro brand guide
 
-Graphite edition. The [design system](../DESIGN.md) has the colours, type, components and motion used in the app.
+Maroon edition. The [design system](../DESIGN.md) has the colours, type, components and motion used in the app.
 
 ## Name
 
@@ -28,13 +28,13 @@ The mark is a white receipt with an amber bolt and a blue water drop, on a dark 
 
 | Colour | Hex | Means |
 |---|---|---|
-| Graphite | `#151719` | BillPro itself: header, total, main buttons, bottom bar |
-| Amber | `#E1991B` | Electricity |
-| Blue | `#2464CF` | Water |
-| Mint | `#5CE3AD` | A decrease, on graphite |
-| Peach | `#FFBD97` | An increase, on graphite |
+| Maroon | `#7A1030` | BillPro itself: total card, main buttons, bottom bar, and electricity in charts |
+| Amber | `#E1991B` | Warnings near a limit |
+| Blue | `#2464CF` | Water in charts and badges |
+| Mint | `#5CE3AD` | A decrease, on maroon |
+| Peach | `#FFBD97` | An increase, on maroon |
 
-Put graphite text on amber and white text on blue. Always add a word, icon or sign, so colour never carries the meaning alone.
+Put white text on maroon. Colours are flat, with no shading or glow. Always add a word, icon or sign, so colour never carries the meaning alone.
 
 ## Type
 

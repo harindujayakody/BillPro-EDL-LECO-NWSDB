@@ -16,7 +16,7 @@ Know your electricity and water bill before it arrives.
 ![Android 8+](https://img.shields.io/badge/Android_8+-151719?logo=android)
 ![Firebase](https://img.shields.io/badge/Firebase-151719?logo=firebase)
 
-<img src="docs/screenshots/home.png" width="23%" alt="Home: the month's total, a six-month chart, and the electricity and water cards">
+<img src="docs/screenshots/home.png" width="23%" alt="Home: the month's total, buttons to add a reading, and a chart of the monthly usage">
 <img src="docs/screenshots/calculator.png" width="23%" alt="Electricity calculator with two meter readings and the estimate">
 <img src="docs/screenshots/bill.png" width="23%" alt="A saved bill, warning that 8 units are left before the cost jumps">
 <img src="docs/screenshots/home-sinhala.png" width="23%" alt="Home in Sinhala">

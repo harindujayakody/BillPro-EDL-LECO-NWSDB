@@ -23,6 +23,7 @@ import {
   removeHome,
   renameHome,
   switchHome,
+  ticks,
 } from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate, waterTariffs } from './tariff'
@@ -163,4 +164,12 @@ test('the chart line starts from zero, skips months without a bill and needs two
   const { line, area } = curve([100, undefined, undefined, 50], 100)
   expect(line).toBe('M12.5 0C50 0 50 50 87.5 50')
   expect(area).toBe(`${line}L87.5 100L12.5 100Z`)
+})
+
+test('the chart scale uses round numbers around the values', () => {
+  expect(ticks([177, 166, 193, 165, 159, 162])).toEqual([140, 160, 180, 200])
+  expect(ticks([222])).toEqual([200, 300])
+  expect(ticks([200])).toEqual([200, 300])
+  expect(ticks([0])).toEqual([0, 1])
+  expect(ticks([17, 20.5])).toEqual([16, 18, 20, 22])
 })
