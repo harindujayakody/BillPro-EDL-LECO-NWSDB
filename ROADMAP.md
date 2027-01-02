@@ -79,7 +79,7 @@ To check against real bills: PUCSL's calculator does not scale the fixed charge 
 
 ## M3: Splash and motion
 
-- [x] App icon and Android splash from the brand kit
+- [x] App icon and Android splash from the burgundy brand kit ([#58](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/58))
 - [x] Invisible handover, then the splash contracts into the total
 - [x] Floating bottom bar on every page: sliding marker, standard Lucide icons and one short motion per icon ([#12](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/12))
 - [x] One shared transition system for pages, tabs and sheets ([#13](https://github.com/harindujayakody/BillPro-EDL-LECO-NWSDB/issues/13))
@@ -124,7 +124,6 @@ The PDF goes through Android's own print system, because common JavaScript PDF l
 
 - [ ] Real screenshots for [billpro-listing.md](billpro-listing.md), and remove anything the build does not do
 - [x] Public [privacy policy](https://billprolk.web.app/privacy) and support email
-- [ ] Publish the website again, so its Privacy page mentions account numbers and payments
 - [ ] Data safety form and government-app declaration. The form must cover Firebase. Account numbers, names and payments stay on the phone.
 - [ ] Check that Android backup of saved readings matches what the privacy policy says. Cloud backup is off. Copying to a new phone with Android's setup still needs a test.
 - [ ] Closed test, then a staged release

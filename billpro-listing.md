@@ -186,7 +186,7 @@ Use real app screens.
 
 ## Graphics
 
-- Icon (512 x 512): `billpro-play-store-512.png` from the brand kit, a white receipt with a bolt and a water drop on a dark tile. No text, and no EDL, CEB, LECO, NWSDB or state emblem.
+- Icon (512 x 512): `billpro-play-store-512.png` from the burgundy brand kit, a white receipt with a bolt and a water drop on maroon. No text, and no EDL, CEB, LECO, NWSDB or state emblem.
 - Feature graphic (1024 x 500): phone showing screenshot 1, with the words "Know your bill before it arrives".
 
 ## Play Console settings
