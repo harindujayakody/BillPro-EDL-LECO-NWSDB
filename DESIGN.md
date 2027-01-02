@@ -271,7 +271,7 @@ With one home, its name opens Homes. With more, it is the home selector. There i
 
 A white card. Under the title is the chosen month with a tinted label that gives its usage. The line chart shows the units of one utility for the six months up to the newest bill. The line is maroon for electricity and blue for water, 3 px, smooth but never past a point, with a weak fill, a white ring at each month, and thin grid lines both ways. The scale on the left uses round numbers around the values. It does not start at zero, so its numbers must always show. A month with no bill has no ring, and the line continues to the next one. With one bill there is only a dot, and a short text asks for another month.
 
-Tapping a month or sliding along the chart chooses it. Its ring fills, and the label, the total card and the two amounts below the chart all show that month. Those two amounts are buttons that choose electricity or water for the chart. The line draws from the left in 700 ms. Screen readers hear each month and its units.
+Tapping a month or sliding along the chart chooses it. Its ring fills, and the label, the total card and the two amounts below the chart all show that month. Those two amounts are buttons that choose electricity or water for the chart. After 300 ms the line draws from the left in 1.2 s, slow at both ends, and each ring appears as the line reaches it. It draws again, after 100 ms, when the utility changes. Screen readers hear each month and its units.
 
 ### Bottom bar
 
@@ -371,7 +371,7 @@ No bounce, parallax, particles or looping. Only the bottom bar icons may turn, a
 1. **System splash.** `#7A1030` background with the receipt mark from the brand kit in the centre. No text, tagline or spinner.
 2. **Handover, 0 ms.** The app's first frame is the same dark screen with the mark in the same place and size, so the switch is invisible.
 3. **Close to card, 0–420 ms.** The maroon screen contracts into the total card on Home. The mark fades in the first 120 ms.
-4. **Number in, 240–480 ms.** The amount fades in and rises 8 px. It does not count up. The chart line draws from 240 ms and finishes after the opening.
+4. **Number in, 240–480 ms.** The amount fades in and rises 8 px. It does not count up. The chart line draws from 600 ms, after the opening.
 5. **Buttons in, 280–480 ms.** Electricity, then Water 40 ms later, fade in and rise 8 px. The rest of Home is already in place.
 6. **Bar in, 280–480 ms.** The bottom bar rises 16 px and fades in.
 
