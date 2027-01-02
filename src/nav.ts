@@ -104,6 +104,9 @@ export const swap = (path: string) => {
   dispatchEvent(new Event('hashchange'))
 }
 
+/** Opens a page from the sidebar. From an inner screen it takes that screen's place, so Back still leads to the tab. */
+export const openPage = (path: string) => (depth(read()) === 0 ? go(path) : swap(path))
+
 /** Leaves any inner screens first, so Android Back never returns to them. */
 export const openTab = (path: string) => {
   const inner = depth(read())

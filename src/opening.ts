@@ -28,10 +28,11 @@ export function playOpening() {
 
   if (!card || lessMotion()) play(splash, fade, lessMotion() ? 120 : 160)
   else {
-    const edges = [card.top, innerWidth - card.right, innerHeight - card.bottom, card.left].map((v) => `${v}px`)
+    // The header above the card has the same colour, so the splash only closes from the bottom.
+    const edges = [0, innerWidth - card.right, innerHeight - card.bottom, card.left].map((v) => `${v}px`)
     play(
       splash,
-      [{ clipPath: 'inset(0 round 0)' }, { clipPath: `inset(${edges.join(' ')} round 22px)` }],
+      [{ clipPath: 'inset(0 round 0 0 0 0)' }, { clipPath: `inset(${edges.join(' ')} round 0 0 28px 28px)` }],
       420,
     )
     play(splash.firstElementChild, fade, 120)

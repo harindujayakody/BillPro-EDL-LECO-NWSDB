@@ -1,7 +1,29 @@
 import { expect, test } from 'vitest'
 import { dateName, texts } from './i18n'
 import { privacy, terms } from './legal'
-import { addHome, type Bill, type Data, homesOf, lastSixMonths, linkPath, money, monthOf, monthsBetween, nextReading, nextToRead, opens, parseNumber, putBill, readingDue, readingBefore, reminderDates, removeHome, renameHome, switchHome } from './model'
+import {
+  addHome,
+  type Bill,
+  curve,
+  type Data,
+  homesOf,
+  lastSixMonths,
+  linkPath,
+  money,
+  monthOf,
+  monthsBetween,
+  nextReading,
+  nextToRead,
+  opens,
+  parseNumber,
+  putBill,
+  readingBefore,
+  readingDue,
+  reminderDates,
+  removeHome,
+  renameHome,
+  switchHome,
+} from './model'
 import { parseData } from './storage'
 import { electricityTariffs, estimate, waterTariffs } from './tariff'
 
@@ -133,4 +155,12 @@ test('the reminder waits for every home', () => {
   expect(nextReading(two, '2026-12')).toEqual({ home: 2, utility: 'electricity' })
   expect(nextReading(removeHome(two, 2), '2026-12')).toBeUndefined()
   expect(monthOf(reminderDates(6, two, new Date(2026, 11, 5))[0])).toBe('2026-12')
+})
+
+test('the chart line starts from zero, skips months without a bill and needs two points', () => {
+  expect(curve([undefined, 50], 50)).toEqual({ line: '', area: '' })
+  expect(curve([0, 0], 0).line).toBe('M25 100C50 100 50 100 75 100')
+  const { line, area } = curve([100, undefined, undefined, 50], 100)
+  expect(line).toBe('M12.5 0C50 0 50 50 87.5 50')
+  expect(area).toBe(`${line}L87.5 100L12.5 100Z`)
 })

@@ -1,14 +1,15 @@
-import { FileText, Info, ShieldCheck, SlidersHorizontal, X } from 'lucide-react'
+import { Building2, FileText, Info, ShieldCheck, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { useApp } from './context'
 import icon from './icon.png'
 import { opens } from './model'
-import { go, keepPlace, openTab } from './nav'
+import { keepPlace, openPage, openTab, useRoute } from './nav'
 import { EASE, lessMotion } from './opening'
+import { tabs } from './parts'
 
-const items = [
-  { path: 'settings', key: 'settings', Icon: SlidersHorizontal },
+const pages = [
+  { path: 'homes', key: 'homes', Icon: Building2 },
   { path: 'about', key: 'about', Icon: Info },
   { path: 'privacy', key: 'privacy', Icon: ShieldCheck },
   { path: 'terms', key: 'terms', Icon: FileText },
@@ -16,9 +17,10 @@ const items = [
 
 const slide = (at: number) => `translateX(${(at - 1) * 100}%)`
 
-/** Opens from the left by the menu button, or a drag from the left side of a main page. */
+/** Opens from the left by the menu button, or a drag from the left side of the page. */
 export function Drawer() {
   const { t, menu } = useApp()
+  const route = useRoute()
   const dialog = useRef<HTMLDialogElement>(null)
   const scrim = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -75,7 +77,8 @@ export function Drawer() {
       document.documentElement.setAttribute('data-touch', '')
       if (e.pointerType !== 'touch' || !e.isPrimary || leaving.current) return
       const shown = dialog.current!.open
-      const canOpen = e.clientX < 72 && document.querySelector('.menu-button') && !document.querySelector('dialog[open]')
+      // The chart has its own sideways drag.
+      const canOpen = e.clientX < 72 && !(e.target as Element).closest('.trend') && document.querySelector('.menu-button') && !document.querySelector('dialog[open]')
       if (!shown && !canOpen) return
       const from = shown ? at() : 0
       const caught = shown && dialog.current!.getAnimations({ subtree: true }).length > 0
@@ -133,9 +136,10 @@ export function Drawer() {
     }
   }, [])
 
-  const pick = (path: string) => {
+  const pick = (path: string, open: (path: string) => void) => {
+    if (path === route) return menu.hide()
     leaving.current = true
-    menu.hide(() => (path === 'settings' ? openTab(path) : go(path)))
+    menu.hide(() => open(path))
   }
 
   return (
@@ -151,24 +155,29 @@ export function Drawer() {
       <div ref={scrim} className="scrim" onClick={() => menu.hide()} />
       <div ref={panel} className="drawer-panel">
         <div className="drawer-head">
+          <button type="button" className="icon-button" aria-label={t('close')} onClick={() => menu.hide()}>
+            <X aria-hidden />
+          </button>
           <p className="brand">
             <img src={icon} alt="" />
             BillPro
           </p>
-          <button type="button" className="icon-button" aria-label={t('close')} onClick={() => menu.hide()}>
-            <X aria-hidden />
-          </button>
         </div>
-        <ul>
-          {items.map(({ path, key, Icon }) => (
-            <li key={path}>
-              <button type="button" onClick={() => pick(path)}>
-                <Icon aria-hidden />
-                <span>{t(key)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {[
+          { items: tabs, open: openTab },
+          { items: pages, open: openPage },
+        ].map(({ items, open }, i) => (
+          <ul key={i}>
+            {items.map(({ path, key, Icon }) => (
+              <li key={path}>
+                <button type="button" aria-current={path === route ? 'page' : undefined} onClick={() => pick(path, open)}>
+                  <Icon aria-hidden />
+                  <span>{t(key)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ))}
       </div>
     </dialog>
   )

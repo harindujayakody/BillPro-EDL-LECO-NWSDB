@@ -45,15 +45,22 @@ export function Amount({ value, arrive, small }: { value: number | undefined; ar
   )
 }
 
-/** The heading of a main page, with the button that opens the drawer. */
-export function MainTitle({ children }: { children: ReactNode }) {
+function MenuButton() {
   const { t, menu } = useApp()
   return (
+    <button type="button" className="icon-button menu-button" aria-label={t('menu')} aria-haspopup="dialog" onClick={menu.show}>
+      <Menu aria-hidden />
+    </button>
+  )
+}
+
+/** The header of a main page. */
+export function MainTitle({ children, end }: { children: ReactNode; end?: ReactNode }) {
+  return (
     <header className="topbar">
-      <button type="button" className="icon-button menu-button" aria-label={t('menu')} aria-haspopup="dialog" onClick={menu.show}>
-        <Menu aria-hidden />
-      </button>
+      <MenuButton />
       <h1>{children}</h1>
+      {end}
     </header>
   )
 }
@@ -66,6 +73,7 @@ export function TopBar({ title }: { title: string }) {
         <ArrowLeft aria-hidden />
       </button>
       <h1>{title}</h1>
+      <MenuButton />
     </header>
   )
 }
@@ -336,7 +344,7 @@ export function BillRows({ bills }: { bills: Bill[] }) {
   )
 }
 
-const tabs = [
+export const tabs = [
   { path: '', key: 'home', Icon: House },
   { path: 'history', key: 'history', Icon: History },
   { path: 'reminders', key: 'reminders', Icon: Bell },

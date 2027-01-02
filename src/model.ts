@@ -87,6 +87,21 @@ export function lastSixMonths(bills: Bill[]): { month: string; total: number | u
     .reverse()
 }
 
+/** A smooth line through the months that have a value, on a 100 by 100 chart from zero. It never goes past a point. */
+export function curve(values: (number | undefined)[], highest: number): { line: string; area: string } {
+  const points = values.flatMap((v, i) => (v === undefined ? [] : [{ x: ((i + 0.5) / values.length) * 100, y: 100 - (v / (highest || 1)) * 100 }]))
+  if (points.length < 2) return { line: '', area: '' }
+  const line = points
+    .map(({ x, y }, i) => {
+      if (i === 0) return `M${x} ${y}`
+      const before = points[i - 1]
+      const middle = (before.x + x) / 2
+      return `C${middle} ${before.y} ${middle} ${y} ${x} ${y}`
+    })
+    .join('')
+  return { line, area: `${line}L${points.at(-1)!.x} 100L${points[0].x} 100Z` }
+}
+
 /** Where a released drawer goes. `at` is 0 shut to 1 open, `speed` is px per ms, positive to the right. */
 export const opens = (at: number, speed: number) => (Math.abs(speed) > 0.4 ? speed > 0 : at > 0.5)
 
