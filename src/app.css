@@ -307,6 +307,7 @@ svg {
 }
 
 .total {
+  grid-template-columns: minmax(0, 1fr);
   background: var(--maroon);
   box-shadow: var(--float);
   color: var(--surface);
