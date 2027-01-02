@@ -9,6 +9,7 @@ import {
   type Data,
   homesOf,
   lastSixMonths,
+  leftToPay,
   linkPath,
   money,
   monthOf,
@@ -158,6 +159,18 @@ test('account details stay with their home', () => {
   const edited = editHome(switchHome(two, 1), 1, { name: 'Galle', numbers: { water: '01/23' } })
   expect(edited.home).toEqual({ id: 1, name: 'Galle', numbers: { water: '01/23' } })
   expect(switchHome(edited, 2).home).toEqual({ id: 2, ...details })
+})
+
+test('what is left uses the actual bill, and a correction keeps the payment', () => {
+  const total = bill('2026-12', 100).estimate.total
+  expect(leftToPay([bill('2026-12', 100)])).toBe(total)
+  expect(leftToPay([bill('2026-12', 100, { paid: total - 0.1 })])).toBe(0.1)
+  expect(leftToPay([bill('2026-12', 100, { actual: 5000, paid: 1000 }), bill('2026-11', 100, { actual: 50, paid: 90 })])).toBe(4000)
+  expect(leftToPay([])).toBe(0)
+  const [corrected] = putBill([bill('2026-12', 100, { actual: 5000, paid: 1000 })], bill('2026-12', 110))
+  expect([corrected.units, corrected.actual, corrected.paid]).toEqual([110, 5000, 1000])
+  // Zero clears a payment.
+  expect(putBill([corrected], { ...corrected, paid: 0 })[0].paid).toBe(0)
 })
 
 test('an account with one utility only asks for that one', () => {

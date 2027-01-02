@@ -1,9 +1,9 @@
-import { Send, Share2 } from 'lucide-react'
+import { Check, Send, Share2 } from 'lucide-react'
 import { type FormEvent, useEffect, useState } from 'react'
 import { drawCard, sendCard } from '../card'
 import { useApp } from '../context'
 import { dateName } from '../i18n'
-import { type Bill, money, parseNumber, putBill, unitOf, units } from '../model'
+import { amountDue, type Bill, leftToPay, money, parseNumber, putBill, unitOf, units } from '../model'
 import { back, go, useSheet } from '../nav'
 import { Amount, BlockWatch, Charges, Field, Sheet, TopBar } from '../parts'
 import { tariffById } from '../tariff'
@@ -40,6 +40,52 @@ function ActualBill({ bill }: { bill: Bill }) {
       <button type="submit" className="primary">
         {amount !== undefined && amount === bill.actual ? t('saved') : t('saveActual')}
       </button>
+    </form>
+  )
+}
+
+/** The user's own record of what they paid. */
+function Payment({ bill }: { bill: Bill }) {
+  const { update, t } = useApp()
+  const [typed, setTyped] = useState(bill.paid ? String(bill.paid) : '')
+  const [checked, setChecked] = useState(false)
+  const amount = parseNumber(typed)
+  const due = amountDue(bill)
+  const left = leftToPay([bill])
+  const over = Math.round(((bill.paid ?? 0) - due) * 100) / 100
+  const save = (paid: number) => update((d) => ({ ...d, bills: putBill(d.bills, { ...bill, paid }) }))
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    setChecked(true)
+    if (amount !== undefined) await save(amount)
+  }
+  const payAll = () => {
+    setTyped(String(due))
+    void save(due)
+  }
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <div className="left" role="status">
+        <span>{t(left > 0 ? 'leftToPay' : 'paid')}</span>
+        {left > 0 ? <Amount value={left} small /> : <Check aria-hidden />}
+      </div>
+      <Field
+        label={t('amountPaid')}
+        value={typed}
+        onChange={(e) => setTyped(e.target.value)}
+        error={checked && amount === undefined ? t('errNumber') : undefined}
+        hint={over > 0 ? t('paidMore', { amount: money(over) }) : t('paidNote')}
+      />
+      <button type="submit" className="primary">
+        {amount !== undefined && amount === bill.paid ? t('saved') : t('savePayment')}
+      </button>
+      {left > 0 && (
+        <button type="button" className="secondary" onClick={payAll}>
+          {t('payAll')}
+        </button>
+      )}
     </form>
   )
 }
@@ -101,6 +147,7 @@ export function BillDetails({ bill }: { bill: Bill }) {
       </div>
       {bill.utility === 'electricity' && tariff && bill.units > 0 && <BlockWatch units={bill.units} days={bill.days} tariff={tariff} />}
       <ActualBill bill={bill} />
+      <Payment bill={bill} />
       <Charges utility={bill.utility} estimate={bill.estimate} />
       <div className="stack">
         <button type="button" className="primary" onClick={shareSheet.show}>

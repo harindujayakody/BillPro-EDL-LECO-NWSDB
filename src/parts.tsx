@@ -16,7 +16,7 @@ import {
 import { type ComponentProps, Fragment, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from './context'
 import { dateName } from './i18n'
-import { type Bill, digits, homesOf, money, readingDue, switchHome, unitOf, units as unitText, type Utility, utilitiesOf } from './model'
+import { type Bill, digits, homesOf, leftToPay, money, readingDue, switchHome, unitOf, units as unitText, type Utility, utilitiesOf } from './model'
 import { back, go, openLink, openTab, type SheetState, useRoute, useSheet, useTab } from './nav'
 import type { News } from './news'
 import { blockLimits, type Estimate, nextJump, type Tariff, tariffById } from './tariff'
@@ -350,6 +350,10 @@ export function Charges({ utility, estimate }: { utility: Utility; estimate: Est
 
 export function BillRows({ bills }: { bills: Bill[] }) {
   const { t, language } = useApp()
+  const status = (b: Bill) => {
+    if (b.paid) return leftToPay([b]) > 0 ? t('leftShort', { amount: money(leftToPay([b])) }) : <b className="done">{t('paid')}</b>
+    return b.actual === undefined ? t('estimate') : t('actualShort', { amount: money(b.actual) })
+  }
   return (
     <ul className="rows">
       {bills.map((b) => (
@@ -364,7 +368,7 @@ export function BillRows({ bills }: { bills: Bill[] }) {
             </span>
             <span className="end">
               <strong className="num">{money(b.estimate.total)}</strong>
-              <small>{b.actual === undefined ? t('estimate') : t('actualShort', { amount: money(b.actual) })}</small>
+              <small>{status(b)}</small>
             </span>
             <ChevronRight aria-hidden />
           </button>

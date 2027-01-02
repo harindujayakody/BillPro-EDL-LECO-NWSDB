@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import { dateName, languageNames, phoneLanguage, translator } from '../i18n'
 import { contact, legalUpdated, privacy, terms } from '../legal'
-import { type Bill, type Data, type Language, money, monthOf, reminderDates, unitOf, units, utilitiesOf } from '../model'
+import { type Bill, type Data, type Language, leftToPay, money, monthOf, reminderDates, unitOf, units, utilitiesOf } from '../model'
 import { go } from '../nav'
 import { askForNotifications, notificationsAllowed } from '../news'
-import { BillRows, HomePicker, MainTitle, Options, Selector, Switch, TopBar, useHomeName } from '../parts'
+import { Amount, BillRows, HomePicker, MainTitle, Options, Selector, Switch, TopBar, useHomeName } from '../parts'
 import { setReports, track } from '../reports'
 import { electricityTariffs, waterTariffs } from '../tariff'
 
@@ -58,6 +58,7 @@ function Report({ bills }: { bills: Bill[] }) {
             <th>{t('billingDays')}</th>
             <th>{t('estimate')}</th>
             <th>{t('actualBill')}</th>
+            <th>{t('paid')}</th>
           </tr>
         </thead>
         <tbody>
@@ -71,6 +72,7 @@ function Report({ bills }: { bills: Bill[] }) {
               <td className="num">{b.days}</td>
               <td className="num">{money(b.estimate.total)}</td>
               <td className="num">{b.actual === undefined ? '–' : money(b.actual)}</td>
+              <td className="num">{b.paid ? money(b.paid) : '–'}</td>
             </tr>
           ))}
         </tbody>
@@ -83,6 +85,7 @@ function Report({ bills }: { bills: Bill[] }) {
 export function HistoryScreen() {
   const { data, t } = useApp()
   const [failed, setFailed] = useState(false)
+  const left = leftToPay(data.bills)
   // shortcut: open to everyone. It moves behind Pro when the purchase exists.
   const print = () => {
     setFailed(false)
@@ -93,6 +96,11 @@ export function HistoryScreen() {
       <MainTitle end={<HomePicker />}>{t('history')}</MainTitle>
       {data.bills.length > 0 ? (
         <>
+          <div className="total">
+            <span>{t('leftToPay')}</span>
+            <Amount value={left} />
+            <span className="hint">{t(left > 0 ? 'leftNote' : 'allPaid')}</span>
+          </div>
           <BillRows bills={data.bills} />
           {failed && (
             <p className="note error" role="alert">
